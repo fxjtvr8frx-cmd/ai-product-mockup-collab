@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="rsa-shell.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:10px;height:10px;}
+    ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;}
+    @keyframes pb-fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+    @keyframes pb-slide{from{transform:translateX(24px);opacity:.4;}to{transform:none;opacity:1;}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:var(--surface-2);font-family:var(--font-ui);color:var(--ink-900);">
+  {{ page }}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940}}">
+class Component extends DCLogic {
+  state = { open:false, rt:'scope', mode:'guided', action:'deny', tested:false, cond:{}, target:'', json:'', nl:'', nlParsed:false, audit:true, rules:null, menu:null };
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  // ── Rule-type catalog (preserves all six legacy rule types) ──────────────
+  RTYPES() {
+    return [
+      { id:'scope',  label:'Scope Gate',       kind:'info',    icon:'fluent:key-24-regular',            blurb:'Require a specific OAuth scope before a family of tools can be called.' },
+      { id:'tool',   label:'Tool Permission',  kind:'neutral', icon:'fluent:wrench-24-regular',         blurb:'Allow or block a specific tool for every agent.' },
+      { id:'agent',  label:'Agent Restriction',kind:'warning', icon:'fluent:bot-24-regular',            blurb:'Apply extra limits to one agent, beyond its role. Other agents with the same role are unaffected.' },
+      { id:'group',  label:'Group Membership', kind:'neutral', icon:'fluent:people-team-24-regular',    blurb:'Restrict a tool to members of a named group.' },
+      { id:'rate',   label:'Rate Limit',       kind:'neutral', icon:'fluent:top-speed-24-regular',      blurb:'Cap how often an agent may call a tool family.' },
+      { id:'time',   label:'Time Window',      kind:'neutral', icon:'fluent:clock-24-regular',          blurb:'Only allow tool calls within an approved time window.' },
+    ];
+  }
+  rt(id) { return this.RTYPES().find(r=>r.id===id); }
+
+  // Structured condition fields per rule type — replaces raw JSON authoring.
+  FIELDS(id) {
+    return {
+      scope: [ ['scope','Required scope','text','jira:write'], ['tool_pattern','Applies to tools','text','jira__*'] ],
+      tool:  [ ['tool','Tool','text','jira__delete_issue'], ['applies','Applies to','agents','All agents'] ],
+      agent: [ ['agent_id','Agent','text','legacy-agent'], ['tool_pattern','Blocked tool pattern','text','github__*'] ],
+      group: [ ['group','Group','text','hr-group'], ['tool','Tool','text','slack__send_dm'] ],
+      rate:  [ ['agent_id','Agent','text','billing-agent'], ['limit','Max calls / min','number','100'], ['tool_pattern','On tools','text','jira__*'] ],
+      time:  [ ['from','Allowed from (UTC)','time','08:00'], ['to','Allowed until (UTC)','time','20:00'], ['applies','Applies to','agents','All agents'] ],
+    }[id] || [];
+  }
+  // Build the equivalent JSON payload from structured fields (advanced view).
+  buildJson() {
+    const c = this.state.cond, f = this.FIELDS(this.state.rt), o = {};
+    f.forEach(fd => { const v = c[fd[0]] !== undefined ? c[fd[0]] : ''; if (v!=='') o[fd[0]] = fd[2]==='number' ? Number(v) : v; });
+    if (this.state.target) o.target = this.state.target;
+    return JSON.stringify(o, null, 2);
+  }
+  // Human-readable condition summary (mirrors the rules-table Condition column).
+  summarize() {
+    const c = (k) => this.state.cond[k] || null, code = (t)=>'\u201c'+t+'\u201d';
+    switch (this.state.rt) {
+      case 'scope': return c('scope') ? ('Requires '+code(c('scope'))+' for '+(c('tool_pattern')||'matching')+' tools') : 'Requires a scope for a tool family';
+      case 'tool': return c('tool') ? ((this.state.action==='deny'?'Blocks ':'Allows ')+code(c('tool'))+' for all agents') : 'Controls a specific tool';
+      case 'agent': return c('agent_id') ? (code(c('agent_id'))+' \u2192 '+(c('tool_pattern')||'tools')) : 'Restricts one agent';
+      case 'group': return c('group') ? ('Only '+code(c('group'))+' may call '+(c('tool')||'the tool')) : 'Restricts a tool to a group';
+      case 'rate': return c('agent_id') ? (code(c('agent_id'))+': max '+(c('limit')||'N')+' calls/min on '+(c('tool_pattern')||'tools')) : 'Caps call rate';
+      case 'time': return 'No tool calls outside '+(c('from')||'08:00')+'\u2013'+(c('to')||'20:00')+' UTC';
+      default: return 'Define the condition';
+    }
+  }
+
+  // ── Existing rules (from the current integrated Policy rules page) ────────
+  RULES() {
+    return [
+      { type:'scope', cond:'Requires <code>jira:write</code> for all <code>jira__</code> tools', action:'deny', active:true },
+      { type:'tool', cond:'Blocks <code>jira__delete_issue</code> for all agents', action:'deny', active:true },
+      { type:'agent', cond:'<code>legacy-agent</code> blocked from <code>github__</code> tools', action:'deny', active:true, conflict:true },
+      { type:'group', cond:'Only <code>hr-group</code> can call <code>slack__send_dm</code>', action:'deny', active:true },
+      { type:'rate', cond:'<code>billing-agent</code>: max 100 calls/min on <code>jira__</code>', action:'deny', active:false },
+      { type:'time', cond:'All agents: no tool calls outside 08:00\u201320:00 UTC', action:'deny', active:true },
+    ];
+  }
+
+  // ── Primitives ────────────────────────────────────────────────────────────
+  pill(text, kind, small) {
+    const map = { success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' }, warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--warning-800)' }, danger:{ bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' }, info:{ bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' }, neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' } };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:small?'10.5px':'11.5px', fontWeight:600, lineHeight:1, padding:small?'2px 7px':'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  card(kids, extra) { return this.h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', ...(extra||{}) } }, kids); }
+  th(label, w) { return this.h('th', { style:{ textAlign:'left', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px 14px', borderBottom:'1px solid var(--line)', whiteSpace:'nowrap', width:w||'auto', background:'var(--surface-2)' } }, label); }
+  td(kids, extra) { return this.h('td', { style:{ padding:'11px 14px', fontSize:'13px', color:'var(--ink-700)', borderBottom:'1px solid var(--line)', verticalAlign:'middle', ...(extra||{}) } }, kids); }
+  btn(label, opts) { opts = opts || {}; const primary=opts.kind==='primary'; const h=this.h; return h('button', { onClick:opts.onClick, style:{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'7px', height:opts.sm?'34px':'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid '+(primary?'var(--main-rsa-red)':'var(--line-strong)'), background:primary?'var(--main-rsa-red)':'var(--surface)', color:primary?'#fff':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:primary?700:600, cursor:'pointer', whiteSpace:'nowrap', width:opts.full?'100%':'auto' }, 'style-hover':primary?{ background:'var(--main-rsa-dark-red)' }:{ background:'var(--surface-2)' } }, opts.icon?h('iconify-icon', { icon:opts.icon, style:{ fontSize:'17px' } }):null, label); }
+  section(kids) { return this.h('div', { style:{ padding:'0 32px 20px' } }, kids); }
+  code(html) { return this.h('span', { style:{ fontSize:'12.5px', color:'var(--ink-700)' }, dangerouslySetInnerHTML:{ __html: html.replace(/<code>/g,'<code style="font-family:var(--font-mono,monospace);font-size:11.5px;background:var(--surface-3);padding:1px 5px;border-radius:4px;color:var(--ink-900)">') } }); }
+
+  // ── Rules table ─────────────────────────────────────────────────────────
+  getRules() { return this.state.rules || this.RULES(); }
+  mutRules(fn) { const cur = this.getRules().slice(); fn(cur); this.setState({ rules:cur, menu:null }); }
+  rowActBtn(icon, title, on, danger) {
+    const h = this.h;
+    return h('button', { title, onClick:(e)=>{ e.stopPropagation(); on(); }, style:{ width:'30px', height:'30px', display:'grid', placeItems:'center', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', background:'var(--surface)', cursor:'pointer', color: danger?'var(--main-rsa-dark-red)':'var(--ink-500)' }, 'style-hover':{ background:'var(--surface-2)', color: danger?'var(--main-rsa-dark-red)':'var(--ink-900)', borderColor: danger?'#E4C6C2':'var(--line-strong)' } }, h('iconify-icon', { icon, style:{ fontSize:'16px' } }));
+  }
+  rulesTable() {
+    const h = this.h, rules = this.getRules(), audit = this.state.audit;
+    return this.card(h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'880px' } },
+      h('thead', null, h('tr', null, this.th('Priority','80px'), this.th('Rule type'), this.th('Condition'), this.th('Action'), this.th('Status'), this.th('','120px'))),
+      h('tbody', null, rules.map((r,i)=>{ const rt=this.rt(r.type); return h('tr', { key:i },
+        this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } }, h('iconify-icon', { icon:'fluent:re-order-dots-vertical-24-regular', style:{ fontSize:'16px', color:'var(--ink-300)' } }), h('b', { style:{ color:'var(--ink-900)' } }, i+1))),
+        this.td(this.pill(rt.label, rt.kind)),
+        this.td(h('span', null, this.code(r.cond), r.conflict ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'4px', marginLeft:'8px', fontSize:'11px', color:'var(--warning-800)' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'14px' } }), 'priority conflict') : null)),
+        this.td(h('span', { style:{ display:'inline-flex', flexDirection:'column', gap:'3px', alignItems:'flex-start' } }, this.pill(r.action, 'danger', true), audit ? h('span', { style:{ fontSize:'10px', color:'var(--warning-800)', fontWeight:600 } }, 'recorded, not enforced') : null)),
+        this.td(this.pill(r.active?'Active':'Inactive', r.active?'success':'neutral', true)),
+        this.td(h('span', { style:{ display:'inline-flex', gap:'6px' } },
+          this.rowActBtn('fluent:edit-24-regular','Edit rule', ()=>this.setState({ open:true, tested:false })),
+          this.rowActBtn('fluent:copy-24-regular','Duplicate rule', ()=>this.mutRules(a=>a.splice(i+1,0,Object.assign({}, a[i], { active:false })))),
+          this.rowActBtn('fluent:delete-24-regular','Delete rule', ()=>this.mutRules(a=>a.splice(i,1)), true)), { textAlign:'right' })); })))), { overflow:'hidden' });
+  }
+
+  // ── Builder: rule-type picker ────────────────────────────────────────────
+  setRt(id) { this.setState({ rt:id, cond:{}, tested:false }); }
+  setCond(k, v) { this.setState(s=>({ cond:{ ...s.cond, [k]:v }, tested:false })); }
+  typeCard(t) {
+    const h = this.h, active = this.state.rt===t.id;
+    return h('button', { key:t.id, onClick:()=>this.setRt(t.id), style:{ appearance:'none', textAlign:'left', display:'flex', gap:'11px', alignItems:'flex-start', padding:'12px 13px', borderRadius:'var(--radius-md)', border:'1px solid '+(active?'var(--main-rsa-blue)':'var(--line)'), background: active?'var(--informational-50)':'var(--surface)', cursor:'pointer', boxShadow: active?'0 0 0 3px color-mix(in oklch, var(--main-rsa-blue) 14%, transparent)':'none' }, 'style-hover':{ borderColor:'var(--main-rsa-blue)' } },
+      h('span', { style:{ width:'34px', height:'34px', flexShrink:0, borderRadius:'var(--radius-md)', background: active?'var(--surface)':'var(--surface-2)', border:'1px solid var(--line)', display:'grid', placeItems:'center', color: active?'var(--main-rsa-blue)':'var(--ink-500)' } }, h('iconify-icon', { icon:t.icon, style:{ fontSize:'19px' } })),
+      h('span', { style:{ minWidth:0 } }, h('span', { style:{ display:'block', fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, t.label), h('span', { style:{ display:'block', fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px', lineHeight:1.4 } }, t.blurb)));
+  }
+
+  // ── Builder: structured condition fields ─────────────────────────────────
+  fieldRow(fd) {
+    const h = this.h, [key,label,type,ph] = fd, val = this.state.cond[key]||'';
+    const base = { width:'100%', height:'40px', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'0 12px', fontFamily: type==='text'?'var(--font-mono, monospace)':'var(--font-ui)', fontSize: type==='text'?'12.5px':'13.5px', color:'var(--ink-900)', outline:'none', background:'var(--surface)' };
+    let control;
+    if (type==='agents') control = h('select', { value:val||ph, onChange:(e)=>this.setCond(key,e.target.value), style:base }, ['All agents','Specific agent','Specific role','Specific group'].map(o=>h('option',{key:o,value:o},o)));
+    else if (type==='time') control = h('input', { type:'time', value:val||ph, onChange:(e)=>this.setCond(key,e.target.value), style:base });
+    else if (type==='number') control = h('input', { inputMode:'numeric', value:val, placeholder:ph, onChange:(e)=>this.setCond(key,e.target.value), style:{ ...base, maxWidth:'160px' } });
+    else control = h('input', { value:val, placeholder:ph, onChange:(e)=>this.setCond(key,e.target.value), style:base });
+    return h('div', { key:key, style:{ marginBottom:'13px' } }, h('label', { style:{ display:'block', fontSize:'11.5px', fontWeight:600, color:'var(--ink-500)', marginBottom:'6px' } }, label), control);
+  }
+  guidedFields() {
+    const h = this.h, fields = this.FIELDS(this.state.rt);
+    return h('div', null,
+      fields.map(fd=>this.fieldRow(fd)),
+      h('div', { style:{ display:'flex', gap:'8px', alignItems:'flex-start', marginTop:'2px', padding:'10px 12px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', borderRadius:'var(--radius-md)' } },
+        h('iconify-icon', { icon:'fluent:eye-24-regular', style:{ fontSize:'16px', color:'var(--main-rsa-blue)', flexShrink:0, marginTop:'1px' } }),
+        h('span', { style:{ fontSize:'12px', color:'var(--secondary-700)', lineHeight:1.5 } }, 'In plain language: ', h('b', { style:{ color:'var(--ink-900)' } }, this.summarize()))));
+  }
+  advancedJson() {
+    const h = this.h;
+    return h('div', null,
+      h('div', { style:{ position:'relative' } },
+        h('textarea', { readOnly:true, value:this.buildJson(), rows:8, style:{ width:'100%', resize:'vertical', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'11px 13px', fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-900)', background:'var(--surface-2)', outline:'none', lineHeight:1.6 } })),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'6px', marginTop:'8px', fontSize:'12px', color:'var(--success)' } }, h('iconify-icon', { icon:'fluent:checkmark-circle-24-filled', style:{ fontSize:'15px' } }), h('b', null, 'Valid JSON'), h('span', { style:{ color:'var(--ink-500)', fontWeight:400 } }, '\u2014 generated from the fields above; edit inline for advanced cases')));
+  }
+
+  actionCard(id, label, intent, icon, tone) {
+    const h = this.h, active = this.state.action===id;
+    return h('button', { key:id, onClick:()=>this.setState({ action:id, tested:false }), style:{ flex:1, display:'flex', flexDirection:'column', gap:'6px', alignItems:'flex-start', textAlign:'left', padding:'11px 12px', borderRadius:'var(--radius-md)', border:'1px solid '+(active?tone:'var(--line)'), background: active?'color-mix(in oklch, '+tone+' 8%, var(--surface))':'var(--surface)', cursor:'pointer', boxShadow: active?'0 0 0 3px color-mix(in oklch, '+tone+' 16%, transparent)':'none' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'7px', width:'100%' } }, h('iconify-icon', { icon, style:{ fontSize:'18px', color:tone } }), h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, label), active?h('iconify-icon', { icon:'fluent:checkmark-circle-24-filled', style:{ fontSize:'15px', color:tone, marginLeft:'auto' } }):null),
+      h('span', { style:{ fontSize:'10.5px', fontWeight:700, textTransform:'uppercase', letterSpacing:'.03em', color:'var(--ink-700)' } }, intent));
+  }
+
+  // ── Natural-language authoring (fallback when no template fits) ─────────
+  nlTranslate() {
+    const s = (this.state.nl||'').toLowerCase();
+    let rt = 'tool';
+    if (/scope|permission to|oauth/.test(s)) rt='scope';
+    else if (/rate|per minute|calls\/min|throttle|limit .*calls|max \d+/.test(s)) rt='rate';
+    else if (/time|hour|outside|between \d|window|after hours|business hours/.test(s)) rt='time';
+    else if (/group|team members|only .* can/.test(s)) rt='group';
+    else if (/agent|bot\b|\bsp\b|service account/.test(s)) rt='agent';
+    const cond = {};
+    const scope = s.match(/([a-z]+:[a-z]+)/); if (scope) cond.scope = scope[1];
+    const pat = (this.state.nl||'').match(/([a-z]+__[a-z_*]*)/i); if (pat) { cond.tool_pattern = pat[1]; cond.tool = pat[1]; }
+    const num = s.match(/(?:max|limit|more than|up to|no more than)?\s*(\d{1,6})\b/); if (num && /rate|call|per|min|limit|throttle/.test(s)) cond.limit = num[1];
+    const agent = (this.state.nl||'').match(/\b([a-z][a-z0-9-]*-(?:agent|bot|sync|deployer|reviewer|exporter))\b/i); if (agent) cond.agent_id = agent[1];
+    const times = (this.state.nl||'').match(/(\d{1,2}:\d{2})/g); if (times && times.length>=2) { cond.from = times[0]; cond.to = times[1]; }
+    const act = /deny|block|forbid|prevent|not allowed|disallow/.test(s) ? 'deny' : /escalate|approval|review|hitl|human/.test(s) ? 'escalate' : /allow|permit|let/.test(s) ? 'allow' : this.state.action;
+    this.setState({ rt, cond, action:act, mode:'guided', nlParsed:true, tested:false });
+  }
+  nlSection() {
+    const h = this.h, parsed = this.state.nlParsed && this.state.nl.trim();
+    return h('div', { style:{ border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', background:'var(--surface-2)', padding:'14px 15px', marginBottom:'24px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'9px' } },
+        h('iconify-icon', { icon:'fluent:wand-24-regular', style:{ fontSize:'18px', color:'var(--main-rsa-blue)' } }),
+        h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, 'Describe the rule in plain words'),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)', marginLeft:'auto' } }, 'optional')),
+      h('p', { style:{ margin:'0 0 10px', fontSize:'11.5px', lineHeight:1.5, color:'var(--ink-500)' } }, 'If none of the rule types fit, describe what you want in your own words and we\u2019ll draft the rule for you to review below.'),
+      h('textarea', { value:this.state.nl, placeholder:'e.g. Don\u2019t let billing-agent call more than 100 jira__ tools per minute', onChange:(e)=>this.setState({ nl:e.target.value, nlParsed:false }), rows:2, style:{ width:'100%', resize:'vertical', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'9px 11px', fontFamily:'var(--font-ui)', fontSize:'13px', color:'var(--ink-900)', outline:'none', background:'var(--surface)' } }),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', marginTop:'10px' } },
+        h('button', { onClick:()=>this.state.nl.trim() && this.nlTranslate(), style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'36px', padding:'0 14px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-blue)', background:'var(--surface)', color:'var(--main-rsa-blue)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:700, cursor:'pointer' }, 'style-hover':{ background:'var(--informational-50)' } }, h('iconify-icon', { icon:'fluent:sparkle-24-regular', style:{ fontSize:'16px' } }), 'Translate to rule'),
+        parsed ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'6px', fontSize:'12px', fontWeight:600, color:'var(--success)' } }, h('iconify-icon', { icon:'fluent:checkmark-circle-24-filled', style:{ fontSize:'15px' } }), 'Drafted \u2014 review the fields below') : null));
+  }
+
+  drawer() {
+    const h = this.h; if (!this.state.open) return null;
+    const close = () => this.setState({ open:false });
+    const t = this.rt(this.state.rt), guided = this.state.mode==='guided';
+    const seg = (id, label) => h('button', { onClick:()=>this.setState({ mode:id }), style:{ border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12px', fontWeight:600, padding:'5px 11px', borderRadius:'7px', color: this.state.mode===id?'var(--ink-900)':'var(--ink-500)', background: this.state.mode===id?'var(--surface)':'transparent', boxShadow: this.state.mode===id?'var(--shadow-sm)':'none' } }, label);
+    const sectionTitle = (n, label, hint) => h('div', { style:{ display:'flex', alignItems:'baseline', gap:'9px', marginBottom:'12px' } }, h('span', { style:{ width:'22px', height:'22px', flexShrink:0, borderRadius:'999px', background:'var(--ink-900)', color:'#fff', fontSize:'11px', fontWeight:700, display:'grid', placeItems:'center' } }, String(n)), h('span', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--ink-900)' } }, label), hint?h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, hint):null);
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:60 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'560px', maxWidth:'96vw', background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.16)', zIndex:61, display:'flex', flexDirection:'column', animation:'pb-slide .18s ease' } },
+        // header
+        h('div', { style:{ padding:'18px 24px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px', flexShrink:0 } },
+          h('div', null, h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'5px' } }, 'Policy'), h('div', { style:{ fontSize:'18px', fontWeight:800, color:'var(--ink-900)' } }, 'New policy rule')),
+          h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+        // body
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'20px 24px' } },
+          this.nlSection(),
+          // 1 rule type
+          sectionTitle(1,'Rule type'),
+          h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'9px', marginBottom:'24px' } }, this.RTYPES().map(rt=>this.typeCard(rt))),
+          // 2 conditions
+          h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'12px' } },
+            h('div', { style:{ display:'flex', alignItems:'baseline', gap:'9px' } }, h('span', { style:{ width:'22px', height:'22px', flexShrink:0, borderRadius:'999px', background:'var(--ink-900)', color:'#fff', fontSize:'11px', fontWeight:700, display:'grid', placeItems:'center' } }, '2'), h('span', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--ink-900)' } }, 'Conditions')),
+            h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } }, seg('guided','Guided'), seg('advanced','Advanced (JSON)'))),
+          h('div', { style:{ marginBottom:'24px' } }, guided ? this.guidedFields() : this.advancedJson()),
+          // 3 target
+          sectionTitle(3,'Target / audience','optional'),
+          h('input', { value:this.state.target, placeholder:'e.g. github \u2014 leave blank to apply across all MCP servers', onChange:(e)=>this.setState({ target:e.target.value, tested:false }), style:{ width:'100%', height:'40px', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'0 12px', fontFamily:'var(--font-ui)', fontSize:'13.5px', color:'var(--ink-900)', outline:'none', background:'var(--surface)', marginBottom:'24px' } }),
+          // 4 action
+          sectionTitle(4,'Action'),
+          h('div', { style:{ display:'flex', gap:'9px', marginBottom:'20px' } },
+            this.actionCard('allow','Allow','Permit','fluent:checkmark-circle-24-regular','var(--success)'),
+            this.actionCard('deny','Deny','Block','fluent:dismiss-circle-24-regular','var(--danger)'),
+            this.actionCard('escalate','Escalate','Send to HITL','fluent:person-clock-24-regular','var(--warning-800)')),
+          // test result
+          this.state.tested ? h('div', { style:{ animation:'pb-fade .16s ease', border:'1px solid var(--status-success-border)', background:'var(--status-success-bg)', borderRadius:'var(--radius-md)', padding:'13px 15px' } },
+            h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'8px' } }, h('iconify-icon', { icon:'fluent:beaker-24-filled', style:{ fontSize:'17px', color:'var(--success)' } }), h('b', { style:{ fontSize:'13px', color:'var(--ink-900)' } }, 'Test result \u2014 dry run')),
+            h('div', { style:{ fontSize:'12.5px', color:'var(--ink-700)', lineHeight:1.6 } }, 'Evaluated against the last 24h of tool calls: this rule would have matched ', h('b', null, '38 calls'), ' and returned ', this.pill(this.state.action, this.state.action==='allow'?'success':this.state.action==='deny'?'danger':'warning', true), '. No conflict with higher-priority rules.')) : null),
+        // footer
+        h('div', { style:{ flexShrink:0, borderTop:'1px solid var(--line)', padding:'14px 24px', background:'var(--surface)' } },
+          h('div', { style:{ display:'flex', gap:'10px' } },
+            h('button', { onClick:()=>this.setState({ tested:true }), style:{ flex:'0 0 auto', display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'7px', height:'42px', padding:'0 18px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon:'fluent:play-24-regular', style:{ fontSize:'16px' } }), 'Test rule'),
+            this.btn('Save rule', { kind:'primary', icon:'fluent:save-24-regular', full:true, onClick:close })),
+          h('div', { style:{ fontSize:'11px', color:'var(--ink-300)', textAlign:'center', marginTop:'9px' } }, 'Rule becomes active on the next tool call.'))));
+  }
+
+  page() {
+    const h = this.h;
+    return h('div', null,
+      h('div', { style:{ height:'56px', background:'var(--surface)', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'9px', padding:'0 28px', fontSize:'13px', color:'var(--ink-500)' } },
+        h('span', null, 'Acme Corp'), h('span', { style:{ color:'var(--ink-300)' } }, '/'), h('span', null, 'Production'), h('span', { style:{ color:'var(--ink-300)' } }, '/'), h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'Policy rules'), h('span', { style:{ marginLeft:'10px' } }, this.pill('Concept','info'))),
+      this.state.audit ? h('div', { style:{ padding:'16px 32px 0' } }, this.card(h('div', { style:{ display:'flex', alignItems:'center', gap:'14px', padding:'14px 18px' } },
+        h('iconify-icon', { icon:'fluent:eye-24-regular', style:{ fontSize:'22px', color:'var(--ink-500)', flexShrink:0 } }),
+        h('div', { style:{ flex:1, minWidth:0 } },
+          h('div', { style:{ marginBottom:'3px' } }, h('b', { style:{ fontSize:'13.5px', color:'var(--ink-900)' } }, 'Audit-only mode is active')),
+          h('div', { style:{ fontSize:'12.5px', lineHeight:1.5, color:'var(--ink-700)' } }, 'Deny and Escalate decisions are ', h('b', { style:{ color:'var(--ink-900)' } }, 'recorded but not enforced'), ' \u2014 every tool call still proceeds as Allow.')),
+        h('button', { onClick:()=>this.setState({ audit:false }), style:{ flexShrink:0, display:'inline-flex', alignItems:'center', gap:'7px', height:'38px', padding:'0 15px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-900)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon:'fluent:shield-checkmark-24-regular', style:{ fontSize:'16px', color:'var(--ink-500)' } }), 'Enforce rules now'))) ) : null,
+      h('div', { style:{ padding:'26px 32px 16px', display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'16px', flexWrap:'wrap' } },
+        h('div', null,
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, 'Policy'),
+          h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, letterSpacing:'-.015em', color:'var(--type-heading)', margin:'0 0 6px' } }, 'Policy rules'),
+          h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'720px' } }, 'Rules evaluate top-down on every tool call \u2014 the first match wins. Drag to reorder priority.')),
+        this.h('div', { style:{ display:'flex', gap:'10px', alignItems:'center' } },
+          this.state.audit ? null : this.btn('Enable audit-only mode', { icon:'fluent:eye-24-regular', onClick:()=>this.setState({ audit:true }) }),
+          this.btn('New rule', { kind:'primary', icon:'fluent:add-24-regular', onClick:()=>this.setState({ open:true, tested:false }) }))),
+      this.section(this.rulesTable()),
+      this.drawer());
+  }
+  renderVals() { return { page: this.page() }; }
+}
+</script>
+</body>
+</html>

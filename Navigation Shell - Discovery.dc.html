@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="rsa-shell.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:9px;height:9px;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;}
+    .nav-scroll-light::-webkit-scrollbar-thumb{background:var(--line-strong);}
+    /* Collapsible left nav */
+    aside[data-nav-collapsed="1"]{width:66px !important;}
+    aside[data-nav-collapsed="1"] .nav-txt{display:none !important;}
+    aside[data-nav-collapsed="1"] .nav-row{justify-content:center !important;padding-left:0 !important;padding-right:0 !important;gap:0 !important;}
+    aside[data-nav-collapsed="1"] .nav-seclabel{height:0 !important;padding:0 !important;margin:10px 18px 4px !important;overflow:hidden !important;color:transparent !important;border-top:1px solid rgba(255,255,255,.1);}
+    aside[data-nav-collapsed="1"] .nav-brand{justify-content:center !important;}
+  </style>
+</helmet>
+
+<div style="display:flex;height:100vh;width:100%;font-family:var(--font-ui);background:var(--surface-2);color:var(--ink-900);overflow:hidden;">
+
+  <aside data-nav-collapsed="{{ navCol }}" style="width:256px;flex-shrink:0;background:var(--main-rsa-black);display:flex;flex-direction:column;overflow:hidden;transition:width .16s ease;">
+
+    <div class="nav-brand" style="display:flex;align-items:center;gap:12px;padding:18px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08);">
+      <img src="assets/rsa-icon-white.png" alt="RSA" style="height:26px;width:auto;display:block;flex-shrink:0;">
+      <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;">
+        <span style="font-family:var(--font-ui);font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;">{{ suiteTitle }}</span>
+        {{ suiteSubtitleNode }}
+      </div>
+    </div>
+
+    <div class="nav-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 0 14px;">
+      <div class="nav-row" title="{{ overview.title }}" style="{{ overview.style }}" style-hover="{{ overview.hoverStyle }}" onClick="{{ overview.onClick }}">
+        <iconify-icon icon="{{ overview.icon }}" style="{{ overview.iconStyle }}"></iconify-icon>
+        <span class="nav-txt" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ overview.label }}</span>
+      </div>
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+        <div class="nav-seclabel" style="font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:12px 22px 5px;">{{ sec.label }}</div>
+        <sc-for list="{{ sec.items }}" as="item" hint-placeholder-count="3">
+          <div class="nav-row" title="{{ item.title }}" style="{{ item.style }}" style-hover="{{ item.hoverStyle }}" onClick="{{ item.onClick }}">
+            <iconify-icon icon="{{ item.icon }}" style="{{ item.iconStyle }}"></iconify-icon>
+            <div class="nav-txt" style="display:flex;flex-direction:column;flex:1;min-width:0;">
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.label }}</span>
+              <sc-if value="{{ item.hasSub }}" hint-placeholder-val="{{ false }}">
+                <span style="{{ item.subStyle }}">{{ item.sub }}</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{ item.hasBadge }}" hint-placeholder-val="{{ false }}">
+              <span class="nav-txt" style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+            </sc-if>
+            <sc-if value="{{ item.isLocked }}" hint-placeholder-val="{{ false }}">
+              <iconify-icon class="nav-txt" icon="fluent:lock-closed-24-regular" style="{{ item.lockStyle }}"></iconify-icon>
+            </sc-if>
+          </div>
+        </sc-for>
+      </sc-for>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding:8px 0 8px;">
+      <div class="nav-row" title="{{ settings.title }}" style="{{ settings.style }}" style-hover="{{ settings.hoverStyle }}" onClick="{{ settings.onClick }}">
+        <iconify-icon icon="{{ settings.icon }}" style="{{ settings.iconStyle }}"></iconify-icon>
+        <span class="nav-txt" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ settings.label }}</span>
+      </div>
+      <div class="nav-row" style="display:flex;align-items:center;gap:10px;padding:6px 18px;margin-top:4px;">
+        <div style="width:32px;height:32px;border-radius:999px;background:var(--main-rsa-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">AK</div>
+        <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;flex:1;">
+          <span style="font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ava Karlsson</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Security admin</span>
+        </div>
+        <iconify-icon class="nav-txt" icon="fluent:chevron-up-down-24-regular" style="font-size:16px;color:rgba(255,255,255,.4);flex-shrink:0;"></iconify-icon>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;">
+
+    <header style="height:66px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;font-size:13px;color:var(--ink-500);">
+        <button title="Toggle navigation" onClick="{{ toggleNav }}" style="width:36px;height:36px;margin-right:4px;flex-shrink:0;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-700);" style-hover="{{ iconBtnHover }}">
+          <iconify-icon icon="{{ navToggleIcon }}" style="font-size:19px;"></iconify-icon>
+        </button>
+        <span>Acme Corp</span>
+        <button title="Switch environment" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-700);font-family:var(--font-ui);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;" style-hover="{{ iconBtnHover }}">
+          <span style="width:7px;height:7px;border-radius:999px;background:var(--success);flex-shrink:0;"></span>
+          <span>{{ envName }}</span>
+          <iconify-icon icon="fluent:chevron-down-24-regular" style="font-size:13px;color:var(--ink-300);"></iconify-icon>
+        </button>
+        <span style="color:var(--ink-300);">/</span>
+        <sc-if value="{{ hasSection }}" hint-placeholder-val="{{ true }}">
+          <span>{{ pageSection }}</span>
+          <span style="color:var(--ink-300);">/</span>
+        </sc-if>
+        <span style="font-weight:700;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pageTitle }}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+        <div style="display:flex;gap:2px;padding:3px;background:var(--surface-3);border-radius:var(--radius-md);" title="Switch product module">
+          <sc-for list="{{ skuButtons }}" as="skb" hint-placeholder-count="3">
+            <button style="{{ skb.style }}" onClick="{{ skb.onClick }}">{{ skb.text }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:0 12px;height:38px;width:200px;">
+          <iconify-icon icon="heroicons:magnifying-glass" style="font-size:16px;color:var(--ink-300);"></iconify-icon>
+          <input placeholder="Search…" style="border:0;outline:0;background:transparent;flex:1;min-width:0;font-family:var(--font-ui);font-size:13px;color:var(--ink-900);">
+        </div>
+        <button style="width:38px;height:38px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-700);position:relative;" style-hover="{{ iconBtnHover }}">
+          <iconify-icon icon="fluent:alert-24-regular" style="font-size:19px;"></iconify-icon>
+          <span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:999px;background:var(--main-rsa-red);border:1.5px solid var(--surface);"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-scroll-light" style="flex:1;overflow-y:auto;position:relative;">
+      {{ contentNode }}
+    </div>
+  </main>
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#1c1e22">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1c1e22"/>
+    <rect x="0" y="0" width="330" height="800" fill="#141519"/>
+    <rect x="44" y="70" width="150" height="20" rx="6" fill="#E03C31"/>
+    <rect x="44" y="150" width="220" height="14" rx="7" fill="#3a4048"/>
+    <rect x="44" y="196" width="242" height="40" rx="10" fill="rgba(40,156,255,.20)"/>
+    <rect x="64" y="210" width="150" height="12" rx="6" fill="#289CFF"/>
+    <rect x="44" y="256" width="200" height="14" rx="7" fill="#3a4048"/>
+    <rect x="420" y="90" width="360" height="34" rx="8" fill="#ffffff"/>
+    <rect x="420" y="170" width="720" height="120" rx="14" fill="#ffffff"/>
+    <rect x="420" y="314" width="720" height="300" rx="14" fill="#ffffff"/>
+  </svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = { sku: 'd', active: 'overview', navCollapsed: (function(){ try { return localStorage.getItem('rsaNavCollapsed') === '1'; } catch (e) { return false; } })() };
+
+  componentDidMount() {
+    try { localStorage.setItem('rsaSku', 'd'); } catch (e) {}
+    let id = (location.hash || '').replace(/^#/, '');
+    try { if (!id) id = localStorage.getItem('rsaNavTarget') || ''; localStorage.removeItem('rsaNavTarget'); } catch (e) {}
+    // Cross-page deep link: open a specific identity's record in the registry (#5).
+    try {
+      const openName = localStorage.getItem('rsaOpenIdentity') || '';
+      localStorage.removeItem('rsaOpenIdentity');
+      if (openName) {
+        const row = this.D().inv.find(x => x.name === openName);
+        if (row) { this.setState({ active: 'agents', detailId: row.id, detailTab: 'details' }); return; }
+      }
+    } catch (e) {}
+    if (id && (id === 'overview' || id === 'settings' || this.findItem(id))) this.setState({ active: id });
+  }
+
+  // ── New IA (from the integrated Discovery + Gateway structure) ──────────
+  navFor(sku) {
+    const shadow      = { id:'shadow',      label:'Shadow findings',  icon:'flag',              badge:'47', badgeType:'yellow' };
+    const agents      = { id:'agents',      label:'Agents and NHIs',  icon:'people-team' };
+    const graph       = { id:'graph',       label:'Identity graph',   icon:'flowchart' };
+    const mcp         = { id:'mcp',         label:'MCP servers',      icon:'server' };
+    const posture     = { id:'posture',     label:'Posture and risk', icon:'data-trending' };
+    const auditReports= { id:'auditReports',label:'Audit and reports',icon:'document-bullet-list' };
+    const auditLog    = { id:'auditLog',    label:'Audit log',        icon:'document-bullet-list' };
+    const sessions    = { id:'sessions',    label:'Sessions',         icon:'play-circle',        badge:'3', badgeType:'yellow' };
+    const hitl        = { id:'hitl',        label:'HITL queue',       icon:'person-clock',       badge:'1', badgeType:'yellow' };
+    const roles       = { id:'roles',       label:'Roles and scopes', icon:'shield-checkmark' };
+    const policyRules = { id:'policyRules', label:'Policy rules',     icon:'gavel' };
+    const agentMgmt   = { id:'agentMgmt',   label:'Agent management', icon:'people-team' };
+    const connectors  = { id:'connectors',  label:'Connectors',       icon:'plug-connected' };
+    const tenant      = { id:'tenant',      label:'Tenant and IdP',   icon:'building' };
+    const instances   = { id:'instances',   label:'Gateway instances',icon:'grid' };
+
+    // Section labels come from the shared IA source of truth (RSAShell.SECTIONS)
+    // so sidebar, breadcrumb and eyebrow can never drift apart.
+    const S = (window.RSAShell && window.RSAShell.SECTIONS) || { inventory:'Inventory', monitor:'Monitor', policy:'Policy' };
+
+    if (sku === 'd') return {
+      title:'Discover', subtitle:'',
+      sections:[
+        { label:S.inventory, items:[shadow, posture, agents, graph, mcp] },
+        { label:S.monitor,   items:[auditReports] },
+        { label:S.policy,    items:[{ id:'policyLocked', label:'Policy', icon:'gavel', locked:true, sub:'Requires Gateway' }] },
+      ],
+    };
+    if (sku === 'g') return {
+      title:'MCP Gateway', subtitle:'Standalone',
+      sections:[
+        { label:S.inventory, items:[mcp, agentMgmt] },
+        { label:S.monitor,   items:[sessions, hitl, auditLog] },
+        { label:S.policy,    items:[roles, policyRules] },
+      ],
+    };
+    return {
+      title:'RSA agentic security', subtitle:'Integrated suite',
+      sections:[
+        { label:S.inventory, items:[shadow, posture, agents, graph, mcp] },
+        { label:S.monitor,   items:[sessions, hitl, auditLog] },
+        { label:S.policy,    items:[roles, policyRules] },
+      ],
+    };
+  }
+
+  DESC() {
+    return {
+      shadow:'Unregistered agents and non-human identities detected across your environment, ranked by risk and ready to claim.',
+      agents:'The registry of every agent and non-human identity — discovered, registered, and enrolled — in one record.',
+      agentMgmt:'Manage the agents connected through the Gateway — their scopes, backends, and runtime state.',
+      graph:'The relationship graph linking identities, their owners, and the resources they reach.',
+      mcp:'Model Context Protocol servers with trust badges and the registration workflow.',
+      posture:'Risk scoring and posture findings across the estate.',
+      auditReports:'Registry and workflow events, plus exportable posture and compliance reports.',
+      auditLog:'Every call decision and workflow event affecting a non-human identity, in one trail.',
+      sessions:'Live and recent Gateway sessions — what each agent is doing right now.',
+      hitl:'Actions awaiting human approval before they execute — the human-in-the-loop queue.',
+      roles:'Roles and scopes that define what each identity is allowed to reach.',
+      policyRules:'The rules that govern agent access, evaluated on every Gateway call.',
+      connectors:'Data sources and connectors feeding discovery.',
+      overview:'A live view of your agentic security estate — the KPIs, health, and activity that matter today.',
+      settings:'Workspace, members, connectors, and administration.',
+      tenant:'Tenant configuration and the identity providers federated into this workspace.',
+      instances:'Deploy and manage the gateway instances running in your environment.',
+      policyLocked:'Policy enforcement is part of the Gateway module. Add Gateway to unlock HITL, roles, and policy rules.',
+    };
+  }
+
+  CTA() {
+    return {
+      shadow:{ l:'Triage findings', i:'fluent:checkmark-24-regular' },
+      agents:{ l:'Add identity', i:'fluent:add-24-regular' },
+      agentMgmt:{ l:'Add identity', i:'fluent:add-24-regular' },
+      graph:{ l:'Change focus', i:'fluent:target-24-regular' },
+      mcp:{ l:'Register server', i:'fluent:add-24-regular' },
+      posture:{ l:'Run scan', i:'fluent:arrow-sync-24-regular' },
+      auditReports:{ l:'Export report', i:'fluent:arrow-download-24-regular' },
+      auditLog:{ l:'Export log', i:'fluent:arrow-download-24-regular' },
+      sessions:{ l:'View live sessions', i:'fluent:play-24-regular' },
+      hitl:{ l:'Review queue', i:'fluent:person-clock-24-regular' },
+      roles:{ l:'New role', i:'fluent:add-24-regular' },
+      policyRules:{ l:'New policy', i:'fluent:add-24-regular' },
+      connectors:{ l:'Add connector', i:'fluent:add-24-regular' },
+      tenant:{ l:'Manage tenant', i:'fluent:settings-24-regular' },
+      instances:{ l:'Deploy gateway', i:'fluent:add-24-regular' },
+    };
+  }
+
+  findItem(id) {
+    if (id === 'overview') return { id:'overview', label:'Overview', icon:'home' };
+    if (id === 'settings') return { id:'settings', label:'Settings', icon:'settings' };
+    for (const s of this.navFor(this.state.sku).sections)
+      for (const it of s.items) if (it.id === id) return it;
+    return null;
+  }
+
+  firstItem(sku) {
+    const secs = this.navFor(sku).sections;
+    for (const s of secs) for (const it of s.items) if (!it.locked) return it.id;
+    return null;
+  }
+
+  setSku(sku) {
+    let active = this.state.active;
+    // does the current active item still exist (and isn't locked) in the new sku?
+    const secs = this.navFor(sku).sections;
+    let ok = active === 'overview' || active === 'settings';
+    for (const s of secs) for (const it of s.items) if (it.id === active && !it.locked) ok = true;
+    if (!ok) active = this.firstItem(sku);
+    this.setState({ sku, active });
+  }
+
+  toggleNav() {
+    this.setState(s => { const v = !s.navCollapsed; try { localStorage.setItem('rsaNavCollapsed', v ? '1' : '0'); } catch (e) {} return { navCollapsed: v }; });
+  }
+  resolve(it) {
+    const isLocked = !!it.locked;
+    const isActive = this.state.active === it.id && !isLocked;
+    const badge = it.badge || '';
+    const badgeType = it.badgeType || 'grey';
+
+    const base = { display:'flex', alignItems:'center', gap:'10px', padding:'8px 12px', margin:'1px 10px', borderRadius:'8px', fontFamily:'var(--font-ui)', fontSize:'13px', lineHeight:'1.25', transition:'background .12s, color .12s', userSelect:'none', cursor: isLocked ? 'default' : 'pointer' };
+
+    let style, hoverStyle, iconColor;
+    if (isActive) {
+      style = { ...base, background:'rgba(40,156,255,.16)', color:'#fff', fontWeight:600, boxShadow:'inset 2px 0 0 #289CFF' };
+      hoverStyle = { background:'rgba(40,156,255,.16)' };
+      iconColor = '#289CFF';
+    } else if (isLocked) {
+      style = { ...base, color:'rgba(255,255,255,.38)', fontWeight:500 };
+      hoverStyle = {};
+      iconColor = 'rgba(255,255,255,.28)';
+    } else {
+      style = { ...base, color:'rgba(255,255,255,.75)', fontWeight:500 };
+      hoverStyle = { background:'rgba(255,255,255,.06)', color:'#fff' };
+      iconColor = 'rgba(255,255,255,.55)';
+    }
+
+    const badgeStyles = {
+      red:    { flexShrink:0, fontSize:'11px', fontWeight:600, padding:'1px 7px', borderRadius:'999px', background:'rgba(236,55,47,.2)', color:'#F5B3AA' },
+      yellow: { flexShrink:0, fontSize:'11px', fontWeight:700, padding:'1px 7px', borderRadius:'999px', background:'rgba(237,204,52,.22)', color:'#F4DD65' },
+      grey:   { flexShrink:0, fontSize:'10.5px', fontWeight:600, padding:'1px 8px', borderRadius:'999px', background:'rgba(255,255,255,.08)', color:'rgba(255,255,255,.6)', border:'1px solid rgba(255,255,255,.14)' },
+    };
+
+    return {
+      id: it.id,
+      label: it.label,
+      title: it.label,
+      icon: 'fluent:' + it.icon + '-24-' + (isActive ? 'filled' : 'regular'),
+      style, hoverStyle,
+      iconStyle: { fontSize:'19px', flexShrink:0, color: iconColor },
+      hasSub: !!it.sub,
+      sub: it.sub || '',
+      subStyle: { fontSize:'11px', fontWeight:400, color:'rgba(255,255,255,.42)', marginTop:'1px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' },
+      hasBadge: !!badge,
+      badge,
+      badgeStyle: badgeStyles[badgeType] || badgeStyles.grey,
+      isLocked,
+      lockStyle: { fontSize:'14px', color:'rgba(255,255,255,.35)', flexShrink:0 },
+      onClick: isLocked ? () => {} : (it.id === 'graph' ? () => { window.location.href = 'Identity Graph.dc.html'; } : it.id === 'mcp' ? () => { window.location.href = 'MCP Servers.dc.html'; } : () => this.setState({ active: it.id })),
+    };
+  }
+
+  // ══ Mapped content (ported from the Discovery prototype) ══════════════════
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  D() {
+    if (this._d) return this._d;
+    const people = { 'p-mchen':'Maya Chen','p-jrao':'Jaya Rao','p-aclark':'Andre Clarke','p-bkim':'Ben Kim','p-svogel':'Sara Vogel','p-tlee':'Theo Lee','p-rnaidu':'Reva Naidu','p-dosei':'Dami Osei','p-mfox':'Mira Fox','p-egar':'Elena Garza' };
+    const apps = { 'app-ledger':'Atlas Ledger','app-claims':'Beacon Claims','app-cx':'Helio CX Workbench','app-research':'Drift Research Copilot','app-pipeline':'Foundry Data Pipeline','app-rev':'Pivot Revenue Ops','app-sec':'Watchtower SecOps','app-marketing':'Halo Marketing Suite','app-hr':'Mosaic HR Service','app-search':'Lumen Internal Search' };
+    const inv = [
+      { id:'nhi-0', name:'drift-research-copilot', type:'supervised_agent', typeLabel:'Supervised agent', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'critical', state:'Active', env:'production', model:'Claude Sonnet 4.5', runtime:'LangGraph', autonomy:'Supervised', delegation:'On-behalf-of', tools:['jira.search','pg.query','confluence.search'], lastActive:'just now', rotated:9 },
+      { id:'nhi-1', name:'sentinel-soar-bot', type:'autonomous_agent', typeLabel:'Autonomous agent', source:'Manual', owner:'p-aclark', app:'app-sec', risk:'critical', state:'Active', env:'production', model:'Claude Opus 4', runtime:'LangGraph · self-hosted', autonomy:'Autonomous', delegation:'Service identity', tools:['edr.quarantine','okta.revoke_session','pager.create'], lastActive:'2 min ago', rotated:4 },
+      { id:'nhi-2', name:'m365-sales-research-agent', type:'supervised_agent', typeLabel:'Supervised agent', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Entra Agent ID', autonomy:'Supervised', delegation:'On-behalf-of', tools:['crm.read','crm.update','mail.send'], lastActive:'3 min ago', rotated:18 },
+      { id:'nhi-3', name:'m365-copilot-studio-marketing', type:'human_bound_agent', typeLabel:'Human-bound agent', source:'Microsoft Entra ID', owner:'p-mfox', app:'app-marketing', risk:'medium', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Copilot Studio', autonomy:'Human-bound', delegation:'Per-user (delegated)', tools:['sharepoint.read','mail.send','crm.update'], lastActive:'8 min ago', rotated:22 },
+      { id:'nhi-4', name:'sa-ledger-recon', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'Entra service principal', tools:[], lastActive:'4 hr ago', rotated:412 },
+      { id:'nhi-5', name:'sp-ledger-recon', type:'service_account', typeLabel:'Service account', source:'AWS IAM', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM user', tools:[], lastActive:'4 hr ago', rotated:412 },
+      { id:'nhi-6', name:'oauth-zapier-prod', type:'oauth_app', typeLabel:'OAuth app', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:null, runtime:'OAuth grant (Zapier)', tools:[], lastActive:'22 min ago', rotated:198 },
+      { id:'nhi-7', name:'lumen-vector-indexer', type:'workload_identity', typeLabel:'Workload identity', source:'AWS IAM', owner:'p-egar', app:'app-search', risk:'medium', state:'Active', env:'production', model:null, runtime:'EKS IRSA', tools:[], lastActive:'7 min ago', rotated:31 },
+      { id:'nhi-8', name:'mosaic-hr-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-dosei', app:'app-hr', risk:'medium', state:'Active', env:'production', model:null, runtime:'Okta workflow', tools:[], lastActive:'12 min ago', rotated:60 },
+      { id:'nhi-9', name:'cx-helio-bot', type:'bot_account', typeLabel:'Bot account', source:'Okta', owner:'p-rnaidu', app:'app-cx', risk:'medium', state:'Active', env:'production', model:null, runtime:'Slack bot · Okta-federated', tools:[], lastActive:'1 min ago', rotated:76 },
+      { id:'nhi-10', name:'foundry-ci-deployer', type:'ci_cd_identity', typeLabel:'CI/CD identity', source:'AWS IAM', owner:'p-bkim', app:'app-pipeline', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM role · GitHub OIDC', tools:[], lastActive:'14 min ago', rotated:0 },
+      { id:'nhi-11', name:'legacy-perl-cron', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:null, app:null, risk:'medium', state:'Active', env:'production', model:null, runtime:'Unknown', tools:[], lastActive:'11 mo ago', rotated:1042, stale:true },
+      { id:'nhi-12', name:'pivot-rev-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-tlee', app:'app-rev', risk:'low', state:'Suspended', env:'staging', model:null, runtime:'Okta service principal', tools:[], lastActive:'3 d ago', rotated:88 },
+      { id:'nhi-13', name:'confluence-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'low', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['search','fetch','create_page'], lastActive:'5 min ago', rotated:12 },
+      { id:'nhi-14', name:'snowflake-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-bkim', app:'app-pipeline', risk:'medium', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['query','list_tables'], lastActive:'2 min ago', rotated:20 },
+      { id:'nhi-15', name:'claude-desktop-localmcp@corp-laptop-mc14', type:'mcp_server', typeLabel:'MCP server', source:'CrowdStrike Falcon', owner:null, app:null, risk:'high', state:'Discovered', env:'production', model:null, runtime:'Local MCP (stdio) · macOS endpoint', trust:'in-the-wild', tools:['fs.read','fs.write','shell.exec'], lastActive:'6 min ago', rotated:0 },
+      { id:'nhi-16', name:'mcp-filesystem-devbox', type:'mcp_server', typeLabel:'MCP server', source:'Client-config reader', owner:null, app:null, risk:'medium', state:'Discovered', env:'dev', model:null, runtime:'MCP server (stdio) · workstation', trust:'unknown', tools:['fs.read','fs.list','git.read'], lastActive:'2 hr ago', rotated:0 },
+      { id:'nhi-17', name:'session://drift-research-copilot/8f3a2c', type:'runtime_session', typeLabel:'Runtime session', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'medium', state:'Active', env:'production', model:null, runtime:'Live session · expires in 22m', tools:['jira.search','pg.query'], lastActive:'just now', rotated:0 },
+    ];
+    const connectors = [
+      { label:'Microsoft Entra ID', kind:'Identity provider', status:'healthy', sync:'2 min ago', discovered:38, d24:14 },
+      { label:'Okta', kind:'Identity provider', status:'healthy', sync:'3 min ago', discovered:22, d24:8 },
+      { label:'AWS IAM', kind:'Cloud', status:'healthy', sync:'7 min ago', discovered:29, d24:11 },
+      { label:'CrowdStrike Falcon', kind:'Endpoint / EDR', status:'degraded', sync:'12 min ago', discovered:9, d24:3, note:'Rate-limited by Falcon API' },
+      { label:'Microsoft Defender', kind:'Endpoint / EDR', status:'healthy', sync:'4 min ago', discovered:12, d24:5 },
+      { label:'MCP Gateway', kind:'MCP', status:'healthy', sync:'1 min ago', discovered:14, d24:4 },
+    ];
+    const shadow = [
+      { id:'sf-011', name:'Service account "github-runner-svc"', type:'Service account', sev:'high', source:'CrowdStrike Falcon', detected:'8 min ago', owner:'p-bkim', conf:0.62, evidence:'Privileged service account active on 14 hosts under unusual hours. No matching Entra SP or AWS IAM user — likely a self-hosted CI runner that bypassed registry.' },
+      { id:'sf-005', name:'IAM user: ml-research-bot (long-lived key)', type:'Service account', sev:'critical', source:'AWS IAM', detected:'5 hr ago', owner:null, conf:0.35, evidence:'AWS IAM user with access key age 743 days. Inline policy grants s3:Get* on s3://corpora-research. No MFA. Not in any CMDB or terraform state.' },
+      { id:'sf-001', name:'MCP server in client config: "filesystem-mcp"', type:'MCP server', sev:'high', source:'Client-config reader', detected:'12 min ago', owner:'p-bkim', conf:0.66, evidence:'A client-config reader parsed a developer\u2019s Claude Desktop / Cursor config. Exposes fs.read + shell.exec but was never registered behind the Gateway.' },
+      { id:'sf-002', name:'Entra SP: claims-langchain-prod', type:'Service account', sev:'high', source:'Microsoft Entra ID', detected:'38 min ago', owner:'p-svogel', conf:0.82, evidence:'Service principal created via PIM with admin-consented Mail.Read + Sites.Read.All. Name pattern suggests an AI workload. No registry entry, no parent app.' },
+      { id:'sf-003', name:'Entra SP: sentinel-soar-experiment', type:'Service account', sev:'high', source:'Microsoft Entra ID', detected:'1 hr ago', owner:'p-aclark', conf:0.79, evidence:'Same publisher app as claims-langchain-prod, created within the same 24h window. Admin-consented Sites.Read.All + Files.ReadWrite.All.' },
+      { id:'sf-006', name:'Copilot Studio agent: "Helio CX FAQ"', type:'Human-bound agent', sev:'medium', source:'Microsoft Entra ID', detected:'4 hr ago', owner:'p-rnaidu', conf:0.81, evidence:'Copilot Studio agent published into M365; consumes SharePoint and queries the internal CX wiki. No registry entry, no declared owner team.' },
+      { id:'sf-007', name:'IRSA role: langchain-rsa-prod (broad S3)', type:'Workload identity', sev:'high', source:'AWS IAM', detected:'6 hr ago', owner:'p-egar', conf:0.68, evidence:'EKS pod identity (IRSA) with trust policy bound to ns=research-sandbox. Inline policy: s3:Get*, s3:List* on financial-reports-archive. No parent app linkage.' },
+      { id:'sf-010', name:'IAM access keys: sa-decommissioned-team', type:'Service account', sev:'medium', source:'AWS IAM', detected:'4 d ago', owner:null, conf:0.28, evidence:'IAM user belonging to a team disbanded 3 months ago. 4 active access keys, oldest 612 days. Still used daily by an unknown workload.' },
+    ];
+    const audit = [
+      { ts:'14:22:08', actor:'system', action:'discovery.merge', target:'sa-ledger-recon \u21c4 sp-ledger-recon', meta:'confidence=0.94' },
+      { ts:'14:21:54', actor:'maya.chen', action:'identity.update', target:'drift-research-copilot', meta:'risk_tier=high \u2192 critical' },
+      { ts:'14:18:02', actor:'system', action:'shadow.detected', target:'claims-langchain-prod (Entra SP)', meta:'severity=high' },
+      { ts:'14:11:31', actor:'andre.clarke', action:'finding.quarantine', target:'pivot-rev-sync', meta:'reason=stale_180d' },
+      { ts:'14:02:17', actor:'system', action:'connector.sync', target:'AWS IAM (acct prod)', meta:'discovered=4' },
+      { ts:'13:55:00', actor:'jaya.rao', action:'owner.assign', target:'sa-ledger-recon', meta:'owner=p-jrao' },
+      { ts:'13:44:21', actor:'system', action:'posture.detect', target:'legacy-perl-cron', meta:'orphan, stale' },
+      { ts:'13:30:08', actor:'sara.vogel', action:'identity.register', target:'claims-triage-langchain', meta:'taxonomy=supervised_agent' },
+      { ts:'13:14:55', actor:'system', action:'connector.degraded', target:'CrowdStrike Falcon', meta:'rate_limited_by_falcon_api' },
+    ];
+    this._d = { people, apps, inv, connectors, shadow, audit, total: 132, prodCount: 118 };
+    return this._d;
+  }
+
+  pill(text, kind) {
+    const map = {
+      success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' },
+      warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--status-warning-text)' },
+      danger: { bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' },
+      info:   { bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' },
+      neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' },
+      orange: { bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' },
+    };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'11.5px', fontWeight:600, lineHeight:1, padding:'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  riskKind(r) { return { critical:'danger', high:'orange', medium:'warning', low:'neutral' }[r] || 'neutral'; }
+  stateKind(s) { return { Active:'success', Suspended:'warning', Discovered:'info', Pending:'info', Quarantined:'danger', Decommissioned:'neutral' }[s] || 'neutral'; }
+  riskPill(r) { return this.pill(r[0].toUpperCase()+r.slice(1), this.riskKind(r)); }
+  card(kids, extra) { return this.h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', ...(extra||{}) } }, kids); }
+
+  curEyebrow() {
+    const nav = this.navFor(this.state.sku);
+    const id = this.state.active;
+    if (id === 'overview' || id === 'settings') return nav.title;
+    for (const s of nav.sections) if (s.items.some(x => x.id === id)) return s.label;
+    return nav.title;
+  }
+  pageHead(title, lede, actions) {
+    return this.h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'24px', padding:'32px 40px 18px' } },
+      this.h('div', { style:{ minWidth:0 } },
+        this.h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, this.curEyebrow()),
+        this.h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, color:'var(--type-heading)', margin:'0 0 6px', letterSpacing:'-.015em' } }, title),
+        this.h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'680px' } }, lede),
+      ),
+      actions ? this.h('div', { style:{ display:'flex', gap:'10px', flexShrink:0 } }, actions) : null,
+    );
+  }
+  btn(label, opts) {
+    opts = opts || {};
+    const primary = opts.primary;
+    return this.h('button', { onClick:opts.onClick, style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid '+(primary?'var(--main-rsa-red)':'var(--line-strong)'), background:primary?'var(--main-rsa-red)':'var(--surface)', color:primary?'#fff':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:primary?700:600, cursor:'pointer', whiteSpace:'nowrap' }, 'style-hover': primary?{ background:'var(--main-rsa-dark-red)' }:{ background:'var(--surface-2)' } },
+      opts.icon ? this.h('iconify-icon', { icon:opts.icon, style:{ fontSize:'17px' } }) : null, label);
+  }
+  section(kids, extra) { return this.h('div', { style:{ padding:'0 40px 24px', ...(extra||{}) } }, kids); }
+
+  filterChip(label, value) {
+    const h = this.h;
+    return h('button', { style:{ display:'inline-flex', alignItems:'center', gap:'6px', height:'32px', padding:'0 11px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:500, cursor:'pointer' } },
+      h('span', { style:{ color:'var(--ink-500)' } }, label),
+      h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, value),
+      h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'14px', color:'var(--ink-300)' } }));
+  }
+  segTabs(tabs, active, onPick) {
+    const h = this.h;
+    return h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } },
+      tabs.map(t => h('button', { key:t.id, onClick:()=>onPick(t.id), style:{ display:'inline-flex', alignItems:'center', gap:'6px', border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'6px 12px', borderRadius:'7px', color: active===t.id?'var(--ink-900)':'var(--ink-500)', background: active===t.id?'var(--surface)':'transparent', boxShadow: active===t.id?'var(--shadow-sm)':'none' } },
+        t.label, h('span', { style:{ color:'var(--ink-300)', fontWeight:600 } }, t.count))));
+  }
+  th(label, w) { return this.h('th', { style:{ textAlign:'left', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px 14px', borderBottom:'1px solid var(--line)', whiteSpace:'nowrap', width:w||'auto', background:'var(--surface-2)' } }, label); }
+  td(kids, extra) { return this.h('td', { style:{ padding:'11px 14px', fontSize:'13px', color:'var(--ink-700)', borderBottom:'1px solid var(--line)', verticalAlign:'middle', ...(extra||{}) } }, kids); }
+  ownerCell(id) {
+    const h = this.h, d = this.D();
+    if (!id) return this.pill('Unowned', 'orange');
+    const name = d.people[id]; const initials = name.split(' ').map(x=>x[0]).join('');
+    return h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } },
+      h('span', { style:{ width:'22px', height:'22px', borderRadius:'999px', background:'var(--secondary-100,#dbe4ec)', color:'var(--secondary-700)', fontSize:'10px', fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center' } }, initials),
+      h('span', { style:{ color:'var(--ink-900)' } }, name));
+  }
+  toolChips(tools, max) {
+    const h = this.h; const shown = tools.slice(0, max||3); const extra = tools.length-shown.length;
+    return h('span', { style:{ display:'inline-flex', gap:'4px', flexWrap:'wrap' } },
+      shown.map((t,i)=>h('span', { key:i, style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11px', padding:'2px 6px', borderRadius:'var(--radius-sm)', background:'var(--surface-3)', color:'var(--ink-700)' } }, t)),
+      extra>0 ? h('span', { style:{ fontSize:'11px', color:'var(--ink-500)', alignSelf:'center' } }, '+'+extra) : null);
+  }
+
+  // ── Agents and NHIs (Inventory) ─────────────────────────────────────────
+  // ── Posture → inventory filter + contextual row actions (newly built) ────
+  FINDINGS = {
+    orphan:    { label:'Orphan (no owner)',       pred:(n)=>!n.owner },
+    stale:     { label:'Stale (≥ 60d idle)',  pred:(n)=>!!n.stale },
+    unrotated: { label:'Unrotated > 180 days',    pred:(n)=>(n.rotated||0) > 180 },
+    noparent:  { label:'No parent application',   pred:(n)=>!n.app },
+    clean:     { label:'Clean / compliant',       pred:(n)=>!!n.owner && !!n.app && (n.rotated||0) <= 180 && !n.stale && n.state !== 'Discovered' },
+  };
+  TYPEFILTERS = {
+    agents:    { label:'AI agents',                    types:['supervised_agent','autonomous_agent','human_bound_agent'] },
+    mcp:       { label:'MCP server / tool',            types:['mcp_server'] },
+    workloads: { label:'Workloads & service accounts', types:['service_account','workload_identity','ci_cd_identity'] },
+    oauth:     { label:'OAuth / API / bots',           types:['oauth_app','bot_account'] },
+  };
+  gotoFinding(finding) { /* nav */ this.setState({ active:'agents', invScope:'all', invFilter:{ finding }, detailId:null, rowStatus:{} }); }
+  gotoCell(type, finding) { this.setState({ active:'agents', invScope:'all', invFilter:{ type, finding }, detailId:null, rowStatus:{} }); }
+  setRowStatus(id, label) { this.setState(s => ({ rowStatus:{ ...(s.rowStatus||{}), [id]:label } })); }
+  clearRowStatus(id) { this.setState(s => { const r = { ...(s.rowStatus||{}) }; delete r[id]; return { rowStatus:r }; }); }
+
+  invFilterPills() {
+    const h = this.h, f = this.state.invFilter || {};
+    if (!f.finding && !f.type) return null;
+    const setF = (nf) => this.setState({ invFilter: (nf.finding||nf.type)?nf:null, rowStatus:{} });
+    const pill = (pre, label, onX) => h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'28px', padding:'0 5px 0 11px', borderRadius:'999px', background:'var(--informational-50)', border:'1px solid #BCD7EE', color:'var(--ink-900)', fontSize:'12px', fontWeight:600 } },
+      h('span', null, h('span', { style:{ color:'var(--ink-500)', fontWeight:600 } }, pre+' '), label),
+      h('button', { onClick:onX, title:'Remove filter', style:{ display:'grid', placeItems:'center', width:'20px', height:'20px', borderRadius:'999px', border:0, background:'transparent', cursor:'pointer', color:'var(--ink-500)' }, 'style-hover':{ background:'var(--surface-3)', color:'var(--ink-900)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'15px' } })));
+    return h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap' } },
+      h('span', { style:{ fontSize:'11.5px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)' } }, 'Filtered by'),
+      f.type ? pill('Type:', this.TYPEFILTERS[f.type].label, ()=>setF({ finding:f.finding })) : null,
+      f.finding ? pill('Finding:', this.FINDINGS[f.finding].label, ()=>setF({ type:f.type })) : null,
+      h('button', { onClick:()=>this.setState({ invFilter:null, rowStatus:{} }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-500)', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:600, textDecoration:'underline' }, 'style-hover':{ color:'var(--main-rsa-red)' } }, 'Clear all'));
+  }
+
+  rowActionsCell(n) {
+    const h = this.h, st = (this.state.rowStatus||{})[n.id];
+    if (st) return h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'7px' } }, this.pill(st, 'neutral'),
+      h('button', { onClick:(e)=>{ e.stopPropagation(); this.clearRowStatus(n.id); }, title:'Undo', style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-300)', display:'grid', placeItems:'center' }, 'style-hover':{ color:'var(--ink-900)' } }, h('iconify-icon', { icon:'fluent:arrow-undo-24-regular', style:{ fontSize:'15px' } })));
+    const act = (icon, label, status, tone) => h('button', { onClick:(e)=>{ e.stopPropagation(); this.setRowStatus(n.id, status); }, title:label, style:{ display:'inline-flex', alignItems:'center', gap:'5px', height:'28px', padding:'0 9px', borderRadius:'var(--radius-md)', border:'1px solid '+(tone==='danger'?'#E4C6C2':'var(--line-strong)'), background:'var(--surface)', color:tone==='danger'?'var(--main-rsa-dark-red)':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:600, cursor:'pointer', whiteSpace:'nowrap' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon, style:{ fontSize:'14px' } }), label);
+    return h('div', { style:{ display:'flex', gap:'6px', flexWrap:'wrap' } },
+      !n.owner ? act('fluent:person-add-24-regular', 'Assign owner', 'Owner requested') : null,
+      act('fluent:shield-24-regular', 'Quarantine', 'Quarantined', 'danger'),
+      act('fluent:eye-off-24-regular', 'Suppress', 'Suppressed'),
+      act('fluent:dismiss-24-regular', 'Dismiss', 'Dismissed'));
+  }
+
+  sc_agents() {
+    const h = this.h, d = this.D();
+    const scope = this.state.invScope || 'all';
+    const agentTypes = ['autonomous_agent','supervised_agent','human_bound_agent'];
+    const f = this.state.invFilter || {};
+    const actionsMode = !!(f.finding || f.type);
+    let rows = d.inv.filter(n => n.type !== 'runtime_session');
+    if (scope === 'agents') rows = rows.filter(n => agentTypes.includes(n.type));
+    if (f.type && this.TYPEFILTERS[f.type]) rows = rows.filter(n => this.TYPEFILTERS[f.type].types.includes(n.type));
+    if (f.finding && this.FINDINGS[f.finding]) rows = rows.filter(this.FINDINGS[f.finding].pred);
+    const isAgents = scope === 'agents';
+    let head = isAgents
+      ? [this.th('Agent','22%'), this.th('Model · Runtime'), this.th('Autonomy'), this.th('Tools declared'), this.th('Owner'), this.th('Risk'), this.th('State'), this.th('Last active')]
+      : [this.th('Identity name','24%'), this.th('Type'), this.th('Source'), this.th('Owner'), this.th('Parent app'), this.th('Risk'), this.th('State'), this.th('Last active')];
+    if (actionsMode) head = head.concat([this.th('Actions','200px')]);
+    const row = (n) => h('tr', { key:n.id, onClick:()=>this.setState({detailId:n.id, detailTab:'details'}), style:{ cursor:'pointer', background: this.state.detailId===n.id?'var(--surface-3)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+      isAgents ? [
+        this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, n.name), { key:'a' }),
+        this.td(h('span', null, h('div', { style:{ color:'var(--ink-900)' } }, n.model||'—'), h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, n.runtime)), { key:'b' }),
+        this.td(this.pill(n.autonomy||'—', n.autonomy==='Autonomous'?'danger':n.autonomy==='Supervised'?'warning':'neutral'), { key:'c' }),
+        this.td(this.toolChips(n.tools), { key:'d' }),
+        this.td(this.ownerCell(n.owner), { key:'e' }),
+        this.td(this.riskPill(n.risk), { key:'f' }),
+        this.td(this.pill(n.state, this.stateKind(n.state)), { key:'g' }),
+        this.td(n.lastActive, { key:'h', style:{ color:'var(--ink-500)' } }),
+        actionsMode ? this.td(this.rowActionsCell(n), { key:'z', onClick:(e)=>e.stopPropagation() }) : null,
+      ] : [
+        this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)', fontFamily: n.name.includes('://')?'var(--font-mono, monospace)':'inherit', fontSize: n.name.includes('://')?'12px':'13px' } }, n.name), { key:'a' }),
+        this.td(h('div', { style:{ display:'flex', flexDirection:'column', alignItems:'flex-start', gap:'4px' } },
+          h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, n.typeLabel),
+          (n.trust && window.RSAShell) ? window.RSAShell.trustBadge(n.trust, { compact:true, title:'MCP trust — click the row, then open its full trust record' }) : null), { key:'b' }),
+        this.td(n.source, { key:'c' }),
+        this.td(this.ownerCell(n.owner), { key:'d' }),
+        this.td(n.app ? d.apps[n.app] : this.pill('No parent app','orange'), { key:'e' }),
+        this.td(this.riskPill(n.risk), { key:'f' }),
+        this.td(this.pill(n.state, this.stateKind(n.state)), { key:'g' }),
+        this.td(n.lastActive, { key:'h', style:{ color:'var(--ink-500)' } }),
+        actionsMode ? this.td(this.rowActionsCell(n), { key:'z', onClick:(e)=>e.stopPropagation() }) : null,
+      ]);
+    return h('div', { style:{ position:'relative' } },
+      this.pageHead('Agents and NHIs', 'The registry of every agent and non-human identity — discovered, registered, and enrolled — in one record. Click any row to open its identity record.', [
+        this.btn('Export CSV', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('Add identity', { primary:true, icon:'fluent:add-24-regular', onClick:()=>this.openIntake() }),
+      ]),
+      this.section(h('div', null,
+        h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', marginBottom:'14px', flexWrap:'wrap' } },
+          this.segTabs([ {id:'all',label:'All identities',count:d.total}, {id:'agents',label:'AI agents',count:34} ], scope, (s)=>this.setState({invScope:s})),
+          h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } },
+            this.filterChip('Type','All'), this.filterChip('Source','All'), this.filterChip('Risk','All'), this.filterChip('State','All'))),
+        this.card(h('div', null,
+          actionsMode ? h('div', { style:{ padding:'12px 16px', borderBottom:'1px solid var(--line)' } }, this.invFilterPills()) : null,
+          h('div', { style:{ padding:'11px 16px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'10px', color:'var(--ink-500)', fontSize:'12.5px' } },
+            h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'15px' } }),
+            h('span', null, actionsMode ? ('Showing '+rows.length+' identit'+(rows.length===1?'y':'ies')+' matching this finding') : ('Showing '+rows.length+' of '+d.total+' identities')),
+            h('span', { style:{ marginLeft:'auto', color:'var(--ink-300)' } }, 'Sorted by risk')),
+          h('div', { style:{ overflowX:'auto' } },
+            h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'860px' } },
+              h('thead', null, h('tr', null, head)),
+              h('tbody', null, rows.length ? rows.map(row) : h('tr', null, h('td', { colSpan: head.length, style:{ padding:'26px 16px', textAlign:'center', fontSize:'13px', color:'var(--ink-500)' } }, 'No identities in the current sample match this filter.'))))),
+        ), { overflow:'hidden' }),
+      )),
+      this.state.detailId ? this.detailPanel() : null,
+    );
+  }
+
+  detailPanel() {
+    const h = this.h, d = this.D();
+    const n = d.inv.find(x => x.id === this.state.detailId);
+    if (!n) return null;
+    const close = () => this.setState({ detailId:null });
+    const field = (k, v) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)' } },
+      h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'3px' } }, k),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-900)' } }, v));
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:40 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:((this.state.detailTab||'details')==='graph'?'600px':'440px'), background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.14)', zIndex:41, display:'flex', flexDirection:'column', transition:'width .2s var(--ease-standard, ease)' } },
+        h('div', { style:{ padding:'20px 24px 0' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'6px' } }, n.typeLabel),
+              h('div', { style:{ fontSize:'17px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, n.name)),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'8px', marginTop:'12px', flexWrap:'wrap' } }, this.riskPill(n.risk), this.pill(n.state, this.stateKind(n.state)), n.env?this.pill(n.env,'neutral'):null, (n.trust && window.RSAShell)?window.RSAShell.trustBadge(n.trust):null),
+          this.igTabBar(n)),
+        (this.state.detailTab||'details')==='graph' ? this.igBody(n) :
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'6px 24px 24px' } },
+          this.ownershipField(n),
+          field('Parent application', n.app ? d.apps[n.app] : 'None'),
+          field('Discovery source', n.source),
+          field('Runtime', n.runtime),
+          n.model ? field('Model', n.model) : null,
+          n.autonomy ? field('Autonomy · delegation', n.autonomy + ' · ' + (n.delegation||'—')) : null,
+          n.tools && n.tools.length ? field('Tools', this.toolChips(n.tools, 8)) : null,
+          field('Credential age', n.rotated + ' days' + (n.rotated>180?' · beyond SLA':'')),
+          field('Last active', n.lastActive),
+          n.type === 'mcp_server' ? h('a', { href:'MCP Servers.dc.html', onClick:()=>{ try { localStorage.setItem('rsaHighlightMcp', n.name); } catch (e) {} }, style:{ display:'inline-flex', alignItems:'center', gap:'8px', marginTop:'18px', height:'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, textDecoration:'none' }, 'style-hover':{ background:'var(--surface-2)' } },
+            h('iconify-icon', { icon:'fluent:server-24-regular', style:{ fontSize:'17px', color:'var(--main-rsa-blue)' } }),
+            'View full trust record',
+            h('iconify-icon', { icon:'fluent:arrow-right-24-regular', style:{ fontSize:'15px', marginLeft:'auto' } })) : null),
+      ),
+      this.state.reassignOpen ? this.reassignModal(n) : null);
+  }
+
+  // ── Ownership-claim flow (access-review Maintain/Revoke pattern) ────────
+  PEOPLE_META = {
+    'p-mchen':{ role:'Eng manager', team:'Knowledge AI' }, 'p-jrao':{ role:'Staff engineer', team:'Platform Finance' },
+    'p-aclark':{ role:'IGA operator', team:'Security' }, 'p-bkim':{ role:'Eng manager', team:'Data Platform' },
+    'p-svogel':{ role:'Senior engineer', team:'Claims Eng' }, 'p-tlee':{ role:'Eng manager', team:'Revenue Eng' },
+    'p-rnaidu':{ role:'Product manager', team:'CX' }, 'p-dosei':{ role:'IT admin', team:'People Ops' },
+    'p-mfox':{ role:'Ops lead', team:'Marketing' }, 'p-egar':{ role:'Staff engineer', team:'Knowledge AI' },
+  };
+  OWN_SUGGEST = { 'nhi-11':'p-jrao', 'nhi-15':'p-bkim', 'nhi-16':'p-bkim' };
+  ownSuggested(n) { return n.owner || this.OWN_SUGGEST[n.id] || 'p-aclark'; }
+  ownClaim(n) { return (this.state.ownClaim || {})[n.id] || null; }
+  doClaim(n, ownerId, via, note, fromId) {
+    this.setState(s => ({ ownClaim: { ...(s.ownClaim||{}), [n.id]:{ ownerId, via, note:note||'', from:fromId||null, ts:'just now', actor:'Ava Karlsson' } }, ownPanel:null, ownMenuOpen:false, reassignOpen:false, ownComment:'', reassignReason:'' }));
+  }
+  undoClaim(n) { this.setState(s => { const c = { ...(s.ownClaim||{}) }; delete c[n.id]; return { ownClaim:c }; }); }
+
+  ownAvatar(id, size) {
+    const h = this.h, name = this.D().people[id], initials = name.split(' ').map(x=>x[0]).join('');
+    return h('span', { style:{ width:(size||28)+'px', height:(size||28)+'px', flexShrink:0, borderRadius:'999px', background:'var(--secondary-100,#dbe4ec)', color:'var(--secondary-700)', fontSize:(size?11:10)+'px', fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center' } }, initials);
+  }
+
+  ownershipField(n) {
+    const h = this.h, d = this.D(), c = this.ownClaim(n);
+    const wrap = (kids) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)' } }, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'6px' } }, 'Owner'), kids);
+    if (c && c.via === 'snoozed') return wrap(h('div', { style:{ display:'flex', gap:'10px', alignItems:'flex-start', padding:'11px 13px', background:'var(--status-warning-bg)', border:'1px solid var(--status-warning-border)', borderRadius:'var(--radius-md)' } },
+      h('iconify-icon', { icon:'fluent:clock-24-regular', style:{ fontSize:'18px', color:'var(--warning-800)', flexShrink:0, marginTop:'1px' } }),
+      h('div', { style:{ flex:1 } },
+        h('div', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, 'Following up later \u2014 snoozed 30 days'),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-700)', marginTop:'2px', lineHeight:1.45 } }, 'Auto-resurfaces on the ownership queue if still unresolved. Suppressed by '+c.actor+' \u00b7 '+c.ts+'.'),
+        h('button', { onClick:()=>this.undoClaim(n), style:{ marginTop:'6px', border:0, background:'transparent', cursor:'pointer', color:'var(--type-link)', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:600, padding:0 } }, 'Undo'))));
+    if (c) return wrap(h('div', null,
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'9px' } }, this.ownAvatar(c.ownerId, 30), h('div', null,
+        h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, d.people[c.ownerId]),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, (this.PEOPLE_META[c.ownerId]||{}).role+' \u00b7 '+(this.PEOPLE_META[c.ownerId]||{}).team))),
+      h('div', { style:{ display:'flex', gap:'8px', alignItems:'flex-start', marginTop:'10px', padding:'9px 11px', background:'var(--status-success-bg)', border:'1px solid var(--status-success-border)', borderRadius:'var(--radius-md)' } },
+        h('iconify-icon', { icon:'fluent:checkmark-circle-24-filled', style:{ fontSize:'16px', color:'var(--success)', flexShrink:0, marginTop:'1px' } }),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-700)', lineHeight:1.45 } },
+          h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, c.via==='reassigned' ? 'Owner reassigned. ' : 'Ownership confirmed. '),
+          'Logged to audit as ', h('b', { style:{ fontWeight:600 } }, c.actor), ' \u00b7 '+c.ts+'.',
+          c.via==='reassigned' && c.from ? h('div', { style:{ marginTop:'2px' } }, 'Overrode suggested owner ', h('b', { style:{ fontWeight:600 } }, d.people[c.from]), c.note?(' \u2014 \u201c'+c.note+'\u201d'):'.') : (c.note?h('div', { style:{ marginTop:'2px' } }, '\u201c'+c.note+'\u201d'):null))),
+      h('button', { onClick:()=>this.undoClaim(n), style:{ marginTop:'8px', border:0, background:'transparent', cursor:'pointer', color:'var(--type-link)', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:600, padding:0 } }, 'Undo')));
+    if (n.owner) return wrap(h('div', { style:{ display:'flex', alignItems:'center', gap:'9px' } }, this.ownAvatar(n.owner, 30), h('div', null,
+      h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, d.people[n.owner]),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, (this.PEOPLE_META[n.owner]||{}).role+' \u00b7 '+(this.PEOPLE_META[n.owner]||{}).team))));
+    // Unowned → claim flow
+    const sug = this.ownSuggested(n), meta = this.PEOPLE_META[sug] || {};
+    return wrap(h('div', null,
+      h('div', { style:{ display:'flex', gap:'7px', alignItems:'center', marginBottom:'10px' } }, this.pill('Unowned','orange'), h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, 'Mandatory ownership not met')),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', padding:'10px 12px', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', marginBottom:'12px' } },
+        this.ownAvatar(sug, 32),
+        h('div', { style:{ flex:1, minWidth:0 } },
+          h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, d.people[sug]),
+          h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, meta.role+' \u00b7 '+meta.team)),
+        h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'10.5px', fontWeight:700, color:'var(--main-rsa-blue)', background:'var(--informational-50)', border:'1px solid #BCD7EE', borderRadius:'999px', padding:'3px 9px' } }, h('iconify-icon', { icon:'fluent:sparkle-24-filled', style:{ fontSize:'13px' } }), 'Suggested')),
+      this.ownSplit(n),
+      this.state.ownPanel === 'confirm' ? this.ownConfirmPanel(n) : null));
+  }
+
+  ownSplit(n) {
+    const h = this.h, menuOpen = this.state.ownMenuOpen;
+    const openConfirm = () => this.setState({ ownPanel:'confirm', ownMenuOpen:false, ownComment:'' });
+    const menuItem = (icon, label, desc, onClick) => h('button', { key:label, onClick, style:{ appearance:'none', display:'flex', gap:'10px', alignItems:'flex-start', width:'100%', textAlign:'left', padding:'9px 12px', border:0, borderBottom:'1px solid var(--line)', background:'transparent', cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)' } },
+      h('iconify-icon', { icon, style:{ fontSize:'17px', color:'var(--ink-500)', marginTop:'1px', flexShrink:0 } }),
+      h('span', null, h('span', { style:{ display:'block', fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, label), h('span', { style:{ display:'block', fontSize:'11px', color:'var(--ink-500)', marginTop:'1px', lineHeight:1.4 } }, desc)));
+    return h('div', { style:{ position:'relative', display:'inline-block' } },
+      h('div', { style:{ display:'inline-flex' } },
+        h('button', { onClick:openConfirm, style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'38px', padding:'0 15px', borderRadius:'var(--radius-md) 0 0 var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:'pointer' }, 'style-hover':{ background:'var(--main-rsa-dark-red)' } }, h('iconify-icon', { icon:'fluent:checkmark-24-regular', style:{ fontSize:'17px' } }), 'Confirm ownership'),
+        h('button', { 'aria-label':'More ownership actions', onClick:()=>this.setState({ ownMenuOpen:!menuOpen }), style:{ display:'grid', placeItems:'center', width:'38px', height:'38px', borderRadius:'0 var(--radius-md) var(--radius-md) 0', border:'1px solid var(--main-rsa-red)', borderLeft:'1px solid rgba(255,255,255,.35)', background:'var(--main-rsa-red)', color:'#fff', cursor:'pointer' }, 'style-hover':{ background:'var(--main-rsa-dark-red)' } }, h('iconify-icon', { icon: menuOpen?'fluent:chevron-up-24-regular':'fluent:chevron-down-24-regular', style:{ fontSize:'16px' } }))),
+      menuOpen ? h('div', { style:{ position:'absolute', top:'42px', left:0, width:'268px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-lg, 0 10px 30px rgba(0,0,0,.14))', zIndex:5, overflow:'hidden' } },
+        menuItem('fluent:checkmark-24-regular', 'Confirm ownership', 'Accept the suggested owner.', openConfirm),
+        menuItem('fluent:person-swap-24-regular', 'Reassign owner\u2026', 'Pick a different person.', ()=>this.setState({ reassignOpen:true, ownMenuOpen:false, reassignSel:this.ownSuggested(n), reassignSearch:'', reassignReason:'', reassignSort:{ key:'name', dir:1 } })),
+        h('div', { style:{ borderBottom:0 } }, menuItem('fluent:clock-24-regular', 'Follow up later', 'Snooze 30 days (Suppress).', ()=>this.doClaim(n, null, 'snoozed', '')))) : null);
+  }
+
+  ownConfirmPanel(n) {
+    const h = this.h, sug = this.ownSuggested(n);
+    return h('div', { style:{ marginTop:'12px', padding:'13px', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)' } },
+      h('div', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-900)', marginBottom:'8px' } }, 'Confirm '+this.D().people[sug]+' as owner'),
+      h('textarea', { value:this.state.ownComment||'', onChange:(e)=>this.setState({ ownComment:e.target.value }), placeholder:'Add a note (optional)', rows:3, style:{ width:'100%', resize:'vertical', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'9px 11px', fontFamily:'var(--font-ui)', fontSize:'12.5px', color:'var(--ink-900)', outline:'none', background:'var(--surface)' } }),
+      h('div', { style:{ display:'flex', justifyContent:'flex-end', gap:'8px', marginTop:'10px' } },
+        h('button', { onClick:()=>this.setState({ ownPanel:null }), style:{ height:'34px', padding:'0 14px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, cursor:'pointer' } }, 'Cancel'),
+        h('button', { onClick:()=>this.doClaim(n, sug, 'confirmed', this.state.ownComment), style:{ height:'34px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:700, cursor:'pointer' }, 'style-hover':{ background:'var(--main-rsa-dark-red)' } }, 'Submit')));
+  }
+
+  reassignModal(n) {
+    const h = this.h, d = this.D();
+    const sug = this.ownSuggested(n), close = () => this.setState({ reassignOpen:false });
+    const q = (this.state.reassignSearch||'').toLowerCase();
+    const sort = this.state.reassignSort || { key:'name', dir:1 };
+    const sel = this.state.reassignSel || sug;
+    let list = Object.keys(d.people).map(id => ({ id, name:d.people[id], role:(this.PEOPLE_META[id]||{}).role||'', team:(this.PEOPLE_META[id]||{}).team||'' }));
+    if (q) list = list.filter(p => (p.name+' '+p.role+' '+p.team).toLowerCase().includes(q));
+    list.sort((a,b)=>{ const av=(a[sort.key]||'').toLowerCase(), bv=(b[sort.key]||'').toLowerCase(); return av<bv?-sort.dir:av>bv?sort.dir:0; });
+    const sugItem = list.find(p => p.id===sug); const ordered = sugItem ? [sugItem, ...list.filter(p=>p.id!==sug)] : list;
+    const th = (label, key, w) => h('button', { key, onClick:()=>this.setState({ reassignSort:{ key, dir: sort.key===key ? -sort.dir : 1 } }), style:{ display:'inline-flex', alignItems:'center', gap:'4px', width:w, textAlign:'left', border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:0 } }, label, sort.key===key ? h('iconify-icon', { icon: sort.dir>0?'fluent:arrow-up-24-regular':'fluent:arrow-down-24-regular', style:{ fontSize:'12px' } }) : null);
+    const rowEl = (p) => { const isSel = sel===p.id, isSug = p.id===sug; return h('button', { key:p.id, onClick:()=>this.setState({ reassignSel:p.id }), style:{ appearance:'none', textAlign:'left', width:'100%', display:'grid', gridTemplateColumns:'26px 1.4fr 1fr 1fr', gap:'12px', alignItems:'center', padding:'10px 14px', border:0, borderBottom:'1px solid var(--line)', cursor:'pointer', background: isSel?'var(--surface-3)':'transparent' }, 'style-hover':{ background: isSel?'var(--surface-3)':'var(--surface-2)' } },
+      h('span', { style:{ width:'18px', height:'18px', borderRadius:'999px', border:'2px solid '+(isSel?'var(--main-rsa-blue)':'var(--line-strong)'), display:'grid', placeItems:'center' } }, isSel ? h('span', { style:{ width:'9px', height:'9px', borderRadius:'999px', background:'var(--main-rsa-blue)' } }) : null),
+      h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'9px', minWidth:0 } }, this.ownAvatar(p.id, 28), h('span', { style:{ minWidth:0 } }, h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'7px' } }, h('span', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, p.name), isSug ? h('span', { style:{ fontSize:'10px', fontWeight:700, color:'var(--main-rsa-blue)', background:'var(--informational-50)', border:'1px solid #BCD7EE', borderRadius:'999px', padding:'1px 7px' } }, 'Suggested') : null))),
+      h('span', { style:{ fontSize:'12.5px', color:'var(--ink-700)' } }, p.role),
+      h('span', { style:{ fontSize:'12.5px', color:'var(--ink-700)' } }, p.team)); };
+    const changed = sel !== sug;
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:60 } }),
+      h('div', { style:{ position:'fixed', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'min(640px, 94vw)', maxHeight:'88vh', background:'var(--surface)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-xl, 0 24px 60px rgba(0,0,0,.28))', zIndex:61, display:'flex', flexDirection:'column', overflow:'hidden' } },
+        h('div', { style:{ padding:'20px 24px 14px', borderBottom:'1px solid var(--line)' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', null, h('div', { style:{ fontSize:'17px', fontWeight:800, color:'var(--ink-900)' } }, 'Reassign owner'), h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', marginTop:'3px' } }, 'Choose who is accountable for ', h('b', { style:{ fontWeight:600, color:'var(--ink-700)' } }, n.name), '.')),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', height:'40px', padding:'0 12px', marginTop:'14px', background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)' } },
+            h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'17px', color:'var(--ink-300)' } }),
+            h('input', { value:this.state.reassignSearch||'', onChange:(e)=>this.setState({ reassignSearch:e.target.value }), placeholder:'Search people by name, role, or team\u2026', style:{ flex:1, border:0, outline:0, background:'transparent', fontFamily:'var(--font-ui)', fontSize:'13.5px', color:'var(--ink-900)' } }))),
+        h('div', { style:{ display:'grid', gridTemplateColumns:'26px 1.4fr 1fr 1fr', gap:'12px', padding:'10px 14px', borderBottom:'1px solid var(--line)', background:'var(--surface-2)' } }, h('span', null), th('Name','name'), th('Role','role'), th('Team','team')),
+        h('div', { style:{ flex:1, overflowY:'auto', minHeight:'120px' } }, ordered.length ? ordered.map(rowEl) : h('div', { style:{ padding:'26px', textAlign:'center', fontSize:'13px', color:'var(--ink-500)' } }, 'No people match \u201c'+this.state.reassignSearch+'\u201d.')),
+        h('div', { style:{ padding:'14px 24px 18px', borderTop:'1px solid var(--line)' } },
+          h('div', { style:{ fontSize:'11.5px', fontWeight:600, color:'var(--ink-500)', marginBottom:'6px' } }, changed ? 'Reason for override' : 'Note', h('span', { style:{ fontWeight:400 } }, ' (optional)')),
+          h('textarea', { value:this.state.reassignReason||'', onChange:(e)=>this.setState({ reassignReason:e.target.value }), placeholder: changed ? 'Why are you overriding the suggested owner?' : 'Add a note', rows:2, style:{ width:'100%', resize:'vertical', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'9px 11px', fontFamily:'var(--font-ui)', fontSize:'12.5px', color:'var(--ink-900)', outline:'none', background:'var(--surface)' } }),
+          h('div', { style:{ display:'flex', justifyContent:'flex-end', gap:'8px', marginTop:'12px' } },
+            h('button', { onClick:close, style:{ height:'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, cursor:'pointer' } }, 'Cancel'),
+            h('button', { onClick:()=>this.doClaim(n, sel, changed?'reassigned':'confirmed', this.state.reassignReason, changed?sug:null), style:{ height:'40px', padding:'0 18px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:'pointer' }, 'style-hover':{ background:'var(--main-rsa-dark-red)' } }, changed ? 'Reassign owner' : 'Confirm owner')))));
+  }
+
+  // ── Identity graph (side-panel tab) ─────────────────────────────────────
+  // 1-hop, role-coloured mini-graph. Roles mirror the full Identity graph page
+  // (owner / agent / credential / tool / source). Radial ≤ threshold, else chips.
+  IG_THRESHOLD = 6;
+  // Aligned to the Identity graph canvas node model (Option A): identities + owner only.
+  IG_ROLE = {
+    user:    { label:'User',    soft:'#F7ECEA',                     ink:'var(--main-rsa-dark-red)' },
+    agent:   { label:'Agent',   soft:'var(--informational-50)',      ink:'var(--main-rsa-blue)' },
+    mcp:     { label:'MCP',     soft:'var(--status-success-bg)',     ink:'var(--success-700,#1F8A5B)' },
+    service: { label:'Service', soft:'var(--secondary-50,#eef2f6)',  ink:'var(--secondary-600)' },
+    oauth:   { label:'OAuth',   soft:'#FCEEE9',                     ink:'#B4471F' },
+  };
+  igKind(n) { const t = n.type; if (['supervised_agent','autonomous_agent','human_bound_agent','runtime_session'].includes(t)) return 'agent'; if (t === 'mcp_server') return 'mcp'; if (t === 'oauth_app') return 'oauth'; return 'service'; }
+  igAgentIcon(t) { return { supervised_agent:'fluent:sparkle-24-filled', autonomous_agent:'fluent:sparkle-24-filled', human_bound_agent:'fluent:sparkle-24-filled', mcp_server:'fluent:server-24-filled', service_account:'fluent:apps-24-filled', workload_identity:'fluent:cube-24-filled', ci_cd_identity:'fluent:branch-24-filled', oauth_app:'fluent:key-24-filled', bot_account:'fluent:bot-24-filled', runtime_session:'fluent:flash-24-filled' }[t] || 'fluent:circle-24-filled'; }
+  igSourceGlyph(s) { return { 'Microsoft Entra ID':'fluent:person-key-24-regular', 'Okta':'fluent:person-key-24-regular', 'AWS IAM':'fluent:cloud-24-regular', 'CrowdStrike Falcon':'fluent:shield-24-regular', 'Microsoft Defender':'fluent:shield-24-regular', 'MCP Gateway':'fluent:plug-connected-24-regular', 'Client-config reader':'fluent:laptop-24-regular', 'Manual':'fluent:hand-draw-24-regular' }[s] || 'fluent:link-24-regular'; }
+
+  igBuildRel(n) {
+    const d = this.D(), rel = [], k = this.igKind(n);
+    if (n.owner) rel.push({ id:'ig-owner', name:d.people[n.owner], role:'user', icon:'fluent:person-24-filled', edge:'owned by', group:'Owner', risk:'low', kind:'User' });
+    const sameApp = (pred) => n.app ? d.inv.filter(x => x.app === n.app && x.id !== n.id && pred(x)) : [];
+    if (k === 'agent') {
+      sameApp(x => x.type === 'mcp_server').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'mcp', icon:'fluent:server-24-filled', edge:'calls', group:'MCP servers', risk:x.risk, kind:'MCP server' }));
+      sameApp(x => x.type === 'oauth_app').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'oauth', icon:'fluent:key-24-filled', edge:'authorized by', group:'OAuth', risk:x.risk, kind:'OAuth app' }));
+    } else if (k === 'mcp') {
+      sameApp(x => this.igKind(x) === 'agent').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'agent', icon:'fluent:bot-24-filled', edge:'called by', group:'Agents', risk:x.risk, kind:x.typeLabel }));
+    } else if (k === 'oauth') {
+      sameApp(x => this.igKind(x) === 'agent').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'agent', icon:'fluent:bot-24-filled', edge:'authorizes', group:'Agents', risk:x.risk, kind:x.typeLabel }));
+    }
+    return rel;
+  }
+
+  igSel(nid) { return (this.state.igSel || {})[nid] || null; }
+  igSetSel(nid, id) { this.setState(s => ({ igSel: { ...(s.igSel || {}), [nid]: id } })); }
+  igIsOpen(nid, g) { return !!(this.state.igOpen || {})[nid+':'+g]; }
+  igToggle(nid, g) { const k = nid+':'+g; this.setState(s => ({ igOpen: { ...(s.igOpen || {}), [k]: !(s.igOpen || {})[k] } })); }
+
+  igTabBar(n) {
+    const h = this.h, cur = this.state.detailTab || 'details';
+    const btn = (id, label) => h('button', { key:id, onClick:()=>this.setState({ detailTab:id }), style:{ border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, color: cur===id?'var(--ink-900)':'var(--ink-500)', padding:'12px 2px', borderBottom:'2px solid '+(cur===id?'var(--main-rsa-blue)':'transparent') } }, label);
+    return h('div', { style:{ display:'flex', gap:'22px', marginTop:'14px', borderBottom:'1px solid var(--line)' } }, btn('details','Details'), btn('graph','Identity graph'));
+  }
+
+  igLegend() {
+    const h = this.h;
+    const item = (r) => { const R = this.IG_ROLE[r]; return h('div', { key:r, style:{ display:'inline-flex', alignItems:'center', gap:'6px' } },
+      h('span', { style:{ width:'11px', height:'11px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, flexShrink:0 } }),
+      h('span', { style:{ fontSize:'10.5px', fontWeight:600, color:'var(--ink-500)' } }, R.label)); };
+    return h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px 16px', padding:'9px 13px', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)' } },
+      ['user','agent','mcp','service','oauth'].map(item));
+  }
+
+  igNodeCircle(node, nid, opts) {
+    opts = opts || {};
+    const h = this.h, R = this.IG_ROLE[node.role], sel = this.igSel(nid) === node.id, dia = opts.dia || 50;
+    return h('button', { onClick: opts.center ? undefined : ()=>this.igSetSel(nid, node.id),
+      style:{ appearance:'none', border:0, padding:0, background:'transparent', cursor:opts.center?'default':'pointer', display:'grid', placeItems:'center', width:dia+'px', height:dia+'px', borderRadius:'50%' } },
+      h('span', { style:{ width:dia+'px', height:dia+'px', borderRadius:'50%', background:R.soft, border:(opts.center?3:2.5)+'px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center', boxShadow: sel ? ('0 0 0 4px '+R.soft+', var(--shadow-md)') : 'var(--shadow-sm)', transition:'box-shadow .12s' } },
+        h('iconify-icon', { icon:node.icon, style:{ fontSize:(dia*0.44)+'px' } })));
+  }
+  igNodeLabel(text, nid, id) {
+    const h = this.h, sel = this.igSel(nid) === id;
+    return h('div', { style:{ width:'112px', textAlign:'center', fontSize:'10.5px', fontWeight:600, lineHeight:1.2, color: sel?'var(--ink-900)':'var(--ink-700)', wordBreak:'break-word', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' } }, text);
+  }
+
+  igRadial(n, center, rel) {
+    const h = this.h, nid = n.id;
+    const W = 540, H = 430, cx = W/2, cy = 198, rx = 198, ry = 150;
+    const nodes = rel.map((r, i) => { const ang = (-90 + i * (360 / rel.length)) * Math.PI / 180; return { ...r, x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) }; });
+    const lines = nodes.map((r) => { const sel = this.igSel(nid) === r.id, R = this.IG_ROLE[r.role];
+      return h('line', { key:'l'+r.id, x1:cx, y1:cy, x2:r.x, y2:r.y, stroke: sel ? R.ink : 'var(--line-strong)', strokeWidth: sel ? 2.4 : 1.6 }); });
+    const edgeLabels = nodes.map((r) => { const t = 0.60, lx = cx + (r.x - cx) * t, ly = cy + (r.y - cy) * t, sel = this.igSel(nid) === r.id;
+      return h('div', { key:'e'+r.id, style:{ position:'absolute', left:lx+'px', top:ly+'px', transform:'translate(-50%,-50%)', fontSize:'9.5px', fontWeight:600, color: sel?'var(--ink-900)':'var(--ink-500)', background:'var(--surface)', border:'1px solid '+(sel?'var(--line-strong)':'var(--line)'), borderRadius:'999px', padding:'1px 7px', whiteSpace:'nowrap', boxShadow:'0 1px 2px rgba(0,0,0,.05)', zIndex:3 } }, r.edge); });
+    const nodeEls = nodes.map((r) => h('div', { key:'n'+r.id, style:{ position:'absolute', left:0, top:0, zIndex:4 } },
+      h('div', { style:{ position:'absolute', left:r.x+'px', top:r.y+'px', transform:'translate(-50%,-50%)' } }, this.igNodeCircle(r, nid)),
+      h('div', { style:{ position:'absolute', left:r.x+'px', top:(r.y+34)+'px', transform:'translate(-50%,0)' } }, this.igNodeLabel(r.name, nid, r.id))));
+    const centerEl = h('div', { style:{ position:'absolute', left:cx+'px', top:cy+'px', transform:'translate(-50%,-50%)', zIndex:5, display:'flex', flexDirection:'column', alignItems:'center' } },
+      this.igNodeCircle(center, nid, { center:true, dia:66 }),
+      h('div', { style:{ marginTop:'6px', maxWidth:'160px', textAlign:'center', fontSize:'11.5px', fontWeight:800, lineHeight:1.2, color:'var(--ink-900)', wordBreak:'break-word', background:'var(--surface)', borderRadius:'6px', padding:'1px 5px' } }, center.name),
+      h('div', { style:{ marginTop:'3px' } }, this.pill('This identity', 'info')));
+    return h('div', { style:{ position:'relative', width:W+'px', maxWidth:'100%', height:H+'px', margin:'0 auto' } },
+      h('svg', { width:W, height:H, viewBox:'0 0 '+W+' '+H, style:{ position:'absolute', inset:0, zIndex:1 } }, lines),
+      edgeLabels, nodeEls, centerEl);
+  }
+
+  igChips(n, center, rel) {
+    const h = this.h, nid = n.id, RC = this.IG_ROLE[center.role];
+    const order = [], groups = {};
+    rel.forEach(r => { if (!groups[r.group]) { groups[r.group] = []; order.push(r.group); } groups[r.group].push(r); });
+    const groupRole = { 'Owner':'user', 'MCP servers':'mcp', 'Agents':'agent', 'Services':'service', 'OAuth':'oauth' };
+    const centerCard = h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', background:'var(--surface)', border:'2px solid '+RC.ink, borderRadius:'var(--radius-lg)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } },
+      h('span', { style:{ width:'44px', height:'44px', flexShrink:0, borderRadius:'50%', background:RC.soft, border:'2.5px solid '+RC.ink, color:RC.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:center.icon, style:{ fontSize:'22px' } })),
+      h('div', { style:{ minWidth:0, flex:1 } },
+        h('div', { style:{ fontSize:'13.5px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, center.name),
+        h('div', { style:{ display:'flex', gap:'6px', alignItems:'center', marginTop:'6px', flexWrap:'wrap' } }, this.pill('This identity','info'), this.pill(center.risk[0].toUpperCase()+center.risk.slice(1)+' risk', this.riskKind(center.risk)))));
+    const explainer = h('div', { style:{ display:'flex', gap:'10px', alignItems:'flex-start', margin:'12px 0 4px', padding:'11px 13px', background:'var(--status-info-bg)', border:'1px solid var(--status-info-border)', borderRadius:'var(--radius-md)' } },
+      h('iconify-icon', { icon:'fluent:branch-fork-24-regular', style:{ fontSize:'18px', color:'var(--main-rsa-blue)', flexShrink:0, marginTop:'1px' } }),
+      h('div', { style:{ fontSize:'11.5px', lineHeight:1.5, color:'var(--ink-700)' } },
+        h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'Too many connections for a single map. '),
+        'This identity has ', h('b', { style:{ fontWeight:700 } }, rel.length+' direct connections'), ' \u2014 more than fit clearly in one view. They\u2019re grouped by type below. ',
+        h('a', { href:'Identity Graph.dc.html', onClick:()=>{ try { localStorage.setItem('rsaGraphFocus', n.name); } catch(e){} }, style:{ fontWeight:700 } }, 'Open the full identity graph'),
+        ' to explore them laid out visually.'));
+    const groupBlock = (g) => {
+      const R = this.IG_ROLE[groupRole[g] || 'agent'], list = groups[g], isOpen = this.igIsOpen(nid, g);
+      const header = h('button', { onClick:()=>this.igToggle(nid, g), style:{ appearance:'none', width:'100%', textAlign:'left', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background: isOpen?'var(--surface-2)':'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'9px 12px' }, 'style-hover':{ background:'var(--surface-2)' } },
+        h('span', { style:{ width:'12px', height:'12px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, flexShrink:0 } }),
+        h('span', { style:{ flex:1, fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, g),
+        h('span', { style:{ fontSize:'11px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 8px' } }, String(list.length)),
+        h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'16px', color:'var(--ink-300)', transform: isOpen?'rotate(180deg)':'none', transition:'transform .15s' } }));
+      const rows = isOpen ? h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px', padding:'8px 4px 2px' } },
+        list.map(r => { const NR = this.IG_ROLE[r.role], sel = this.igSel(nid) === r.id;
+          return h('button', { key:r.id, onClick:()=>this.igSetSel(nid, r.id), style:{ appearance:'none', textAlign:'left', width:'100%', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background:'var(--surface)', border:'1px solid '+(sel?NR.ink:'var(--line)'), borderRadius:'var(--radius-md)', padding:'7px 10px', boxShadow: sel?('0 0 0 3px '+NR.soft):'none' }, 'style-hover':{ borderColor:NR.ink } },
+            h('span', { style:{ width:'30px', height:'30px', flexShrink:0, borderRadius:'50%', background:NR.soft, border:'2px solid '+NR.ink, color:NR.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:r.icon, style:{ fontSize:'16px' } })),
+            h('span', { style:{ flex:1, minWidth:0, fontSize:'12px', fontWeight:600, color:'var(--ink-900)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, r.name),
+            h('span', { style:{ fontSize:'10px', fontWeight:600, color:'var(--ink-500)', whiteSpace:'nowrap' } }, r.edge),
+            this.pill(r.risk[0].toUpperCase()+r.risk.slice(1), this.riskKind(r.risk))); })) : null;
+      return h('div', { key:g, style:{ marginBottom:'8px' } }, header, rows);
+    };
+    return h('div', null, centerCard, explainer,
+      h('div', { style:{ margin:'14px 0 4px', fontSize:'10px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-500)' } }, 'Direct connections by type'),
+      order.map(groupBlock));
+  }
+
+  igSummary(n, rel) {
+    const h = this.h, found = rel.find(r => r.id === this.igSel(n.id));
+    if (!found) return h('div', { style:{ display:'flex', gap:'9px', alignItems:'center', padding:'11px 13px', background:'var(--surface-2)', border:'1px dashed var(--line-strong)', borderRadius:'var(--radius-md)' } },
+      h('iconify-icon', { icon:'fluent:cursor-click-24-regular', style:{ fontSize:'18px', color:'var(--ink-300)', flexShrink:0 } }),
+      h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', lineHeight:1.4 } }, 'Select a connected node to see how it relates to this identity.'));
+    const R = this.IG_ROLE[found.role];
+    return h('div', { key:found.id, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderLeft:'3px solid '+R.ink, borderRadius:'var(--radius-md)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px' } },
+        h('span', { style:{ width:'24px', height:'24px', flexShrink:0, borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:found.icon, style:{ fontSize:'14px' } })),
+        h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, found.name)),
+      h('div', { style:{ display:'grid', gridTemplateColumns:'auto 1fr', gap:'7px 12px', marginTop:'11px' } },
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Type'),
+        h('span', { style:{ fontSize:'11.5px', fontWeight:600, color:R.ink } }, R.label+' · '+found.kind),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Risk'),
+        h('span', null, this.pill(found.risk[0].toUpperCase()+found.risk.slice(1), this.riskKind(found.risk))),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Relationship'),
+        h('span', { style:{ fontSize:'11.5px', color:'var(--ink-900)' } }, 'This identity ', h('b', { style:{ fontWeight:700, color:R.ink } }, found.edge), ' ', found.name)));
+  }
+
+  igOpenFull(n) {
+    const h = this.h;
+    return h('a', { href:'Identity Graph.dc.html', onClick:()=>{ try { localStorage.setItem('rsaGraphFocus', n.name); } catch(e){} },
+      style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', height:'40px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, textDecoration:'none' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)', color:'var(--ink-900)' } },
+      h('iconify-icon', { icon:'fluent:flowchart-24-regular', style:{ fontSize:'17px', color:'var(--main-rsa-blue)' } }),
+      'Open in full identity graph',
+      h('iconify-icon', { icon:'fluent:arrow-up-right-24-regular', style:{ fontSize:'14px' } }));
+  }
+
+  igBody(n) {
+    const h = this.h;
+    const center = { name:n.name, role:this.igKind(n), icon:this.igAgentIcon(n.type), risk:n.risk, kind:n.typeLabel };
+    const rel = this.igBuildRel(n);
+    const useChips = rel.length > this.IG_THRESHOLD;
+    return h('div', { style:{ flex:1, minHeight:0, display:'flex', flexDirection:'column' } },
+      h('div', { style:{ flex:1, overflowY:'auto', padding:'18px 24px 20px' } },
+        h('p', { style:{ margin:'0 0 14px', fontSize:'12px', lineHeight:1.5, color:'var(--ink-500)' } }, 'Showing this identity\u2019s direct connections only.'),
+        this.igLegend(),
+        h('div', { style:{ margin:'16px 0' } }, useChips ? this.igChips(n, center, rel) : this.igRadial(n, center, rel)),
+        this.igSummary(n, rel)),
+      h('div', { style:{ flexShrink:0, padding:'12px 24px 16px', borderTop:'1px solid var(--line)', background:'var(--surface)' } }, this.igOpenFull(n)));
+  }
+
+  // ── Shadow findings ─────────────────────────────────────────────────────
+  sc_shadow() {
+    const h = this.h, d = this.D();
+    const selId = this.state.shadowId || d.shadow[0].id;
+    const sel = d.shadow.find(f => f.id === selId) || d.shadow[0];
+    const sevDot = (s) => h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', flexShrink:0, background: s==='critical'?'var(--danger)':s==='high'?'#B4471F':'var(--warning)' } });
+    const listItem = (f) => h('div', { key:f.id, onClick:()=>this.setState({shadowId:f.id}), style:{ display:'flex', gap:'11px', padding:'13px 15px', borderBottom:'1px solid var(--line)', cursor:'pointer', background: f.id===selId?'var(--surface-3)':'transparent', borderLeft: f.id===selId?'3px solid var(--main-rsa-blue)':'3px solid transparent' } },
+      h('div', { style:{ paddingTop:'4px' } }, sevDot(f.sev)),
+      h('div', { style:{ minWidth:0, flex:1 } },
+        h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)', lineHeight:1.35 } }, f.name),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'3px' } }, f.source+' · '+f.detected)));
+    const steps = ['Evidence','Classify','Owner & app','Confirm'];
+    const stepper = h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'18px' } },
+      steps.map((s, i) => h(React.Fragment, { key:i },
+        h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'7px', fontSize:'12px', fontWeight:600, color: i===0?'var(--ink-900)':'var(--ink-300)' } },
+          h('span', { style:{ width:'20px', height:'20px', borderRadius:'999px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', color:'#fff', background: i===0?'var(--main-rsa-blue)':'var(--ink-300)' } }, i+1), s),
+        i<steps.length-1 ? h('span', { style:{ flex:'0 0 20px', height:'1px', background:'var(--line-strong)' } }) : null)));
+    return h('div', null,
+      this.pageHead('Shadow findings', '47 unregistered agents and non-human identities have been detected across your environment. The 8 unassigned, high-priority ones await triage in the queue below; the remaining 39 already have an owner and are being worked.', [
+        this.btn('Bulk register', { primary:true, icon:'fluent:checkmark-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'380px 1fr', gap:'16px', alignItems:'start' } },
+        this.card(h('div', null,
+          h('div', { style:{ padding:'12px 15px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'10px' } },
+            h('div', null,
+              h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, 'Triage queue'),
+              h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, 'Unassigned subset · '+d.shadow.length+' of 47 findings')),
+            this.pill(d.shadow.length+' unassigned', 'danger')),
+          h('div', null, d.shadow.map(listItem))
+        ), { overflow:'hidden' }),
+        this.card(h('div', { style:{ padding:'22px 24px' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px', marginBottom:'16px' } },
+            h('div', null,
+              h('div', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)', lineHeight:1.3 } }, sel.name),
+              h('div', { style:{ display:'flex', gap:'8px', marginTop:'10px' } }, this.pill(sel.sev[0].toUpperCase()+sel.sev.slice(1), this.riskKind(sel.sev)), this.pill(sel.type,'neutral'), this.pill(sel.source,'info')))),
+          stepper,
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'7px' } }, 'Detection evidence'),
+          h('div', { style:{ fontSize:'13px', lineHeight:1.6, color:'var(--ink-700)', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'13px 15px' } }, sel.evidence),
+          h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', margin:'16px 0' } },
+            h('div', null, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'5px' } }, 'Suggested owner'),
+              sel.owner ? this.ownerCell(sel.owner) : this.pill('No suggestion','orange')),
+            h('div', null, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'5px' } }, 'Detection confidence'),
+              h('span', { style:{ fontSize:'15px', fontWeight:700, color:'var(--ink-900)' } }, Math.round(sel.conf*100)+'%'))),
+          h('div', { style:{ display:'flex', gap:'10px', paddingTop:'16px', borderTop:'1px solid var(--line)' } },
+            this.btn('Register identity', { primary:true, icon:'fluent:checkmark-24-regular' }),
+            this.btn('Quarantine', { icon:'fluent:shield-24-regular' }),
+            this.btn('Dismiss', { icon:'fluent:dismiss-24-regular' })),
+        )),
+      )),
+    );
+  }
+
+  // ── Posture and risk ──────────────────────────────────────────────────
+  sc_posture() {
+    const h = this.h;
+    const RS = window.RSAShell;
+    const TAX = (RS && RS.TAXONOMY) || [];
+    const sevBadge = (lvl) => (RS && RS.severityBadge) ? RS.severityBadge(lvl) : null;
+    // KPI detector cards — unified severity treatment (dot + word pill), no top-border (#2).
+    const detector = (label, count, sev, desc, onClick) => h('div', { onClick, role:onClick?'button':null, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'15px 16px', cursor:onClick?'pointer':'default' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px', marginBottom:'8px' } },
+        h('div', { style:{ fontSize:'30px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1 } }, count),
+        sevBadge(sev)),
+      h('div', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, label),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'3px', lineHeight:1.4 } }, desc));
+
+    // Posture metrics on the canonical 4-category taxonomy; subtypes sum to their category (#3b).
+    const data = {
+      agents:    { orphan:2, noParent:3, unrotated:1,  clean:28, subs:{ ai_agents:{ orphan:2, noParent:3, unrotated:1, clean:28 } } },
+      mcp:       { orphan:3, noParent:4, unrotated:0,  clean:9,  subs:{ mcp_servers:{ orphan:3, noParent:4, unrotated:0, clean:9 } } },
+      workloads: { orphan:6, noParent:5, unrotated:11, clean:40, subs:{ service_accounts:{ orphan:3, noParent:2, unrotated:8, clean:22 }, workloads:{ orphan:2, noParent:2, unrotated:2, clean:10 }, cicd:{ orphan:1, noParent:1, unrotated:1, clean:8 } } },
+      oauth:     { orphan:2, noParent:3, unrotated:4,  clean:20, subs:{ oauth_grants:{ orphan:1, noParent:2, unrotated:2, clean:10 }, api_clients:{ orphan:1, noParent:1, unrotated:1, clean:6 }, bots:{ orphan:0, noParent:0, unrotated:1, clean:4 } } },
+    };
+    const heat = (v) => { const t = Math.min(1, v/12); return v===0 ? { bg:'var(--surface-2)', tx:'var(--ink-300)' } : { bg:'color-mix(in oklch, var(--danger) '+Math.round(10+t*42)+'%, var(--surface))', tx: t>0.5?'#fff':'var(--ink-900)' }; };
+    const cell = (v, catKey, findingKey) => { const clean = findingKey === 'clean'; const c = clean ? { bg:'color-mix(in oklch, var(--success) '+Math.round(12+Math.min(1,v/45)*30)+'%, var(--surface))', tx:'var(--ink-900)' } : heat(v); const clickable = v > 0; return h('td', { onClick: clickable ? (e)=>{ e.stopPropagation(); this.gotoCell(catKey, findingKey); } : null, title: clickable ? ('View '+v+' →') : null, style:{ textAlign:'center', padding:'12px', fontSize:'14px', fontWeight:700, fontVariantNumeric:'tabular-nums', border:'2px solid var(--surface)', background:c.bg, color:c.tx, cursor: clickable?'pointer':'default' }, 'style-hover': clickable ? { outline:'2px solid var(--main-rsa-blue)', outlineOffset:'-3px' } : undefined }, v); };
+
+    const open = this.state.postureOpen || {};
+    const toggle = (k) => { const o = { ...open }; o[k] = !o[k]; this.setState({ postureOpen:o }); };
+    const catRows = (cat) => {
+      const d = data[cat.key]; if (!d) return null;
+      const isOpen = !!open[cat.key];
+      const rows = [ h('tr', { key:cat.key, onClick:()=>toggle(cat.key), style:{ cursor:'pointer', background: isOpen?'var(--surface-2)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+        h('td', { style:{ padding:'12px 14px', fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } },
+          h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } },
+            h('iconify-icon', { icon:'fluent:chevron-right-24-regular', style:{ fontSize:'15px', color:'var(--ink-300)', transform: isOpen?'rotate(90deg)':'none', transition:'transform .12s' } }),
+            cat.label,
+            h('span', { style:{ fontSize:'11px', fontWeight:500, color:'var(--ink-300)' } }, cat.subtypes.length+' subtype'+(cat.subtypes.length>1?'s':'')))),
+        cell(d.orphan, cat.key, 'orphan'), cell(d.noParent, cat.key, 'noparent'), cell(d.unrotated, cat.key, 'unrotated'), cell(d.clean, cat.key, 'clean')) ];
+      if (isOpen) cat.subtypes.forEach(st => { const s = (d.subs||{})[st.key] || { orphan:0, noParent:0, unrotated:0, clean:0 }; rows.push(
+        h('tr', { key:cat.key+'-'+st.key, style:{ background:'var(--surface-2)' } },
+          h('td', { style:{ padding:'9px 14px 9px 42px', fontSize:'12.5px', color:'var(--ink-700)' } }, st.label),
+          cell(s.orphan, cat.key, 'orphan'), cell(s.noParent, cat.key, 'noparent'), cell(s.unrotated, cat.key, 'unrotated'), cell(s.clean, cat.key, 'clean'))); });
+      return rows;
+    };
+
+    return h('div', null,
+      this.pageHead('Posture and risk', 'Orphan, stale, unowned, and unrotated detections across the discovered inventory. Risk scoring lands with the enforcement module.', [
+        this.btn('Export findings', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('Re-scan now', { primary:true, icon:'fluent:arrow-sync-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:'14px' } },
+        detector('Orphan (no owner)', 19, 'critical', 'Mandatory ownership not met.', ()=>this.gotoFinding('orphan')),
+        detector('Stale (\u2265 60d idle)', 6, 'attention', 'Candidates for decommission.', ()=>this.gotoFinding('stale')),
+        detector('Unrotated > 180 days', 14, 'attention', 'Beyond credential SLA.', ()=>this.gotoFinding('unrotated')),
+        detector('No parent application', 12, 'attention', 'Missing audit context.', ()=>this.gotoFinding('noparent')),
+        detector('Unregistered', 12, 'critical', 'Shadow findings awaiting triage \u2192', ()=>this.setState({active:'shadow'})),
+      )),
+      this.section(this.card(h('div', { style:{ padding:'20px 22px' } },
+        h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'4px' } }, 'Posture by type'),
+        h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', marginBottom:'14px' } }, 'Ownership and hygiene posture on the canonical 4-category taxonomy — click a category to reveal its subtypes.'),
+        h('table', { style:{ width:'100%', borderCollapse:'collapse' } },
+          h('thead', null, h('tr', null,
+            this.th('Identity type','34%'),
+            ['Orphan','No parent app','Unrotated','Clean'].map((c,i)=>h('th', { key:i, style:{ textAlign:'center', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px', background:'var(--surface-2)' } }, c)))),
+          h('tbody', null, TAX.map(catRows))),
+      ))),
+    );
+  }
+
+  // ── Sources and connectors ────────────────────────────────────────────
+  connectorsBody() {
+    const h = this.h, d = this.D();
+    const icons = { 'Identity provider':'fluent:person-key-24-regular', 'Cloud':'fluent:cloud-24-regular', 'Endpoint / EDR':'fluent:shield-24-regular', 'MCP':'fluent:plug-connected-24-regular' };
+    const card = (c) => h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'18px 20px' } },
+      h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+        h('div', { style:{ display:'flex', gap:'12px', minWidth:0 } },
+          h('div', { style:{ width:'40px', height:'40px', flexShrink:0, borderRadius:'var(--radius-md)', background:'var(--surface-2)', border:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'center' } }, h('iconify-icon', { icon:icons[c.kind]||'fluent:link-24-regular', style:{ fontSize:'21px', color:'var(--main-rsa-blue)' } })),
+          h('div', { style:{ minWidth:0 } }, h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, c.label), h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, c.kind))),
+        this.pill(c.status==='healthy'?'Healthy':'Degraded', c.status==='healthy'?'success':'warning')),
+      h('div', { style:{ display:'flex', gap:'24px', marginTop:'16px', paddingTop:'14px', borderTop:'1px solid var(--line)' } },
+        h('div', null, h('div', { style:{ fontSize:'20px', fontWeight:800, color:'var(--ink-900)' } }, c.discovered), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'discovered')),
+        h('div', null, h('div', { style:{ fontSize:'20px', fontWeight:800, color:'var(--success)' } }, '+'+c.d24), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'last 24h')),
+        h('div', { style:{ marginLeft:'auto', textAlign:'right', alignSelf:'flex-end' } }, h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, 'Synced '+c.sync))),
+      c.note ? h('div', { style:{ marginTop:'12px', fontSize:'11.5px', color:'var(--warning-800)', background:'var(--status-warning-bg)', border:'1px solid var(--status-warning-border)', borderRadius:'var(--radius-sm)', padding:'7px 10px' } }, c.note) : null);
+    const soon = [ ['GitHub (Org)','Source control','fluent:code-24-regular'], ['HashiCorp Vault','Secrets','fluent:key-24-regular'] ];
+    return h('div', null,
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:'16px' } }, d.connectors.map((c,i)=>h(React.Fragment,{key:i}, card(c)))), { paddingTop:0 }),
+      this.section(h('div', null,
+        h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-700)', marginBottom:'12px' } }, 'Available connectors'),
+        h('div', { style:{ display:'flex', gap:'12px', flexWrap:'wrap' } }, soon.map((s,i)=>h('div', { key:i, style:{ display:'flex', alignItems:'center', gap:'11px', padding:'12px 16px', border:'1px dashed var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)' } },
+          h('iconify-icon', { icon:s[2], style:{ fontSize:'20px', color:'var(--ink-300)' } }),
+          h('div', null, h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-700)' } }, s[0]), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, s[1])),
+          this.pill('V1', 'neutral'))))),
+      { paddingTop:0 }),
+    );
+  }
+  sc_connectors() {
+    return this.h('div', null,
+      this.pageHead('Sources and connectors', 'The data sources feeding discovery. Each connector continuously syncs identities into a single inventory.', [
+        this.btn('Add connector', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.connectorsBody());
+  }
+
+  // ── Settings (tabbed — Sources & connectors is the first tab) ───────────
+  sc_settings() {
+    const h = this.h;
+    const tabs = [
+      { id:'connectors', label:'Sources and connectors', icon:'fluent:plug-connected-24-regular' },
+      { id:'tenant', label:'Tenant and IdP', icon:'fluent:building-24-regular' },
+      { id:'instances', label:'Gateway instances', icon:'fluent:grid-24-regular' },
+      { id:'general', label:'General', icon:'fluent:options-24-regular' },
+    ];
+    const active = this.state.settingsTab || 'connectors';
+    const tabBtn = (t) => h('button', { key:t.id, onClick:()=>this.setState({ settingsTab:t.id }), style:{ display:'inline-flex', alignItems:'center', gap:'8px', border:0, borderBottom:'2px solid '+(active===t.id?'var(--main-rsa-red)':'transparent'), background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:600, color: active===t.id?'var(--ink-900)':'var(--ink-500)', padding:'0 2px 12px', marginBottom:'-1px', whiteSpace:'nowrap' }, 'style-hover': active===t.id?{}:{ color:'var(--ink-700)' } },
+      h('iconify-icon', { icon:t.icon, style:{ fontSize:'17px' } }), t.label);
+    const stub = (label) => h('div', null, this.section(h('div', { style:{ minHeight:'260px', border:'1.5px dashed var(--line-strong)', borderRadius:'var(--radius-lg)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'12px', textAlign:'center', padding:'44px' } },
+      this.pill('Coming soon', 'info'),
+      h('div', { style:{ fontSize:'14px', fontWeight:600, color:'var(--ink-700)' } }, label+' isn\u2019t built out yet.'),
+      h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', maxWidth:'400px', lineHeight:1.5 } }, 'This settings tab is reserved. Sources and connectors is the built-out example.')), { paddingTop:0 }));
+    return h('div', null,
+      this.pageHead('Settings', 'Workspace administration — data sources, tenancy, and configuration.'),
+      h('div', { style:{ padding:'0 40px', borderBottom:'1px solid var(--line)', display:'flex', gap:'24px', marginBottom:'22px' } }, tabs.map(tabBtn)),
+      active === 'connectors' ? this.connectorsBody() : stub(tabs.find(t=>t.id===active).label));
+  }
+
+  // ── Audit and reports (Audit & SIEM) ────────────────────────────────────
+  sc_auditReports() {
+    const h = this.h, d = this.D();
+    const q = (this.state.dsQuery || '').trim().toLowerCase();
+    const shown = q ? d.audit.filter(a => [a.ts, a.actor, a.action, a.target, a.meta].filter(Boolean).join(' ').toLowerCase().includes(q)) : d.audit;
+    const searchField = h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'0 10px', height:'32px', width:'230px' } },
+      h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'15px', color:'var(--ink-300)', flexShrink:0 } }),
+      h('input', { value:this.state.dsQuery||'', onChange:(ev)=>this.setState({ dsQuery:ev.target.value }), placeholder:'Search actor, action, target\u2026', style:{ border:0, outline:0, background:'transparent', flex:1, minWidth:0, fontFamily:'var(--font-ui)', fontSize:'12px', color:'var(--ink-900)' } }),
+      (this.state.dsQuery) ? h('button', { title:'Clear', onClick:()=>this.setState({ dsQuery:'' }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-500)', display:'flex', padding:0, flexShrink:0 } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'15px' } })) : null);
+    const metric = (lbl, val, sub, tone) => h('div', { style:{ flex:1, background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, lbl),
+      h('div', { style:{ fontSize:'28px', fontWeight:900, letterSpacing:'-.02em', color: tone||'var(--ink-900)', fontVariantNumeric:'tabular-nums' } }, val),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, sub));
+    const kv = (k, v) => h('div', { style:{ display:'flex', gap:'14px', padding:'9px 0', borderTop:'1px solid var(--line)' } },
+      h('div', { style:{ width:'130px', flexShrink:0, fontSize:'12.5px', color:'var(--ink-500)' } }, k),
+      h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontWeight:500 } }, v));
+    return h('div', null,
+      this.pageHead('Audit and reports', 'Append-only audit pipeline, CIM-aligned and forwarded to your SIEM. Every decision affecting a non-human identity, in one exportable trail.', [
+        this.btn('Export NDJSON', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('SIEM forwarder', { primary:true, icon:'fluent:arrow-forward-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        metric('Events / hour', '14,228', 'CIM-aligned'),
+        metric('Forwarder', 'OK', 'last forward 18s ago', 'var(--success)'),
+        metric('Retention', '365d', 'single-tenant isolation'),
+        metric('Backlog', '0', 'queue drained'),
+      )),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'1.5fr 1fr', gap:'16px', alignItems:'start' } },
+        this.card(h('div', null,
+          h('div', { style:{ padding:'13px 20px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'12px', flexWrap:'wrap' } },
+            h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Audit log — live tail'),
+            h('span', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 9px' } }, String(shown.length)),
+            h('div', { style:{ marginLeft:'auto' } }, searchField)),
+          h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'640px' } },
+            h('thead', null, h('tr', null, this.th('Time','90px'), this.th('Actor'), this.th('Action'), this.th('Target'), this.th('Detail'))),
+            h('tbody', null, shown.length ? shown.map((a,i)=>h('tr', { key:i },
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, a.ts)),
+              this.td(h('span', { style:{ fontSize:'12.5px', color: a.actor==='system'?'var(--ink-500)':'var(--ink-900)' } }, a.actor)),
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--main-rsa-blue)', fontWeight:600 } }, a.action)),
+              this.td(h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } }, a.target)),
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, a.meta)))) : h('tr', null, h('td', { colSpan:5, style:{ padding:'34px 16px', textAlign:'center', color:'var(--ink-500)', fontSize:'13px' } }, h('div', { style:{ display:'inline-flex', flexDirection:'column', alignItems:'center', gap:'8px' } }, h('iconify-icon', { icon:'fluent:search-24-regular', style:{ fontSize:'26px', color:'var(--ink-300)' } }), h('span', null, 'No events match ', h('b', { style:{ color:'var(--ink-900)' } }, '“'+(this.state.dsQuery||'')+'”')), h('button', { onClick:()=>this.setState({ dsQuery:'' }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--type-link)', fontWeight:600, fontSize:'12.5px' } }, 'Clear search')))))))
+        ), { overflow:'hidden' }),
+        h('div', { style:{ display:'flex', flexDirection:'column', gap:'16px' } },
+          this.card(h('div', { style:{ padding:'18px 20px' } },
+            h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'6px' } },
+              h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'SIEM forwarder'),
+              this.pill('Forwarding', 'success')),
+            kv('Format', 'CIM-aligned · syslog / JSON'),
+            kv('Destinations', 'Splunk · Sentinel · QRadar · Chronicle'),
+            kv('Last forward', '18s ago · OK'),
+            kv('Backlog', '0 (queue drained)'))),
+          this.card(h('div', { style:{ padding:'18px 20px' } },
+            h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'6px' } }, 'Retention by record class'),
+            [['NHI records','7 years','Tier 1 · regulated'],['Audit log','365 days','Tier 1 · regulated'],['Evidence artifacts','90 days','Tier 2']].map((r,i)=>
+              h('div', { key:i, style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px', padding:'9px 0', borderTop:'1px solid var(--line)' } },
+                h('div', null, h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, r[0]), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, r[2])),
+                this.pill(r[1], 'info'))))),
+        ),
+      )),
+    );
+  }
+
+  scPlaceholder() {
+    const h = this.h;
+    const id = this.state.active;
+    const it = this.findItem(id) || { label:id, icon:'apps' };
+    const desc = this.DESC()[id] || '';
+    const nav = this.navFor(this.state.sku);
+    const skuNote = {
+      d:'Discovery module only — enforcement and Gateway policy are hidden.',
+      g:'Gateway module only — discovery and posture features are hidden.',
+      i:'Discovery + Gateway — the full agentic security suite is active.',
+    }[this.state.sku];
+    return h('div', null,
+      this.pageHead(it.label, desc),
+      this.section(h('div', null,
+        h('div', { style:{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'7px 13px', borderRadius:'999px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', marginBottom:'20px' } },
+          h('iconify-icon', { icon:'fluent:info-24-filled', style:{ fontSize:'16px', color:'var(--main-rsa-blue)' } }),
+          h('span', { style:{ fontSize:'12.5px', fontWeight:500, color:'var(--secondary-700)' } }, skuNote)),
+        this.card(h('div', { style:{ minHeight:'300px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'14px', textAlign:'center', padding:'44px', border:'1.5px dashed var(--line-strong)', background:'transparent', boxShadow:'none' } },
+          h('div', { style:{ width:'64px', height:'64px', borderRadius:'16px', background:'var(--surface-2)', border:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'center' } },
+            h('iconify-icon', { icon:'fluent:'+it.icon+'-24-regular', style:{ fontSize:'30px', color:'var(--main-rsa-blue)' } })),
+          this.pill('Coming soon', 'info'),
+          h('div', { style:{ fontSize:'15px', fontWeight:600, color:'var(--ink-700)', maxWidth:'440px' } }, it.label+' isn\u2019t built out in this shell yet.'),
+          h('div', { style:{ fontSize:'13px', color:'var(--ink-500)', maxWidth:'420px', lineHeight:1.55 } }, 'This destination is here to validate the navigation structure. Content will be designed once the IA is agreed.'),
+        ), { border:'none', boxShadow:'none', background:'transparent' }),
+      )),
+    );
+  }
+
+  // ── Overview (mapped from the source Discovery overview) ────────────────
+  sc_overview() {
+    const h = this.h, d = this.D();
+    const RS = window.RSAShell;
+    const TAX = (RS && RS.TAXONOMY) || [];
+    const sevBadge = (lvl) => (RS && RS.severityBadge) ? RS.severityBadge(lvl) : null;
+    const worst = (RS && RS.worstSeverity) ? RS.worstSeverity : () => 'clean';
+    const sevColor = { critical:'var(--danger)', attention:'var(--warning)', clean:'var(--success)' };
+
+    // Per-subtype detail; categories roll these up on the canonical taxonomy (#3b).
+    const subInfo = {
+      ai_agents:        { n:34, sub:'6 new · 12 high-risk or above', sev:'critical' },
+      mcp_servers:      { n:16, sub:'11 registered · 4 in the wild / unknown', sev:'critical' },
+      service_accounts: { n:28, sub:'3 inactive · 5 creds \u2265 180d', sev:'attention' },
+      workloads:        { n:14, sub:'2 orphan · OIDC-federated', sev:'attention' },
+      cicd:             { n:7,  sub:'5 OIDC-federated', sev:'clean' },
+      oauth_grants:     { n:19, sub:'7 admin-consented', sev:'attention' },
+      api_clients:      { n:9,  sub:'2 long-lived keys', sev:'attention' },
+      bots:             { n:5,  sub:'1 long-lived token', sev:'clean' },
+    };
+    const cats = TAX.map(cat => {
+      const subs = cat.subtypes.map(st => ({ key:st.key, label:st.label, ...(subInfo[st.key] || { n:0, sub:'', sev:'clean' }) }));
+      return { key:cat.key, label:cat.label, subs, n: subs.reduce((a,s)=>a+(s.n||0),0), sev: worst(subs.map(s=>s.sev)) };
+    });
+    const total = d.total;
+    const bar = h('div', { style:{ display:'flex', gap:'2px', height:'12px', borderRadius:'6px', overflow:'hidden', margin:'14px 0 0' } },
+      cats.map((c, i) => h('div', { key:i, title:c.label+' · '+c.n, style:{ flex:c.n, background: sevColor[c.sev] } })));
+
+    const kpi = (label, value, sub, tone, icon, onClick) => h('div', { onClick, role:onClick?'button':null, style:{ flex:1, background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px', cursor:onClick?'pointer':'default' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'10px' } },
+        h('iconify-icon', { icon, style:{ fontSize:'18px', color: tone } }),
+        h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, label)),
+      h('div', { style:{ fontSize:'30px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', fontVariantNumeric:'tabular-nums' } }, value),
+      h('div', { style:{ fontSize:'12px', color:'var(--ink-500)', marginTop:'2px' } }, sub));
+
+    const open = this.state.ovOpen || {};
+    const toggle = (k) => { const o = { ...open }; o[k] = !o[k]; this.setState({ ovOpen:o }); };
+    // 4 primary category cards, each expandable to reveal its subtypes on demand (#3b).
+    const catCell = (c) => {
+      const isOpen = !!open[c.key];
+      return h('div', { key:c.key, style:{ border:'1px solid var(--line)', borderRadius:'var(--radius-md)', background:'var(--surface)', overflow:'hidden' } },
+        h('div', { onClick:()=>toggle(c.key), role:'button', style:{ padding:'12px 13px', cursor:'pointer' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'8px' } },
+            h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-700)' } }, c.label),
+            sevBadge(c.sev)),
+          h('div', { style:{ fontSize:'22px', fontWeight:800, color:'var(--ink-900)', margin:'6px 0 3px', fontVariantNumeric:'tabular-nums' } }, c.n),
+          h('div', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'11px', color:'var(--ink-500)' } },
+            h('iconify-icon', { icon:'fluent:chevron-right-24-regular', style:{ fontSize:'13px', color:'var(--ink-300)', transform: isOpen?'rotate(90deg)':'none', transition:'transform .12s' } }),
+            h('span', null, isOpen ? 'Hide subtypes' : (c.subs.length===1 ? '1 subtype' : c.subs.length+' subtypes')))),
+        isOpen ? h('div', { style:{ borderTop:'1px solid var(--line)', background:'var(--surface-2)' } },
+          c.subs.map((s, i) => h('div', { key:s.key, onClick:()=>this.setState({active:'agents'}), role:'button', style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'10px', padding:'9px 13px', borderTop: i?'1px solid var(--line)':'none', cursor:'pointer' }, 'style-hover':{ background:'var(--surface-3)' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'12px', fontWeight:600, color:'var(--ink-900)' } }, s.label),
+              s.sub ? h('div', { style:{ fontSize:'10.5px', color:'var(--ink-500)' } }, s.sub) : null),
+            h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', flexShrink:0 } },
+              h('span', { title:s.sev, style:{ width:'7px', height:'7px', borderRadius:'50%', background: sevColor[s.sev] } }),
+              h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', fontVariantNumeric:'tabular-nums' } }, s.n))))) : null);
+    };
+
+    return h('div', null,
+      this.pageHead('Discovery overview', 'Triage what needs attention today — discovered identities, the ownership gap, and posture deltas across every active connector.', [
+        this.btn('Export', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('Run discovery', { primary:true, icon:'fluent:sparkle-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        kpi('Discovered identities', total.toLocaleString(), '+19 since last sync', 'var(--main-rsa-blue)', 'fluent:scan-object-24-regular'),
+        kpi('Ownership gap', 19, 'identities with no owner', 'var(--warning-800)', 'fluent:person-question-mark-24-regular', ()=>this.setState({active:'posture'})),
+        kpi('Shadow findings', 47, '8 unassigned in triage · 3 critical', 'var(--danger)', 'fluent:flag-24-regular', ()=>this.setState({active:'shadow'})),
+        kpi('Connectors', '5 / 6', '1 degraded', 'var(--success)', 'fluent:plug-connected-24-regular', ()=>this.setState({active:'settings'})),
+      )),
+      this.section(this.card(h('div', { style:{ padding:'20px 22px' } },
+        h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' } },
+          h('div', null,
+            h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, 'Discovered identities by type'),
+            h('div', { style:{ fontSize:'34px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1.1 } }, total.toLocaleString()),
+            h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', marginTop:'2px' } }, '+19 since last sync · '+d.prodCount+' currently in production')),
+          this.pill('4 categories · 8 subtypes', 'neutral')),
+        bar,
+        h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:'12px', marginTop:'18px', alignItems:'start' } }, cats.map(catCell)),
+      ))),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'1.1fr 1fr', gap:'16px' } },
+        this.card(h('div', { style:{ padding:'18px 20px' } },
+          h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'14px' } }, 'Connector health'),
+          d.connectors.map((c, i) => h('div', { key:i, style:{ display:'flex', alignItems:'center', gap:'12px', padding:'9px 0', borderTop: i? '1px solid var(--line)':'none' } },
+            h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', flexShrink:0, background: c.status==='healthy'?'var(--success)':'var(--warning)' } }),
+            h('div', { style:{ flex:1, minWidth:0 } },
+              h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, c.label),
+              h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, c.kind+' · synced '+c.sync)),
+            h('div', { style:{ textAlign:'right' } },
+              h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', fontVariantNumeric:'tabular-nums' } }, c.discovered),
+              h('div', { style:{ fontSize:'11px', color:'var(--success)' } }, '+'+c.d24+' / 24h')),
+          )))),
+        this.card(h('div', { style:{ padding:'18px 20px' } },
+          h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'14px' } }, 'Recent activity'),
+          d.audit.slice(0,6).map((a, i) => h('div', { key:i, style:{ display:'flex', gap:'11px', padding:'8px 0', borderTop: i?'1px solid var(--line)':'none' } },
+            h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11px', color:'var(--ink-300)', flexShrink:0, marginTop:'1px' } }, a.ts),
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } },
+                h('span', { style:{ fontFamily:'var(--font-mono, monospace)', color:'var(--main-rsa-blue)', fontWeight:600 } }, a.action), ' ', a.target),
+              h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, a.actor+' · '+a.meta)),
+          )))),
+      )),
+    );
+  }
+
+  // ══ Add-identity intake (accessed via "Add identity" on Agents and NHIs) ══
+  INTAKE_TYPES() {
+    return [
+      { id:'autonomous_agent', label:'Autonomous agent' },
+      { id:'supervised_agent', label:'Supervised agent' },
+      { id:'human_bound_agent', label:'Human-bound agent' },
+      { id:'service_account', label:'Service account' },
+      { id:'workload_identity', label:'Workload identity' },
+      { id:'oauth_app', label:'OAuth app' },
+      { id:'ci_cd_identity', label:'CI/CD identity' },
+      { id:'bot_account', label:'Bot account' },
+      { id:'mcp_server', label:'MCP server' },
+    ];
+  }
+  INTAKE_SOURCES() {
+    return [
+      { id:'entra', label:'Microsoft Entra ID', icon:'fluent:person-key-24-regular', ph:'8f3a2c9d-4b7e-4c21-9f6a-1e2d3c4b5a6f', hint:'Application (client) ID — a GUID from the app registration.', fmt:'GUID', re:/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i },
+      { id:'okta', label:'Okta', icon:'fluent:person-key-24-regular', ph:'0oa1b2c3d4EXAMPLE9', hint:'App instance ID — begins with 0oa.', fmt:'0oa… ID', re:/^0oa[0-9a-z]{6,}$/i },
+      { id:'aws_iam', label:'AWS IAM', icon:'fluent:cloud-24-regular', ph:'arn:aws:iam::123456789012:role/agent-role', hint:'IAM role or user ARN.', fmt:'ARN', re:/^arn:aws:iam::\d{12}:(role|user)\/.+$/i },
+      { id:'mcp_gateway', label:'MCP Gateway', icon:'fluent:plug-connected-24-regular', ph:'mcp://gateway/research/confluence-mcp', hint:'Gateway server URI.', fmt:'mcp:// URI', re:/^mcp:\/\/[^\s]+$/i },
+    ];
+  }
+  INTAKE_TEAMS() { return ['Research','Claims','Revenue Ops','Security','Platform / Pipeline','HR','Marketing','CX','Ledger','Internal Search']; }
+
+  intakeSrc() { return this.INTAKE_SOURCES().find(s => s.id === (this.state.form||{}).source); }
+  intakeIdValid() { const s = this.intakeSrc(); const v = ((this.state.form||{}).sourceId||'').trim(); return !!(s && v && s.re.test(v)); }
+  intakeIdMatched() { const s = this.intakeSrc(); const v = ((this.state.form||{}).sourceId||'').trim(); return this.intakeIdValid() && v === s.ph; }
+
+  ownerSuggestion(f) {
+    const d = this.D();
+    if (f.app) {
+      const row = d.inv.find(x => x.app === f.app && x.owner);
+      if (row) return { id:row.owner, why:'Owns the parent application ' + d.apps[f.app] + '.' };
+      return { id:'p-mchen', why:'Most active owner in this namespace.' };
+    }
+    return { id:'p-svogel', why:'Frequent owner of agent workloads across research and claims.' };
+  }
+  suggestRisk(type, envs) {
+    if (!type) return null;
+    const prod = (envs||[]).includes('Production');
+    const hi = ['autonomous_agent'];
+    const mid = ['supervised_agent','ci_cd_identity','oauth_app'];
+    if (hi.includes(type)) return prod ? 'critical' : 'high';
+    if (mid.includes(type)) return prod ? 'high' : 'medium';
+    return prod ? 'medium' : 'low';
+  }
+  riskReason(type, envs) {
+    const tl = (this.INTAKE_TYPES().find(t => t.id === type) || {}).label || 'This identity';
+    const prod = (envs||[]).includes('Production');
+    return tl + (prod ? ' running in production' : (envs && envs.length ? ' in ' + envs.join(' / ').toLowerCase() : ''));
+  }
+
+  effectiveOwner(f) { return f.ownerBasis === 'suggest' ? this.ownerSuggestion(f).id : f.owner; }
+  effectiveLifecycle(f) { return f.lifecycle || (this.intakeIdMatched() ? 'active' : 'pending'); }
+
+  openIntake() {
+    // Prototype convenience: open pre-filled with a complete, valid sample record so
+    // the whole flow can be walked through immediately. Every field stays editable.
+    this.setState({
+      intakeOpen: true, intakeStep: 0, comboOpen: null,
+      form: {
+        name:'onboarding-copilot-agent', type:'supervised_agent', source:'entra',
+        sourceId:'8f3a2c9d-4b7e-4c21-9f6a-1e2d3c4b5a6f', lifecycle:'',
+        owner:'', ownerBasis:'suggest', sponsor:'Claims', app:'app-claims',
+        purpose:'Triages inbound claims and drafts adjuster-ready summaries for the Beacon Claims workbench.',
+        risk:'high', envs:['Production'],
+      },
+    });
+  }
+  setForm(patch) { this.setState(s => ({ form: { ...s.form, ...patch } })); }
+
+  intakeStepValid(step) {
+    const f = this.state.form || {};
+    if (step === 0) return !!(f.name.trim() && f.type && f.source && this.intakeIdValid());
+    if (step === 1) return !!(this.effectiveOwner(f) && f.risk);
+    if (step === 2) return f.envs.length > 0;
+    return true;
+  }
+  intakeMissing(step) {
+    const f = this.state.form || {}, m = [];
+    if (step === 0) {
+      if (!f.name.trim()) m.push('a name');
+      if (!f.type) m.push('a type');
+      if (!f.source) m.push('a discovery source');
+      else if (!this.intakeIdValid()) m.push((f.sourceId||'').trim() ? 'a valid source unique ID (check the format)' : 'the source unique ID');
+    }
+    if (step === 1) {
+      if (!this.effectiveOwner(f)) m.push('an owner');
+      if (!f.risk) m.push('a risk tier');
+    }
+    if (step === 2) { if (!f.envs.length) m.push('at least one environment'); }
+    return m;
+  }
+  saveIntake() {
+    const f = this.state.form, d = this.D();
+    const type = this.INTAKE_TYPES().find(t => t.id === f.type);
+    const src = this.INTAKE_SOURCES().find(s => s.id === f.source);
+    const state = this.effectiveLifecycle(f) === 'active' ? 'Active' : 'Pending';
+    const row = {
+      id: 'nhi-new-' + Date.now(), name: f.name.trim(), type: f.type, typeLabel: type ? type.label : 'Identity',
+      source: src ? src.label : 'Manual', owner: this.effectiveOwner(f) || null, app: f.app || null,
+      risk: f.risk, state, env: (f.envs[0] || 'production').toLowerCase(), model: null,
+      runtime: 'Manually added · ' + (src ? src.label : 'intake'), tools: [], lastActive: 'just now', rotated: 0,
+    };
+    d.inv.unshift(row);
+    this.setState({ intakeOpen: false, active: 'agents', invScope: 'all', detailId: row.id });
+  }
+
+  // Field label + control wrapper
+  iField(label, control, opts) {
+    opts = opts || {}; const h = this.h;
+    return h('div', { style:{ marginBottom:'18px' } },
+      h('div', { style:{ display:'flex', alignItems:'baseline', gap:'7px', marginBottom:'7px' } },
+        h('label', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, label),
+        opts.required ? h('span', { style:{ color:'var(--main-rsa-red)', fontWeight:700 } }, '*')
+          : (opts.optional ? h('span', { style:{ fontSize:'11px', color:'var(--ink-500)', fontWeight:600 } }, 'Optional') : null)),
+      control,
+      opts.note ? opts.note : null);
+  }
+  iInput(key, opts) {
+    opts = opts || {}; const f = this.state.form;
+    return this.h('input', { value:f[key]||'', placeholder:opts.placeholder||'', disabled:opts.disabled, onChange:e=>this.setForm({ [key]:e.target.value }),
+      style:{ width:'100%', height:'40px', padding:'0 12px', borderRadius:'var(--radius-md)', border:'1px solid '+(opts.error?'var(--primary-500)':'var(--line-strong)'), background:opts.disabled?'var(--surface-2)':'var(--surface)', fontFamily:opts.mono?'var(--font-mono, ui-monospace, monospace)':'var(--font-ui)', fontSize:'13px', color:'var(--ink-900)', outline:0, boxSizing:'border-box' },
+      'style-focus':{ borderColor:'var(--main-rsa-blue)', boxShadow:'0 0 0 3px rgba(31,108,174,.18)' } });
+  }
+  iTextarea(key, opts) {
+    opts = opts || {}; const f = this.state.form;
+    return this.h('textarea', { value:f[key]||'', placeholder:opts.placeholder||'', rows:opts.rows||3, onChange:e=>this.setForm({ [key]:e.target.value }),
+      style:{ width:'100%', padding:'10px 12px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', fontFamily:'var(--font-ui)', fontSize:'13px', lineHeight:1.5, color:'var(--ink-900)', outline:0, resize:'vertical', boxSizing:'border-box' },
+      'style-focus':{ borderColor:'var(--main-rsa-blue)', boxShadow:'0 0 0 3px rgba(31,108,174,.18)' } });
+  }
+  combo(cfg) {
+    const h = this.h; const f = this.state.form; const key = cfg.key;
+    const openK = this.state.comboOpen === key;
+    const selId = cfg.value !== undefined ? cfg.value : f[key];
+    const sel = cfg.items.find(it => it.id === selId);
+    const q = this.state['q_'+key] || '';
+    const filtered = cfg.items.filter(it => !q || it.label.toLowerCase().includes(q.toLowerCase()) || (it.sub && it.sub.toLowerCase().includes(q.toLowerCase())));
+    return h('div', { style:{ position:'relative' } },
+      h('div', { onClick:()=>this.setState({ comboOpen: openK?null:key, ['q_'+key]:'' }),
+        style:{ display:'flex', alignItems:'center', gap:'8px', height:'40px', padding:'0 12px', borderRadius:'var(--radius-md)', border:'1px solid '+(openK?'var(--main-rsa-blue)':'var(--line-strong)'), background:'var(--surface)', cursor:'pointer', boxShadow: openK?'0 0 0 3px rgba(31,108,174,.18)':'none' } },
+        h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'15px', color:'var(--ink-300)', flexShrink:0 } }),
+        openK
+          ? h('input', { autoFocus:true, value:q, placeholder:cfg.placeholder, onChange:e=>this.setState({ ['q_'+key]:e.target.value }), onClick:e=>e.stopPropagation(),
+              style:{ border:0, outline:0, background:'transparent', flex:1, minWidth:0, fontFamily:'var(--font-ui)', fontSize:'13px', color:'var(--ink-900)' } })
+          : h('span', { style:{ flex:1, fontSize:'13px', color: sel?'var(--ink-900)':'var(--ink-500)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, sel ? sel.label : cfg.placeholder),
+        h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'15px', color:'var(--ink-300)', flexShrink:0 } })),
+      openK ? h('div', { style:{ position:'absolute', top:'calc(100% + 4px)', left:0, right:0, zIndex:20, background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', boxShadow:'0 12px 32px rgba(16,19,23,.16)', maxHeight:'224px', overflowY:'auto', padding:'4px' } },
+        filtered.length ? filtered.map(it => h('div', { key:it.id, onClick:()=>this.setState({ comboOpen:null, ['q_'+key]:'', form:{ ...f, [key]:it.id, ...(key==='owner'?{ ownerBasis:'manual' }:{}) } }),
+          style:{ display:'flex', flexDirection:'column', gap:'2px', padding:'8px 10px', borderRadius:'var(--radius-sm)', cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)' } },
+          h('span', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, it.label),
+          it.sub ? h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, it.sub) : null))
+        : h('div', { style:{ padding:'12px', fontSize:'12.5px', color:'var(--ink-500)' } }, 'No matches')) : null);
+  }
+  banner(kind, node) {
+    const h = this.h;
+    const m = { info:{ bg:'var(--informational-50, #EAF2F9)', bd:'var(--informational-200, #BBD5EA)', tx:'var(--informational-700, #1F6CAE)', ic:'fluent:lightbulb-24-regular' },
+      success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)', ic:'fluent:checkmark-circle-24-regular' },
+      warn:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--warning-800)', ic:'fluent:warning-24-regular' },
+      neutral:{ bg:'var(--surface-2)', bd:'var(--line)', tx:'var(--ink-700)', ic:'fluent:info-24-regular' } }[kind];
+    return h('div', { style:{ display:'flex', gap:'9px', alignItems:'flex-start', marginTop:'8px', padding:'9px 11px', borderRadius:'var(--radius-md)', background:m.bg, border:'1px solid '+m.bd, color:m.tx, fontSize:'12px', lineHeight:1.5 } },
+      h('iconify-icon', { icon:m.ic, style:{ fontSize:'16px', flexShrink:0, marginTop:'1px' } }),
+      h('div', { style:{ minWidth:0 } }, node));
+  }
+  intakeCard(title, desc, body) {
+    const h = this.h;
+    return h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', overflow:'visible' } },
+      h('div', { style:{ padding:'16px 20px', borderBottom:'1px solid var(--line)' } },
+        h('div', { style:{ fontSize:'14.5px', fontWeight:800, color:'var(--ink-900)' } }, title),
+        desc ? h('div', { style:{ fontSize:'12px', color:'var(--ink-500)', marginTop:'3px', lineHeight:1.45 } }, desc) : null),
+      h('div', { style:{ padding:'18px 20px 4px' } }, body));
+  }
+
+  intakeStep0() {
+    const h = this.h, f = this.state.form;
+    const src = this.intakeSrc(), valid = this.intakeIdValid(), matched = this.intakeIdMatched();
+    const idv = (f.sourceId||'').trim();
+    const lc = this.effectiveLifecycle(f), lcSuggested = !f.lifecycle;
+    const srcNote = !f.source ? h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'5px' } }, 'Choose a discovery source above to see the expected format.')
+      : !idv ? h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'5px' } }, src.hint)
+      : !valid ? this.banner('warn', h('span', null, 'This doesn\u2019t look like a ', h('b', null, src.fmt), ' for ', h('b', null, src.label), ' yet.'))
+      : this.banner('success', h('span', null, 'Valid ', src.label, ' ', src.fmt, '. We\u2019ll automatically link this record when this ID appears from ', h('b', null, src.label), '.'));
+    const lcOpt = (id, label, sub) => {
+      const on = lc === id;
+      return h('div', { key:id, onClick:()=>this.setForm({ lifecycle:id }),
+        style:{ display:'flex', gap:'11px', alignItems:'flex-start', padding:'12px 14px', borderRadius:'var(--radius-md)', border:'1px solid '+(on?'var(--main-rsa-blue)':'var(--line-strong)'), background:on?'color-mix(in oklch, var(--main-rsa-blue) 6%, var(--surface))':'var(--surface)', cursor:'pointer', marginBottom:'8px' } },
+        h('span', { style:{ width:'18px', height:'18px', borderRadius:'999px', flexShrink:0, marginTop:'1px', border:'2px solid '+(on?'var(--main-rsa-blue)':'var(--line-strong)'), display:'flex', alignItems:'center', justifyContent:'center' } },
+          on ? h('span', { style:{ width:'8px', height:'8px', borderRadius:'999px', background:'var(--main-rsa-blue)' } }) : null),
+        h('div', null,
+          h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, label),
+          h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, sub)));
+    };
+    return this.intakeCard('Identity', 'What the identity is and where it comes from.',
+      h('div', null,
+        this.iField('Name', this.iInput('name', { placeholder:'e.g. claims-triage-langchain' }), { required:true }),
+        this.iField('Type', this.combo({ key:'type', items:this.INTAKE_TYPES(), placeholder:'Select a type\u2026' }), { required:true }),
+        this.iField('Discovery source',
+          h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } }, this.INTAKE_SOURCES().map(s => {
+            const on = f.source === s.id;
+            return h('button', { key:s.id, onClick:()=>this.setForm({ source:s.id }),
+              style:{ display:'inline-flex', alignItems:'center', gap:'8px', height:'40px', padding:'0 14px', borderRadius:'var(--radius-md)', border:'1px solid '+(on?'var(--main-rsa-blue)':'var(--line-strong)'), background:on?'color-mix(in oklch, var(--main-rsa-blue) 8%, var(--surface))':'var(--surface)', color:on?'var(--main-rsa-blue)':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, cursor:'pointer' } },
+              h('iconify-icon', { icon:s.icon, style:{ fontSize:'18px' } }), s.label);
+          })), { required:true }),
+        this.iField('Source unique ID',
+          this.iInput('sourceId', { mono:true, disabled:!f.source, placeholder: src ? src.ph : 'Select a discovery source first', error: !!idv && !valid }),
+          { required:true, note:srcNote }),
+        h('div', { style:{ height:'1px', background:'var(--line)', margin:'2px 0 18px' } }),
+        this.iField('Has this identity started running yet?',
+          h('div', null,
+            lcOpt('pending', 'Not yet \u2014 it hasn\u2019t started running', 'Saved as Pending until discovery sees it.'),
+            lcOpt('active', 'Yes \u2014 it\u2019s already running', 'Saved as Active; discovery may already observe it.'),
+            lcSuggested ? this.banner(matched?'success':'info', h('span', null, 'Suggested: ', h('b', null, lc==='active'?'already running':'not yet running'), ' \u2014 ', matched ? 'a live identity with this ID already exists in discovery.' : 'no matching live identity has been discovered yet.', ' You can change this.')) : null),
+          {})));
+  }
+  intakeStep1() {
+    const h = this.h, f = this.state.form, d = this.D();
+    const sug = this.ownerSuggestion(f);
+    const peopleItems = Object.entries(d.people).map(([id,name]) => ({ id, label:name, sub:id }));
+    const appItems = Object.entries(d.apps).map(([id,name]) => ({ id, label:name, sub:id }));
+    const teamItems = this.INTAKE_TEAMS().map(t => ({ id:t, label:t }));
+    const rsug = this.suggestRisk(f.type, f.envs);
+    const RISKS = ['low','medium','high','critical'];
+    const riskPillBtn = (r) => {
+      const on = f.risk === r; const kind = this.riskKind(r);
+      const m = { danger:{ bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' }, orange:{ bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' }, warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--status-warning-text)' }, neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-700)' } }[kind];
+      return h('button', { key:r, onClick:()=>this.setForm({ risk:r }),
+        style:{ display:'inline-flex', alignItems:'center', gap:'6px', height:'36px', padding:'0 14px', borderRadius:'999px', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:700, background:on?m.bg:'var(--surface)', border:'1.5px solid '+(on?m.bd:'var(--line-strong)'), color:on?m.tx:'var(--ink-500)' } },
+        on ? h('iconify-icon', { icon:'heroicons:check', style:{ fontSize:'15px' } }) : null, r[0].toUpperCase()+r.slice(1));
+    };
+    return this.intakeCard('Ownership & classification', 'Who is accountable, and how this identity is classified.',
+      h('div', null,
+        this.iField('Owner',
+          this.combo({ key:'owner', items:peopleItems, placeholder:'Search people\u2026', value: this.effectiveOwner(f) }),
+          { required:true, note: f.ownerBasis === 'suggest'
+            ? this.banner('info', h('span', null, 'Suggested: ', h('b', null, d.people[sug.id]), ' \u2014 ', sug.why, ' Confirmed unless you change it.'))
+            : this.banner('neutral', h('span', null, 'Owner set manually.')) }),
+        this.iField('Sponsor team', this.combo({ key:'sponsor', items:teamItems, placeholder:'Search teams\u2026' }), { optional:true }),
+        this.iField('Parent application', this.combo({ key:'app', items:appItems, placeholder:'Search applications\u2026' }),
+          { optional:true, note: h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'5px' } }, 'Linking a parent app improves the owner suggestion and audit context.') }),
+        this.iField('Business purpose', this.iTextarea('purpose', { placeholder:'What this identity does and why it exists.', rows:3 }), { optional:true }),
+        h('div', { style:{ height:'1px', background:'var(--line)', margin:'2px 0 18px' } }),
+        this.iField('Risk tier',
+          h('div', null,
+            h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } }, RISKS.map(riskPillBtn)),
+            rsug && !f.risk ? this.banner('info', h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'10px', flexWrap:'wrap' } },
+                h('span', null, 'Suggested: ', h('b', null, rsug[0].toUpperCase()+rsug.slice(1)), ' \u2014 ', this.riskReason(f.type, f.envs), ' typically carries this tier.'),
+                h('button', { onClick:()=>this.setForm({ risk:rsug }), style:{ height:'26px', padding:'0 11px', borderRadius:'var(--radius-sm)', border:'1px solid var(--main-rsa-blue)', background:'var(--main-rsa-blue)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' } }, 'Accept'))) : null,
+            !rsug ? this.banner('neutral', h('span', null, 'Choose a type in step 1 to get a suggested risk tier. No tier is set by default \u2014 you must pick one.')) : null),
+          { required:true })));
+  }
+  intakeStep2() {
+    const h = this.h, f = this.state.form, d = this.D();
+    const ENVS = ['Production','Staging','Development','Sandbox'];
+    const envPill = (e) => {
+      const on = f.envs.includes(e);
+      return h('button', { key:e, onClick:()=>this.setForm({ envs: on ? f.envs.filter(x=>x!==e) : [...f.envs, e] }),
+        style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'38px', padding:'0 15px', borderRadius:'999px', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, background:on?'color-mix(in oklch, var(--main-rsa-blue) 8%, var(--surface))':'var(--surface)', border:'1.5px solid '+(on?'var(--main-rsa-blue)':'var(--line-strong)'), color:on?'var(--main-rsa-blue)':'var(--ink-700)' } },
+        h('iconify-icon', { icon: on?'fluent:checkmark-circle-24-filled':'fluent:circle-24-regular', style:{ fontSize:'17px' } }), e);
+    };
+    const rsug = this.suggestRisk(f.type, f.envs);
+    const envRiskNote = (rsug && f.risk && rsug !== f.risk && f.envs.length)
+      ? this.banner('warn', h('span', null, 'With these environments the suggested risk tier is ', h('b', null, rsug[0].toUpperCase()+rsug.slice(1)), ', but you selected ', h('b', null, f.risk[0].toUpperCase()+f.risk.slice(1)), '. Adjust in step 2 if needed.')) : null;
+    const src = this.INTAKE_SOURCES().find(s => s.id === f.source);
+    const type = this.INTAKE_TYPES().find(t => t.id === f.type);
+    const rev = (k, v) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)', display:'flex', gap:'16px' } },
+      h('div', { style:{ width:'160px', flexShrink:0, fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)' } }, k),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-900)', minWidth:0 } }, v));
+    const state = this.effectiveLifecycle(f) === 'active' ? 'Active' : 'Pending';
+    return h('div', { style:{ display:'flex', flexDirection:'column', gap:'16px' } },
+      this.intakeCard('Target environments', 'Where this identity runs. Select all that apply.',
+        h('div', null,
+          h('div', { style:{ display:'flex', gap:'9px', flexWrap:'wrap', marginBottom:'6px' } }, ENVS.map(envPill)),
+          envRiskNote)),
+      this.intakeCard('Review', 'Confirm the details before adding to the inventory.',
+        h('div', { style:{ marginBottom:'14px' } },
+          rev('Name', f.name || h('span', { style:{ color:'var(--ink-500)' } }, 'Not set')),
+          rev('Type', type ? type.label : h('span', { style:{ color:'var(--ink-500)' } }, 'Not set')),
+          rev('Discovery source', src ? h('span', null, src.label, ' \u00b7 ', h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px' } }, f.sourceId)) : h('span', { style:{ color:'var(--ink-500)' } }, 'Not set')),
+          rev('Owner', f.owner || this.effectiveOwner(f) ? this.ownerCell(this.effectiveOwner(f)) : h('span', { style:{ color:'var(--ink-500)' } }, 'Unassigned')),
+          rev('Sponsor team', f.sponsor || h('span', { style:{ color:'var(--ink-500)' } }, 'None')),
+          rev('Parent application', f.app ? d.apps[f.app] : h('span', { style:{ color:'var(--ink-500)' } }, 'None')),
+          rev('Business purpose', f.purpose || h('span', { style:{ color:'var(--ink-500)' } }, 'None')),
+          rev('Risk tier', f.risk ? this.riskPill(f.risk) : h('span', { style:{ color:'var(--ink-500)' } }, 'Not set')),
+          rev('Environments', f.envs.length ? f.envs.join(', ') : h('span', { style:{ color:'var(--ink-500)' } }, 'None')),
+          rev('Lifecycle state', h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } }, this.pill(state, this.stateKind(state)), h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, state==='Active'?'discovery may already observe it':'until discovery sees it'))))));
+  }
+
+  intakeLivePreview() {
+    const h = this.h, f = this.state.form;
+    const src = this.intakeSrc(), valid = this.intakeIdValid(), matched = this.intakeIdMatched();
+    const idv = (f.sourceId||'').trim();
+    const type = this.INTAKE_TYPES().find(t => t.id === f.type);
+    const chip = h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', padding:'11px 13px', borderRadius:'var(--radius-md)', background:'var(--surface-2)', border:'1px solid var(--line)', marginBottom:'12px' } },
+      h('div', { style:{ width:'34px', height:'34px', flexShrink:0, borderRadius:'var(--radius-md)', background:'var(--surface)', border:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'center' } }, h('iconify-icon', { icon: src?src.icon:'fluent:tag-24-regular', style:{ fontSize:'19px', color:'var(--main-rsa-blue)' } })),
+      h('div', { style:{ minWidth:0 } },
+        h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, f.name || 'This identity'),
+        h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, (type?type.label:'\u2014') + (src?(' \u00b7 '+src.label):''))));
+    let body;
+    if (!f.source || !idv) {
+      body = h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', lineHeight:1.55 } }, 'Choose a discovery source and enter a source unique ID in step 1 to preview how this record links to live discovery.');
+    } else if (!valid) {
+      body = h('div', null, chip, h('div', { style:{ fontSize:'12.5px', color:'var(--warning-800)', lineHeight:1.55 } }, 'Once the ID matches the expected ' + src.fmt + ' format, we\u2019ll show the auto-link behaviour here.'));
+    } else {
+      const line = matched
+        ? h('span', null, h('b', null, src.label), ' is already reporting ', h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px' } }, idv), '. On save, Discovery links that live identity to this record and sets it ', h('b', null, 'Active'), '.')
+        : h('span', null, 'When ', h('b', null, src.label), ' next reports ', h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px' } }, idv), ', Discovery merges it into this record automatically. Until then it stays ', h('b', null, 'Pending'), '.');
+      body = h('div', null, chip,
+        h('div', { style:{ display:'flex', gap:'9px', alignItems:'flex-start', padding:'10px 12px', borderRadius:'var(--radius-md)', background: matched?'var(--status-success-bg)':'var(--informational-50, #EAF2F9)', border:'1px solid '+(matched?'var(--status-success-border)':'var(--informational-200, #BBD5EA)') } },
+          h('iconify-icon', { icon: matched?'fluent:link-24-filled':'fluent:link-24-regular', style:{ fontSize:'17px', flexShrink:0, marginTop:'1px', color: matched?'var(--status-success-text)':'var(--informational-700, #1F6CAE)' } }),
+          h('div', { style:{ fontSize:'12px', lineHeight:1.55, color: matched?'var(--status-success-text)':'var(--informational-700, #1F6CAE)' } }, line)));
+    }
+    return h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'4px' } }, 'Live preview'),
+      h('div', { style:{ fontSize:'14px', fontWeight:800, color:'var(--ink-900)', marginBottom:'12px' } }, 'Automatic linking'),
+      body);
+  }
+  intakeProgrammatic() {
+    const h = this.h, f = this.state.form;
+    const tab = this.state.intakeCodeTab || 'terraform';
+    const src = this.INTAKE_SOURCES().find(s => s.id === f.source);
+    const name = f.name || 'my-agent';
+    const tf = 'resource "rsa_identity" "' + (name.replace(/[^a-z0-9]+/gi,'_').toLowerCase()) + '" {\n'
+      + '  name           = "' + name + '"\n'
+      + '  type           = "' + (f.type || 'supervised_agent') + '"\n'
+      + '  discovery_source = "' + (f.source || 'entra') + '"\n'
+      + '  source_unique_id = "' + (f.sourceId || (src?src.ph:'<id>')) + '"\n'
+      + '  owner          = "' + (this.effectiveOwner(f) || 'p-owner') + '"\n'
+      + '  risk_tier      = "' + (f.risk || 'medium') + '"\n'
+      + '  environments   = [' + (f.envs.length?f.envs.map(e=>'"'+e.toLowerCase()+'"').join(', '):'"production"') + ']\n'
+      + '}';
+    const api = '$ curl -X POST https://api.rsa.example/v1/identities \\\n'
+      + '   -H "Authorization: Bearer $RSA_TOKEN" \\\n'
+      + '   -d \'{\n'
+      + '     "name": "' + name + '",\n'
+      + '     "type": "' + (f.type || 'supervised_agent') + '",\n'
+      + '     "discovery_source": "' + (f.source || 'entra') + '",\n'
+      + '     "source_unique_id": "' + (f.sourceId || (src?src.ph:'<id>')) + '",\n'
+      + '     "risk_tier": "' + (f.risk || 'medium') + '"\n'
+      + '   }\'';
+    const tabBtn = (id, label) => h('button', { key:id, onClick:()=>this.setState({ intakeCodeTab:id }),
+      style:{ border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12px', fontWeight:700, padding:'6px 10px', borderRadius:'var(--radius-sm)', color: tab===id?'var(--ink-900)':'var(--ink-500)', boxShadow: tab===id?'var(--shadow-sm)':'none', background: tab===id?'var(--surface)':'transparent' } }, label);
+    return h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'10px', marginBottom:'10px' } },
+        h('div', null,
+          h('div', { style:{ fontSize:'14px', fontWeight:800, color:'var(--ink-900)' } }, 'Programmatic intake'),
+          h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, 'Prefer to declare in code? This mirrors the form.')),
+        h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } }, tabBtn('terraform','Terraform'), tabBtn('api','API'))),
+      h('pre', { style:{ margin:0, padding:'13px 14px', borderRadius:'var(--radius-md)', background:'var(--main-rsa-black)', color:'#E6EAEC', fontFamily:'var(--font-mono, ui-monospace, monospace)', fontSize:'11.5px', lineHeight:1.6, overflowX:'auto', whiteSpace:'pre' } }, tab==='terraform'?tf:api));
+  }
+
+  intakeOverlay() {
+    const h = this.h;
+    const step = this.state.intakeStep || 0;
+    const steps = ['Identity','Ownership & classification','Environment & review'];
+    const close = () => this.setState({ intakeOpen:false, comboOpen:null });
+    const stepper = h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginTop:'16px' } },
+      steps.map((s, i) => h(React.Fragment, { key:i },
+        h('span', { onClick:()=> (i < step ? this.setState({ intakeStep:i }) : null),
+          style:{ display:'inline-flex', alignItems:'center', gap:'7px', fontSize:'12px', fontWeight:600, color: i<=step?'var(--ink-900)':'var(--ink-300)', cursor: i<step?'pointer':'default' } },
+          h('span', { style:{ width:'20px', height:'20px', borderRadius:'999px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', color:'#fff', background: i<=step?'var(--main-rsa-blue)':'var(--ink-300)' } }, i<step ? h('iconify-icon', { icon:'heroicons:check', style:{ fontSize:'13px' } }) : (i+1)), s),
+        i<steps.length-1 ? h('span', { style:{ flex:'0 0 24px', height:'1px', background:'var(--line-strong)' } }) : null)));
+    const stepBody = step===0 ? this.intakeStep0() : step===1 ? this.intakeStep1() : this.intakeStep2();
+    const canNext = this.intakeStepValid(step);
+    const navBtn = (label, opts) => this.btn(label, opts);
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.45)', zIndex:60 } }),
+      h('div', { style:{ position:'fixed', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'min(1080px, 94vw)', height:'min(880px, 92vh)', background:'var(--surface-2)', borderRadius:'var(--radius-lg)', boxShadow:'0 24px 70px rgba(16,19,23,.32)', zIndex:61, display:'flex', flexDirection:'column', overflow:'hidden' } },
+        h('div', { style:{ padding:'22px 28px 18px', background:'var(--surface)', borderBottom:'1px solid var(--line)' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'20px' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'7px' } }, 'Add to inventory'),
+              h('h2', { style:{ fontFamily:'var(--font-ui)', fontSize:'23px', fontWeight:900, color:'var(--type-heading)', margin:'0 0 5px', letterSpacing:'-.01em' } }, 'Add an agent or NHI'),
+              h('p', { style:{ fontSize:'13.5px', lineHeight:1.5, color:'var(--type-paragraph)', margin:0, maxWidth:'640px' } }, 'Register an identity in the inventory \u2014 whether it\u2019s already running or hasn\u2019t been deployed yet. Captures ownership, sponsor, purpose, environment, and risk tier.')),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'34px', height:'34px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'19px' } }))),
+          stepper),
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'22px 28px' } },
+          h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 340px', gap:'20px', alignItems:'start' } },
+            stepBody,
+            h('div', { style:{ display:'flex', flexDirection:'column', gap:'16px', position:'sticky', top:0 } },
+              this.intakeLivePreview(),
+              this.intakeProgrammatic()))),
+        h('div', { style:{ padding:'14px 28px', background:'var(--surface)', borderTop:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
+          h('div', { style:{ fontSize:'12px', color: canNext?'var(--ink-500)':'var(--main-rsa-red)', display:'flex', alignItems:'center', gap:'6px', maxWidth:'52%' } },
+            canNext ? h('span', null, 'Step ' + (step+1) + ' of 3')
+              : h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'6px' } },
+                  h('iconify-icon', { icon:'fluent:info-24-regular', style:{ fontSize:'15px', flexShrink:0 } }),
+                  h('span', null, 'To continue, add ' + this.intakeMissing(step).join(', ') + '.'))),
+          h('div', { style:{ display:'flex', gap:'10px' } },
+            step>0 ? navBtn('Back', { icon:'fluent:arrow-left-24-regular', onClick:()=>this.setState({ intakeStep:step-1, comboOpen:null }) }) : navBtn('Cancel', { onClick:close }),
+            step<2
+              ? h('button', { disabled:!canNext, onClick:()=> canNext && this.setState({ intakeStep:step+1, comboOpen:null }),
+                  style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'40px', padding:'0 18px', borderRadius:'var(--radius-md)', border:'1px solid '+(canNext?'var(--main-rsa-red)':'var(--line-strong)'), background:canNext?'var(--main-rsa-red)':'var(--surface-3)', color:canNext?'#fff':'var(--ink-300)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:canNext?'pointer':'not-allowed' } }, 'Continue', h('iconify-icon', { icon:'fluent:arrow-right-24-regular', style:{ fontSize:'17px' } }))
+              : h('button', { disabled:!canNext, onClick:()=> canNext && this.saveIntake(),
+                  style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'40px', padding:'0 18px', borderRadius:'var(--radius-md)', border:'1px solid '+(canNext?'var(--main-rsa-red)':'var(--line-strong)'), background:canNext?'var(--main-rsa-red)':'var(--surface-3)', color:canNext?'#fff':'var(--ink-300)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:canNext?'pointer':'not-allowed' } }, h('iconify-icon', { icon:'fluent:add-24-regular', style:{ fontSize:'17px' } }), 'Add identity'))))
+    );
+  }
+
+  renderContent() {
+    const mapped = { overview:'sc_overview', shadow:'sc_shadow', agents:'sc_agents', posture:'sc_posture', connectors:'sc_connectors', auditReports:'sc_auditReports', settings:'sc_settings' };
+    const m = mapped[this.state.active];
+    const page = (m && typeof this[m] === 'function') ? this[m]() : this.scPlaceholder();
+    return this.h(React.Fragment, null, page, this.state.intakeOpen ? this.intakeOverlay() : null);
+  }
+
+  renderVals() {
+    const sku = this.state.sku;
+    const nav = this.navFor(sku);
+
+    const sections = nav.sections
+      .map(s => ({ label: s.label, items: s.items.map(it => this.resolve(it)) }));
+
+    const activeDef = this.findItem(this.state.active) || this.findItem(this.firstItem(sku));
+
+    // eyebrow = section label containing the active item
+    let eyebrow = 'Console';
+    for (const s of nav.sections) if (s.items.some(x => x.id === activeDef.id)) eyebrow = s.label;
+    if (activeDef.id === 'overview' || activeDef.id === 'settings') eyebrow = nav.title;
+
+    // Breadcrumb section + environment indicator (#1), from the shared source.
+    const RS = window.RSAShell;
+    const pageSection = RS ? RS.sectionLabelFor(activeDef.id) : null;
+    const hasSection = !!pageSection;
+    const envName = (RS && RS.ENV && RS.ENV.name) || 'Production';
+
+    const skuNote = {
+      d:'Discovery module only — enforcement and Gateway policy are hidden.',
+      g:'Gateway module only — discovery and posture features are hidden.',
+      i:'Discovery + Gateway — the full agentic security suite is active.',
+    }[sku];
+
+    const segBase = { border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'5px 12px', borderRadius:'7px', whiteSpace:'nowrap', transition:'background .12s, color .12s' };
+    const skuButtons = [ { key:'d', text:'Discover' }, { key:'g', text:'Control' }, { key:'i', text:'Both' } ].map(b => ({
+      text: b.text,
+      style: b.key === sku
+        ? { ...segBase, background:'var(--surface)', color:'var(--ink-900)', boxShadow:'var(--shadow-sm)' }
+        : { ...segBase, background:'transparent', color:'var(--ink-500)' },
+      onClick: () => this.setSku(b.key),
+    }));
+
+    // Page-level primary CTA — RSA Red
+    const cta = this.CTA()[activeDef.id];
+    const ctaStyle = { display:'inline-flex', alignItems:'center', gap:'8px', flexShrink:0, height:'40px', padding:'0 17px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:700, cursor:'pointer', boxShadow:'var(--shadow-sm)', transition:'background .12s' };
+
+    return {
+      suiteTitle: nav.title,
+      suiteSubtitleNode: nav.subtitle ? this.h('span', { style:{ fontFamily:'var(--font-ui)', fontSize:'10.5px', fontWeight:500, color:'rgba(255,255,255,.5)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, nav.subtitle) : null,
+      envName,
+      hasSection,
+      pageSection: pageSection || '',
+      sections,
+      overview: this.resolve({ id:'overview', label:'Overview', icon:'home' }),
+      settings: this.resolve({ id:'settings', label:'Settings', icon:'settings' }),
+      contentNode: this.renderContent(),
+      skuButtons,
+      navCol: this.state.navCollapsed ? '1' : '0',
+      toggleNav: () => this.toggleNav(),
+      navToggleIcon: this.state.navCollapsed ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular',
+      eyebrow,
+      pageTitle: activeDef.label,
+      pageDesc: this.DESC()[activeDef.id] || '',
+      pageIcon: 'fluent:' + activeDef.icon + '-24-regular',
+      skuNote,
+      hasCta: !!cta,
+      ctaLabel: cta ? cta.l : '',
+      ctaIcon: cta ? cta.i : '',
+      ctaStyle,
+      ctaHover: { background:'var(--main-rsa-dark-red)' },
+      iconBtnHover: { background:'var(--surface-2)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

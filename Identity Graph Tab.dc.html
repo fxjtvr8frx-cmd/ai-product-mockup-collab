@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    @keyframes igt-fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+    @keyframes igt-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.8);}to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:var(--surface-2);font-family:var(--font-ui);color:var(--ink-900);padding:44px 48px;">
+  <div style="margin:0 0 26px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--main-rsa-red);margin-bottom:7px;">Component preview · pre-data</div>
+    <h1 style="font-family:var(--font-ui);font-size:26px;font-weight:900;letter-spacing:-.015em;color:var(--type-heading);margin:0 0 6px;">Identity graph — side-panel tab</h1>
+    <p style="font-size:14px;line-height:1.55;color:var(--type-paragraph);margin:0;max-width:640px;">Two states of the drawer's new second tab. The graph tab widens the drawer to 600px; Details stays at 440px. Click any node to update the summary. Representative data.</p>
+  </div>
+  <div style="display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;">
+    {{ panelA }}
+    {{ panelB }}
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:980}}">
+class Component extends DCLogic {
+  state = { tab: { a:'graph', b:'graph' }, sel: {}, open: { 'b:MCP servers': true } };
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  // Above this many 1-hop relationships, radial → grouped collapsible chips.
+  THRESHOLD = 6;
+
+  // Role-based coloring, aligned 1:1 with the full Identity graph page's lineage
+  // roles (owner / agent / credential / tool / source) — no separate type legend.
+  ROLE = {
+    person:  { label:'Owner',      soft:'var(--secondary-100,#dbe4ec)', ink:'var(--secondary-700)' },
+    agent:   { label:'Agent',      soft:'var(--informational-50)',      ink:'var(--main-rsa-blue)' },
+    cred:    { label:'Credential', soft:'var(--status-success-bg)',     ink:'var(--success)' },
+    tools:   { label:'Tool',       soft:'var(--surface-3)',             ink:'var(--ink-700)' },
+    sources: { label:'Source',     soft:'var(--surface-2)',             ink:'var(--ink-500)' },
+  };
+
+  DATA(key) {
+    const A = {
+      key:'a', centerInvId:'nhi-claims',
+      center:{ name:'claims-triage-langchain', role:'agent', icon:'fluent:sparkle-24-filled', risk:'critical', kind:'Supervised agent' },
+      related:[
+        { id:'a-owner', name:'Sara Vogel',            role:'person',  icon:'fluent:person-24-filled',    edge:'owns',      group:'Owner',       risk:'low',    kind:'User · Claims Eng' },
+        { id:'a-pg',    name:'mcp-postgres-readonly', role:'agent',   icon:'fluent:server-24-filled',    edge:'calls',     group:'MCP servers', risk:'high',   kind:'MCP server' },
+        { id:'a-bridge',name:'mcp-claims-bridge',     role:'agent',   icon:'fluent:server-24-filled',    edge:'calls',     group:'MCP servers', risk:'medium', kind:'MCP server' },
+        { id:'a-oauth', name:'oauth-claims-graph',    role:'cred',    icon:'fluent:key-24-filled',       edge:'has grant', group:'Credentials', risk:'high',   kind:'OAuth grant' },
+        { id:'a-src',   name:'Manual / intake',       role:'sources', icon:'fluent:hand-draw-24-filled', edge:'seen via',  group:'Sources',     risk:'low',    kind:'Discovery source' },
+      ],
+    };
+    const B = {
+      key:'b', centerInvId:'nhi-drift',
+      center:{ name:'drift-research-copilot', role:'agent', icon:'fluent:sparkle-24-filled', risk:'high', kind:'Autonomous agent' },
+      related:[
+        { id:'b-owner',  name:'Maya Chen',             role:'person',  icon:'fluent:person-24-filled',    edge:'owns',      group:'Owner',       risk:'low',    kind:'User · Knowledge AI' },
+        { id:'b-jira',   name:'mcp-jira-bridge',       role:'agent',   icon:'fluent:server-24-filled',    edge:'calls',     group:'MCP servers', risk:'medium', kind:'MCP server' },
+        { id:'b-pg',     name:'mcp-postgres-readonly', role:'agent',   icon:'fluent:server-24-filled',    edge:'calls',     group:'MCP servers', risk:'high',   kind:'MCP server' },
+        { id:'b-conf',   name:'mcp-confluence-index',  role:'agent',   icon:'fluent:server-24-filled',    edge:'calls',     group:'MCP servers', risk:'medium', kind:'MCP server' },
+        { id:'b-oauthj', name:'oauth-jira-rw',         role:'cred',    icon:'fluent:key-24-filled',       edge:'has grant', group:'Credentials', risk:'high',   kind:'OAuth grant' },
+        { id:'b-oauthc', name:'oauth-confluence-ro',   role:'cred',    icon:'fluent:key-24-filled',       edge:'has grant', group:'Credentials', risk:'medium', kind:'OAuth grant' },
+        { id:'b-s3',     name:'aws-s3-research',       role:'cred',    icon:'fluent:key-24-filled',       edge:'has grant', group:'Credentials', risk:'high',   kind:'AWS IAM role' },
+        { id:'b-tool',   name:'pg.query',              role:'tools',   icon:'fluent:wrench-24-filled',    edge:'uses',      group:'Tools',       risk:'medium', kind:'Tool surface' },
+        { id:'b-src',    name:'Manual / intake',       role:'sources', icon:'fluent:hand-draw-24-filled', edge:'seen via',  group:'Sources',     risk:'low',    kind:'Discovery source' },
+      ],
+    };
+    return key === 'a' ? A : B;
+  }
+
+  riskKind(r) { return { critical:'danger', high:'orange', medium:'warning', low:'success' }[r] || 'neutral'; }
+  riskLabel(r) { return r ? r[0].toUpperCase()+r.slice(1) : '—'; }
+
+  pill(text, kind, small) {
+    const map = {
+      success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' },
+      warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--status-warning-text)' },
+      danger:{ bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' },
+      info:{ bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' },
+      neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' },
+      orange:{ bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' },
+    };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', fontSize:small?'10px':'11px', fontWeight:600, lineHeight:1, padding:small?'2px 7px':'3px 8px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+
+  setSel(key, id) { this.setState(s => ({ sel: { ...s.sel, [key]: id } })); }
+  toggleGroup(key, g) { const k = key+':'+g; this.setState(s => ({ open: { ...s.open, [k]: !s.open[k] } })); }
+
+  // ── Node primitives ──────────────────────────────────────────────────────
+  legend() {
+    const h = this.h;
+    const item = (r) => { const R = this.ROLE[r]; return h('div', { key:r, style:{ display:'inline-flex', alignItems:'center', gap:'6px' } },
+      h('span', { style:{ width:'11px', height:'11px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, flexShrink:0 } }),
+      h('span', { style:{ fontSize:'10.5px', fontWeight:600, color:'var(--ink-500)' } }, R.label)); };
+    return h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px 16px', padding:'9px 13px', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)' } },
+      ['person','agent','cred','tools','sources'].map(item));
+  }
+
+  // A circular node (ring by role, icon, name label) — Network-view style.
+  nodeCircle(node, key, opts) {
+    opts = opts || {};
+    const h = this.h, R = this.ROLE[node.role];
+    const sel = this.state.sel[key] === node.id;
+    const dia = opts.dia || 50;
+    return h('button', { onClick:opts.center ? undefined : ()=>this.setSel(key, node.id),
+      style:{ appearance:'none', border:0, padding:0, background:'transparent', cursor:opts.center?'default':'pointer', display:'grid', placeItems:'center', width:dia+'px', height:dia+'px', borderRadius:'50%' } },
+      h('span', { style:{ width:dia+'px', height:dia+'px', borderRadius:'50%', background:R.soft, border:(opts.center?3:2.5)+'px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center', boxShadow: sel ? ('0 0 0 4px '+R.soft+', var(--shadow-md)') : 'var(--shadow-sm)', transition:'box-shadow .12s' } },
+        h('iconify-icon', { icon:node.icon, style:{ fontSize:(dia*0.44)+'px' } })));
+  }
+  nodeLabel(text, key, id, bold) {
+    const h = this.h, sel = this.state.sel[key] === id;
+    return h('div', { style:{ width:'112px', textAlign:'center', fontSize:bold?'11.5px':'10.5px', fontWeight:bold?700:600, lineHeight:1.2, color: sel?'var(--ink-900)':'var(--ink-700)', wordBreak:'break-word', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' } }, text);
+  }
+
+  // ── Radial layout (≤ threshold) ──────────────────────────────────────────
+  radialStage(ds) {
+    const h = this.h, key = ds.key;
+    const W = 520, H = 430, cx = W/2, cy = 196, rx = 188, ry = 150;
+    const nodes = ds.related.map((n, i) => {
+      const ang = (-90 + i * (360 / ds.related.length)) * Math.PI / 180;
+      return { ...n, x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) };
+    });
+    const lines = nodes.map((n) => {
+      const sel = this.state.sel[key] === n.id, R = this.ROLE[n.role];
+      return h('line', { key:'l'+n.id, x1:cx, y1:cy, x2:n.x, y2:n.y, stroke: sel ? R.ink : 'var(--line-strong)', strokeWidth: sel ? 2.4 : 1.6 });
+    });
+    const edgeLabels = nodes.map((n) => {
+      const t = 0.60, lx = cx + (n.x - cx) * t, ly = cy + (n.y - cy) * t;
+      const sel = this.state.sel[key] === n.id;
+      return h('div', { key:'e'+n.id, style:{ position:'absolute', left:lx+'px', top:ly+'px', transform:'translate(-50%,-50%)', fontSize:'9.5px', fontWeight:600, color: sel?'var(--ink-900)':'var(--ink-500)', background:'var(--surface)', border:'1px solid '+(sel?'var(--line-strong)':'var(--line)'), borderRadius:'999px', padding:'1px 7px', whiteSpace:'nowrap', boxShadow:'0 1px 2px rgba(0,0,0,.05)', zIndex:3 } }, n.edge);
+    });
+    const nodeEls = nodes.map((n) => h('div', { key:'n'+n.id, style:{ position:'absolute', left:0, top:0, zIndex:4 } },
+      h('div', { style:{ position:'absolute', left:n.x+'px', top:n.y+'px', transform:'translate(-50%,-50%)' } }, this.nodeCircle(n, key)),
+      h('div', { style:{ position:'absolute', left:n.x+'px', top:(n.y+34)+'px', transform:'translate(-50%,0)' } }, this.nodeLabel(n.name, key, n.id))));
+    // center
+    const c = ds.center;
+    const centerEl = h('div', { style:{ position:'absolute', left:cx+'px', top:cy+'px', transform:'translate(-50%,-50%)', zIndex:5, display:'flex', flexDirection:'column', alignItems:'center' } },
+      this.nodeCircle(c, key, { center:true, dia:66 }),
+      h('div', { style:{ marginTop:'6px', maxWidth:'150px', textAlign:'center', fontSize:'11.5px', fontWeight:800, lineHeight:1.2, color:'var(--ink-900)', wordBreak:'break-word', background:'var(--surface)', borderRadius:'6px', padding:'1px 5px' } }, c.name),
+      h('div', { style:{ marginTop:'3px' } }, this.pill('This identity', 'info', true)));
+    return h('div', { style:{ position:'relative', width:W+'px', height:H+'px', margin:'0 auto' } },
+      h('svg', { width:W, height:H, viewBox:'0 0 '+W+' '+H, style:{ position:'absolute', inset:0, zIndex:1 } }, lines),
+      edgeLabels, nodeEls, centerEl);
+  }
+
+  // ── Grouped collapsible chips (> threshold) ───────────────────────────────
+  chipStage(ds) {
+    const h = this.h, key = ds.key;
+    const c = ds.center, RC = this.ROLE[c.role];
+    // group preserving first-seen order
+    const order = []; const groups = {};
+    ds.related.forEach(n => { if (!groups[n.group]) { groups[n.group] = []; order.push(n.group); } groups[n.group].push(n); });
+    const groupRole = { 'Owner':'person', 'MCP servers':'agent', 'Credentials':'cred', 'Tools':'tools', 'Sources':'sources' };
+
+    const centerCard = h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', background:'var(--surface)', border:'2px solid '+RC.ink, borderRadius:'var(--radius-lg)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } },
+      h('span', { style:{ width:'44px', height:'44px', flexShrink:0, borderRadius:'50%', background:RC.soft, border:'2.5px solid '+RC.ink, color:RC.ink, display:'grid', placeItems:'center' } },
+        h('iconify-icon', { icon:c.icon, style:{ fontSize:'22px' } })),
+      h('div', { style:{ minWidth:0, flex:1 } },
+        h('div', { style:{ fontSize:'13.5px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, c.name),
+        h('div', { style:{ display:'flex', gap:'6px', alignItems:'center', marginTop:'6px', flexWrap:'wrap' } }, this.pill('This identity','info',true), this.pill(this.riskLabel(c.risk)+' risk', this.riskKind(c.risk), true))));
+
+    const groupBlock = (g) => {
+      const R = this.ROLE[groupRole[g] || 'agent'];
+      const list = groups[g], isOpen = !!this.state.open[key+':'+g];
+      const header = h('button', { onClick:()=>this.toggleGroup(key, g),
+        style:{ appearance:'none', width:'100%', textAlign:'left', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background: isOpen?'var(--surface-2)':'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'9px 12px' },
+        'style-hover':{ background:'var(--surface-2)' } },
+        h('span', { style:{ width:'12px', height:'12px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, flexShrink:0 } }),
+        h('span', { style:{ flex:1, fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, g),
+        h('span', { style:{ fontSize:'11px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 8px' } }, String(list.length)),
+        h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'16px', color:'var(--ink-300)', transform: isOpen?'rotate(180deg)':'none', transition:'transform .15s' } }));
+      const rows = isOpen ? h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px', padding:'8px 4px 2px' } },
+        list.map(n => { const NR = this.ROLE[n.role], sel = this.state.sel[key]===n.id;
+          return h('button', { key:n.id, onClick:()=>this.setSel(key, n.id),
+            style:{ appearance:'none', textAlign:'left', width:'100%', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background:'var(--surface)', border:'1px solid '+(sel?NR.ink:'var(--line)'), borderRadius:'var(--radius-md)', padding:'7px 10px', boxShadow: sel?('0 0 0 3px '+NR.soft):'none' },
+            'style-hover':{ borderColor:NR.ink } },
+            h('span', { style:{ width:'30px', height:'30px', flexShrink:0, borderRadius:'50%', background:NR.soft, border:'2px solid '+NR.ink, color:NR.ink, display:'grid', placeItems:'center' } },
+              h('iconify-icon', { icon:n.icon, style:{ fontSize:'16px' } })),
+            h('span', { style:{ flex:1, minWidth:0, fontSize:'12px', fontWeight:600, color:'var(--ink-900)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, n.name),
+            h('span', { style:{ fontSize:'10px', fontWeight:600, color:'var(--ink-500)', whiteSpace:'nowrap' } }, n.edge),
+            this.pill(this.riskLabel(n.risk), this.riskKind(n.risk), true)); })) : null;
+      return h('div', { key:g, style:{ marginBottom:'8px' } }, header, rows);
+    };
+
+    const explainer = h('div', { style:{ display:'flex', gap:'10px', alignItems:'flex-start', margin:'12px 0 4px', padding:'11px 13px', background:'var(--status-info-bg)', border:'1px solid var(--status-info-border)', borderRadius:'var(--radius-md)' } },
+      h('iconify-icon', { icon:'fluent:branch-fork-24-regular', style:{ fontSize:'18px', color:'var(--main-rsa-blue)', flexShrink:0, marginTop:'1px' } }),
+      h('div', { style:{ fontSize:'11.5px', lineHeight:1.5, color:'var(--ink-700)' } },
+        h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'Too many connections for a single map. '),
+        'This identity has ', h('b', { style:{ fontWeight:700 } }, ds.related.length+' direct connections'), ' \u2014 more than fit clearly in one view. They\u2019re grouped by type below. ',
+        h('a', { href:'Identity Graph.dc.html', onClick:()=>{ try { localStorage.setItem('rsaGraphFocus', ds.centerInvId); } catch(e){} }, style:{ fontWeight:700 } }, 'Open the full identity graph'),
+        ' to explore them laid out visually.'));
+
+    return h('div', null,
+      centerCard,
+      explainer,
+      h('div', { style:{ margin:'14px 0 4px', fontSize:'10px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-500)' } }, 'Direct connections by type'),
+      order.map(groupBlock));
+  }
+
+  inlineSummary(ds) {
+    const h = this.h, key = ds.key;
+    const found = ds.related.find(n => n.id === this.state.sel[key]);
+    if (!found) {
+      return h('div', { style:{ display:'flex', gap:'9px', alignItems:'center', padding:'11px 13px', background:'var(--surface-2)', border:'1px dashed var(--line-strong)', borderRadius:'var(--radius-md)' } },
+        h('iconify-icon', { icon:'fluent:cursor-click-24-regular', style:{ fontSize:'18px', color:'var(--ink-300)', flexShrink:0 } }),
+        h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', lineHeight:1.4 } }, 'Select a connected node to see how it relates to this identity.'));
+    }
+    const R = this.ROLE[found.role];
+    return h('div', { key:found.id, style:{ animation:'igt-fade .16s ease', background:'var(--surface)', border:'1px solid var(--line)', borderLeft:'3px solid '+R.ink, borderRadius:'var(--radius-md)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px' } },
+        h('span', { style:{ width:'24px', height:'24px', flexShrink:0, borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:found.icon, style:{ fontSize:'14px' } })),
+        h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, found.name)),
+      h('div', { style:{ display:'grid', gridTemplateColumns:'auto 1fr', gap:'7px 12px', marginTop:'11px' } },
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Type'),
+        h('span', { style:{ fontSize:'11.5px', fontWeight:600, color:R.ink } }, R.label+' · '+found.kind),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Risk'),
+        h('span', null, this.pill(this.riskLabel(found.risk), this.riskKind(found.risk))),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Relationship'),
+        h('span', { style:{ fontSize:'11.5px', color:'var(--ink-900)' } }, 'This identity ', h('b', { style:{ fontWeight:700, color:R.ink } }, found.edge), ' ', found.name)));
+  }
+
+  openFull(ds) {
+    const h = this.h;
+    return h('a', { href:'Identity Graph.dc.html',
+      onClick:()=>{ try { localStorage.setItem('rsaGraphFocus', ds.centerInvId); } catch(e){} },
+      style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', height:'40px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, textDecoration:'none' },
+      'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)', color:'var(--ink-900)' } },
+      h('iconify-icon', { icon:'fluent:flowchart-24-regular', style:{ fontSize:'17px', color:'var(--main-rsa-blue)' } }),
+      'Open in full identity graph',
+      h('iconify-icon', { icon:'fluent:arrow-up-right-24-regular', style:{ fontSize:'14px' } }));
+  }
+
+  tabBtn(key, id, label) {
+    const h = this.h, active = this.state.tab[key] === id;
+    return h('button', { key:id, onClick:()=>this.setState(s=>({ tab:{ ...s.tab, [key]:id } })),
+      style:{ border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, color: active?'var(--ink-900)':'var(--ink-500)', padding:'12px 2px', borderBottom:'2px solid '+(active?'var(--main-rsa-blue)':'transparent'), marginBottom:'-1px' } }, label);
+  }
+
+  detailsStub(ds) {
+    const h = this.h;
+    const field = (k,v) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)' } },
+      h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'3px' } }, k),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-900)' } }, v));
+    return h('div', null,
+      field('Owner', ds.related.find(n=>n.role==='person')?.name || 'Unowned'),
+      field('Kind', ds.center.kind),
+      field('Discovery source', 'Manual / intake'),
+      h('div', { style:{ marginTop:'14px', fontSize:'11.5px', color:'var(--ink-300)', fontStyle:'italic' } }, '(existing Details tab — shown for context)'));
+  }
+
+  panel(key, caption) {
+    const h = this.h, ds = this.DATA(key), c = ds.center;
+    const isGraph = this.state.tab[key] === 'graph';
+    const useChips = ds.related.length > this.THRESHOLD;
+    const width = isGraph ? 600 : 440;
+    return h('div', { style:{ display:'flex', flexDirection:'column', gap:'10px' } },
+      h('div', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-700)' } }, caption,
+        h('span', { style:{ fontWeight:500, color:'var(--ink-500)' } }, '  ·  '+ds.related.length+' relationships · '+(useChips?'grouped chips':'radial'))),
+      h('div', { style:{ width:width+'px', maxWidth:'100%', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'-8px 0 30px rgba(0,0,0,.10)', display:'flex', flexDirection:'column', overflow:'hidden', transition:'width .2s var(--ease-standard, ease)' } },
+        // header
+        h('div', { style:{ padding:'20px 24px 0', borderBottom:'1px solid var(--line)' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'6px' } }, c.kind),
+              h('div', { style:{ fontSize:'17px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, c.name)),
+            h('button', { style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'8px', margin:'12px 0 16px', flexWrap:'wrap' } }, this.pill(this.riskLabel(c.risk)+' risk', this.riskKind(c.risk)), this.pill('Active','success'), this.pill('Production','neutral')),
+          h('div', { style:{ display:'flex', gap:'24px' } }, this.tabBtn(key,'details','Details'), this.tabBtn(key,'graph','Identity graph'))),
+        // body
+        h('div', { style:{ padding:'18px 24px 20px' } },
+          isGraph
+            ? h('div', null,
+                h('p', { style:{ margin:'0 0 14px', fontSize:'12px', lineHeight:1.5, color:'var(--ink-500)' } }, 'Showing this identity\u2019s direct connections only.'),
+                this.legend(),
+                h('div', { style:{ margin:'16px 0 16px' } }, useChips ? this.chipStage(ds) : this.radialStage(ds)),
+                this.inlineSummary(ds))
+            : this.detailsStub(ds)),
+        // footer
+        h('div', { style:{ padding:'12px 24px 16px', borderTop:'1px solid var(--line)', background:'var(--surface)' } }, this.openFull(ds))));
+  }
+
+  renderVals() {
+    return {
+      panelA: this.panel('a', 'Low count'),
+      panelB: this.panel('b', 'High count'),
+    };
+  }
+}
+</script>
+</body>
+</html>

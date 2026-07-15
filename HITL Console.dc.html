@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="rsa-shell.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:10px;height:10px;}
+    ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;}
+    @keyframes hc-fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+    @keyframes hc-slide{from{transform:translateX(24px);opacity:.4;}to{transform:none;opacity:1;}}
+    @keyframes hc-pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:var(--surface-2);font-family:var(--font-ui);color:var(--ink-900);">
+  {{ page }}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { filter: 'needs', sort: { key: 'risk', dir: -1 }, sel: null };
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  // ── Data — one governance event model spanning every state ───────────────
+  HITL() {
+    if (this._h) return this._h;
+    // slaSec: awaiting = seconds remaining (negative ⇒ overdue). latSec: decision latency.
+    const R = (o) => Object.assign({ esc:false, pex:false, authOk:true, depth:1 }, o);
+    const rows = [
+      R({ id:'h01', tool:'confluence__export_all_pages', agent:'data-exporter', owner:'S. Patel', risk:'critical', state:'awaiting', slaSec:47, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'S. Patel', role:'Data platform owner', ageMin:2, pex:true,
+        just:'Bulk export of the ENGINEERING space including attachments to an external bucket.', params:[['space_key','"ENGINEERING"'],['include_attachments','true'],['destination','s3://ext-exports/*','flag'],['export_format','[REDACTED]','flag']],
+        rules:[['require-hitl · destructive-or-bulk-export','trigger'],['data-egress · external-destination','fail'],['scope · confluence:read','pass'],['business-hours · 09:00–18:00','pass']] }),
+      R({ id:'h02', tool:'jira__bulk_delete', agent:'billing-agent', owner:'J. Smith', risk:'high', state:'awaiting', slaSec:-125, chan:'HMAC-URL', aal:'AAL2', method:'Push', approver:'J. Smith', role:'Finance app owner', ageMin:6, esc:true,
+        just:'Delete 214 issues matching filter "closed > 400d".', params:[['jql','"status = Closed AND updated < -400d"'],['count','214','flag'],['cascade','subtasks']],
+        rules:[['require-hitl · destructive-tool','trigger'],['blast-radius · >100 records','fail'],['scope · jira:write','pass']] }),
+      R({ id:'h03', tool:'slack__send_dm', agent:'onboarding-bot', owner:'J. Smith', risk:'medium', state:'awaiting', slaSec:118, chan:'Inline', aal:'AAL1', method:'OTP', approver:'J. Smith', role:'HR app owner', ageMin:1,
+        just:'Send onboarding DM to 3 new hires.', params:[['channel','@newhire-cohort'],['recipients','3'],['template','onboarding_welcome']],
+        rules:[['require-hitl · outbound-message','trigger'],['scope · slack:write','pass']] }),
+      R({ id:'h04', tool:'github__delete_branch', agent:'pr-reviewer', owner:'M. Lee', risk:'high', state:'awaiting', slaSec:-320, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'M. Lee', role:'Dev tools owner', ageMin:9, esc:true,
+        just:'Delete release/1.4 after failed cutover.', params:[['repo','acme/payments-core'],['branch','release/1.4','flag'],['force','true','flag']],
+        rules:[['require-hitl · destructive-tool','trigger'],['protected-branch · release/*','fail'],['scope · github:write','pass']] }),
+      R({ id:'h05', tool:'salesforce__mass_update', agent:'rev-sync', owner:'T. Lee', risk:'critical', state:'awaiting', slaSec:203, chan:'CIBA', aal:'AAL2', method:'Push', approver:'T. Lee', role:'Revenue ops owner', ageMin:4, pex:true,
+        just:'Update Stage on 1,020 opportunities in bulk.', params:[['object','Opportunity'],['records','1020','flag'],['field','StageName'],['value','"Closed Won"','flag']],
+        rules:[['require-hitl · bulk-crm-write','trigger'],['blast-radius · >100 records','fail'],['field-guard · StageName','fail']] }),
+      R({ id:'h06', tool:'vault__read_secret', agent:'foundry-ci-deployer', owner:'B. Kim', risk:'high', state:'awaiting', slaSec:64, chan:'HMAC-URL', aal:'AAL2', method:'FIDO2', approver:'B. Kim', role:'Pipeline owner', ageMin:3,
+        just:'Read prod DB credential for migration job.', params:[['path','secret/prod/db/*','flag'],['ttl','15m']],
+        rules:[['require-hitl · secret-access','trigger'],['scope · vault:read','pass'],['ttl-cap · 15m','pass']] }),
+      R({ id:'h07', tool:'okta__reset_mfa', agent:'sentinel-soar-bot', owner:'A. Clarke', risk:'critical', state:'awaiting', slaSec:-40, chan:'CIBA', aal:'AAL3', method:'PIV', approver:'A. Clarke', role:'SecOps lead', ageMin:5, esc:true, pex:true,
+        just:'Reset MFA for a locked-out exec account during incident INC-4471.', params:[['user','ceo@acme.com','flag'],['reason','"INC-4471"']],
+        rules:[['require-hitl · identity-admin','trigger'],['privileged-target · exec','fail'],['step-up · AAL3','pass']] }),
+      R({ id:'h08', tool:'confluence__publish', agent:'m365-sales-research-agent', owner:'T. Lee', risk:'medium', state:'awaiting', slaSec:151, chan:'Inline', aal:'AAL1', method:'OTP', approver:'T. Lee', role:'Revenue ops owner', ageMin:7,
+        just:'Publish a competitor-analysis page.', params:[['space','SALES'],['title','"Q3 competitor teardown"']],
+        rules:[['require-hitl · publish-external-visible','trigger'],['scope · confluence:write','pass']] }),
+      R({ id:'h09', tool:'aws__terminate_instances', agent:'foundry-ci-deployer', owner:'B. Kim', risk:'high', state:'awaiting', slaSec:88, chan:'HMAC-URL', aal:'AAL2', method:'FIDO2', approver:'B. Kim', role:'Pipeline owner', ageMin:2,
+        just:'Terminate 6 stale build agents.', params:[['instances','6'],['region','us-east-1']],
+        rules:[['require-hitl · destructive-cloud','trigger'],['scope · ec2:write','pass']] }),
+      R({ id:'h10', tool:'jira__add_admin', agent:'billing-agent', owner:'J. Smith', risk:'critical', state:'awaiting', slaSec:-210, chan:'CIBA', aal:'AAL2', method:'Push', approver:'J. Smith', role:'Finance app owner', ageMin:12, esc:true, pex:true,
+        just:'Grant project-admin to a service account.', params:[['project','FIN'],['principal','sa-ledger-recon','flag'],['role','Administrators','flag']],
+        rules:[['require-hitl · privilege-grant','trigger'],['privileged-role · Administrators','fail'],['sod · grantor≠grantee','pass']] }),
+      // completed — approved
+      R({ id:'h11', tool:'confluence__publish', agent:'data-exporter', owner:'S. Patel', risk:'high', state:'approved', latSec:67, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'S. Patel', role:'Data platform owner', decidedMin:34,
+        just:'Publish quarterly data catalog.', params:[['space','DATA'],['title','"Catalog — Q2"']], rules:[['require-hitl · publish-external-visible','trigger'],['scope · confluence:write','pass']] }),
+      R({ id:'h12', tool:'jira__delete_issue', agent:'billing-agent', owner:'J. Smith', risk:'medium', state:'approved', latSec:38, chan:'HMAC-URL', aal:'AAL2', method:'Push', approver:'J. Smith', role:'Finance app owner', decidedMin:120,
+        just:'Remove a duplicate issue.', params:[['issue','FIN-2231']], rules:[['require-hitl · destructive-tool','trigger'],['scope · jira:write','pass']] }),
+      R({ id:'h13', tool:'github__merge_pr', agent:'pr-reviewer', owner:'M. Lee', risk:'medium', state:'approved', latSec:54, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'M. Lee', role:'Dev tools owner', decidedMin:150,
+        just:'Merge hotfix PR #4402.', params:[['repo','acme/api'],['pr','4402']], rules:[['require-hitl · merge-protected','trigger'],['checks-green','pass']] }),
+      R({ id:'h14', tool:'okta__assign_app', agent:'mosaic-hr-sync', owner:'D. Osei', risk:'high', state:'approved', latSec:210, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'D. Osei', role:'People ops admin', decidedMin:220,
+        just:'Assign Workday app to a new cohort.', params:[['app','Workday'],['group','new-hires-2026-07']], rules:[['require-hitl · app-assignment','trigger'],['scope · okta:write','pass']] }),
+      R({ id:'h15', tool:'aws__rotate_key', agent:'foundry-ci-deployer', owner:'B. Kim', risk:'high', state:'approved', latSec:41, chan:'HMAC-URL', aal:'AAL2', method:'FIDO2', approver:'B. Kim', role:'Pipeline owner', decidedMin:300,
+        just:'Rotate CI access key.', params:[['key','AKIA…7Q (masked)']], rules:[['require-hitl · secret-rotate','trigger'],['scope · iam:write','pass']] }),
+      R({ id:'h16', tool:'slack__create_channel', agent:'onboarding-bot', owner:'J. Smith', risk:'low', state:'approved', latSec:22, chan:'Inline', aal:'AAL1', method:'OTP', approver:'J. Smith', role:'HR app owner', decidedMin:360,
+        just:'Create #cohort-jul channel.', params:[['name','#cohort-jul']], rules:[['require-hitl · outbound-message','trigger']] }),
+      R({ id:'h17', tool:'confluence__delete_page', agent:'m365-copilot-studio-marketing', owner:'M. Fox', risk:'high', state:'approved', latSec:95, chan:'CIBA', aal:'AAL2', method:'Push', approver:'M. Fox', role:'Marketing ops lead', decidedMin:400, authOk:false, pex:true,
+        just:'Delete an outdated campaign page.', params:[['page','MKT-1180']], rules:[['require-hitl · destructive-tool','trigger'],['approver-authz · required role','fail']] }),
+      // completed — denied
+      R({ id:'h18', tool:'github__delete_repo', agent:'pr-reviewer', owner:'M. Lee', risk:'critical', state:'denied', latSec:12, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'M. Lee', role:'Dev tools owner', decidedMin:240,
+        just:'Delete an archived repo.', params:[['repo','acme/legacy-x','flag']], rules:[['require-hitl · destructive-tool','trigger'],['protected-resource · repo','fail']] }),
+      R({ id:'h19', tool:'jira__bulk_delete', agent:'billing-agent', owner:'J. Smith', risk:'high', state:'denied', latSec:55, chan:'HMAC-URL', aal:'AAL2', method:'Push', approver:'J. Smith', role:'Finance app owner', decidedMin:2880,
+        just:'Bulk delete 400+ closed issues.', params:[['count','431','flag']], rules:[['require-hitl · destructive-tool','trigger'],['blast-radius · >100 records','fail']] }),
+      R({ id:'h20', tool:'salesforce__export_contacts', agent:'rev-sync', owner:'T. Lee', risk:'critical', state:'denied', latSec:73, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'T. Lee', role:'Revenue ops owner', decidedMin:300, pex:true,
+        just:'Export full contact database.', params:[['records','82000','flag'],['pii','true','flag']], rules:[['require-hitl · pii-egress','trigger'],['data-egress · external','fail']] }),
+      R({ id:'h21', tool:'okta__deactivate_user', agent:'sentinel-soar-bot', owner:'A. Clarke', risk:'high', state:'denied', latSec:31, chan:'CIBA', aal:'AAL3', method:'PIV', approver:'A. Clarke', role:'SecOps lead', decidedMin:520,
+        just:'Deactivate a flagged account, later found benign.', params:[['user','contractor@acme.com']], rules:[['require-hitl · identity-admin','trigger']] }),
+      R({ id:'h22', tool:'vault__write_secret', agent:'foundry-ci-deployer', owner:'B. Kim', risk:'high', state:'denied', latSec:44, chan:'HMAC-URL', aal:'AAL2', method:'FIDO2', approver:'B. Kim', role:'Pipeline owner', decidedMin:700,
+        just:'Write a new prod secret from CI.', params:[['path','secret/prod/api/*','flag']], rules:[['require-hitl · secret-access','trigger'],['env-guard · prod-from-ci','fail']] }),
+      // completed — expired
+      R({ id:'h23', tool:'slack__send_dm', agent:'onboarding-bot', owner:'J. Smith', risk:'medium', state:'expired', latSec:120, chan:'Inline', aal:'—', method:'—', approver:'—', role:'HR app owner', decidedMin:180,
+        just:'Waited for agent response; timed out.', params:[['recipients','1']], rules:[['require-hitl · outbound-message','trigger']] }),
+      R({ id:'h24', tool:'jira__transition_issue', agent:'billing-agent', owner:'J. Smith', risk:'low', state:'expired', latSec:120, chan:'HMAC-URL', aal:'—', method:'—', approver:'—', role:'Finance app owner', decidedMin:600,
+        just:'Approval link expired unopened.', params:[['issue','FIN-9002']], rules:[['require-hitl · workflow-transition','trigger']] }),
+      R({ id:'h25', tool:'github__create_release', agent:'pr-reviewer', owner:'M. Lee', risk:'medium', state:'expired', latSec:300, chan:'CIBA', aal:'—', method:'—', approver:'—', role:'Dev tools owner', decidedMin:900,
+        just:'CIBA push not acknowledged.', params:[['tag','v2.3.0']], rules:[['require-hitl · release','trigger']] }),
+      R({ id:'h26', tool:'confluence__export_space', agent:'data-exporter', owner:'S. Patel', risk:'high', state:'expired', latSec:300, chan:'CIBA', aal:'—', method:'—', approver:'—', role:'Data platform owner', decidedMin:1500, pex:true,
+        just:'High-risk export expired without decision.', params:[['space','FINANCE','flag']], rules:[['require-hitl · bulk-export','trigger'],['sla-breach · no-decision','fail']] }),
+      R({ id:'h27', tool:'aws__modify_sg', agent:'foundry-ci-deployer', owner:'B. Kim', risk:'high', state:'awaiting', slaSec:29, chan:'HMAC-URL', aal:'AAL2', method:'FIDO2', approver:'B. Kim', role:'Pipeline owner', ageMin:1,
+        just:'Open port 22 to a new CIDR.', params:[['sg','sg-0a12'],['cidr','10.4.0.0/16'],['port','22','flag']], rules:[['require-hitl · network-change','trigger'],['scope · ec2:write','pass']] }),
+      R({ id:'h28', tool:'okta__create_user', agent:'mosaic-hr-sync', owner:'D. Osei', risk:'medium', state:'approved', latSec:60, chan:'CIBA', aal:'AAL2', method:'FIDO2', approver:'D. Osei', role:'People ops admin', decidedMin:75,
+        just:'Provision a contractor account.', params:[['email','c.new@acme.com']], rules:[['require-hitl · identity-admin','trigger'],['scope · okta:write','pass']] }),
+    ];
+    this._h = rows;
+    return rows;
+  }
+
+  // ── Primitives (mirrors the shell's helpers 1:1) ─────────────────────────
+  pill(text, kind, small) {
+    const map = {
+      success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' },
+      warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--warning-800)' },
+      danger: { bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' },
+      info:   { bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' },
+      neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' },
+      orange: { bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' },
+    };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:small?'10.5px':'11.5px', fontWeight:600, lineHeight:1, padding:small?'2px 7px':'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  riskKind(r) { return { critical:'danger', high:'orange', medium:'warning', low:'neutral' }[r] || 'neutral'; }
+  riskColor(r) { return { critical:'var(--danger)', high:'#B4471F', medium:'var(--warning)', low:'var(--ink-300)' }[r] || 'var(--ink-300)'; }
+  card(kids, extra) { return this.h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', ...(extra||{}) } }, kids); }
+  th(label, w, sortKey) {
+    const h = this.h, active = sortKey && this.state.sort.key === sortKey;
+    return h('th', { onClick: sortKey ? ()=>this.setState(s=>({ sort:{ key:sortKey, dir: s.sort.key===sortKey ? -s.sort.dir : -1 } })) : null,
+      style:{ textAlign:'left', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color: active?'var(--ink-900)':'var(--ink-500)', padding:'10px 14px', borderBottom:'1px solid var(--line)', whiteSpace:'nowrap', width:w||'auto', background:'var(--surface-2)', cursor: sortKey?'pointer':'default', userSelect:'none' } },
+      h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'4px' } }, label, active ? h('iconify-icon', { icon: this.state.sort.dir<0?'fluent:arrow-down-24-regular':'fluent:arrow-up-24-regular', style:{ fontSize:'12px' } }) : null));
+  }
+  td(kids, extra) { return this.h('td', { style:{ padding:'11px 14px', fontSize:'13px', color:'var(--ink-700)', borderBottom:'1px solid var(--line)', verticalAlign:'middle', ...(extra||{}) } }, kids); }
+  avatar(name, size) {
+    const initials = name.split(/[ .]+/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    return this.h('span', { style:{ width:(size||22)+'px', height:(size||22)+'px', flexShrink:0, borderRadius:'999px', background:'var(--secondary-100,#dbe4ec)', color:'var(--secondary-700)', fontSize:(size?11:10)+'px', fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center' } }, initials);
+  }
+
+  // ── Derived status + formatting ──────────────────────────────────────────
+  fmtSla(sec) { const n = Math.abs(sec); const m = Math.floor(n/60), s = n%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  fmtLat(sec) { if (sec>=60){ const m=Math.floor(sec/60), s=sec%60; return m+'m '+(s<10?'0':'')+s+'s'; } return sec+'s'; }
+  fmtAge(min) { if (min<60) return min+'m ago'; if (min<1440) return Math.round(min/60)+'h ago'; return Math.round(min/1440)+'d ago'; }
+  statusOf(e) {
+    if (e.state === 'awaiting') return e.slaSec < 0 ? { label:'Overdue', kind:'danger', icon:'fluent:clock-alarm-24-regular' } : { label:'Awaiting', kind:'info', icon:'fluent:clock-24-regular' };
+    if (e.state === 'approved') return { label:'Approved', kind:'success', icon:'fluent:checkmark-circle-24-regular' };
+    if (e.state === 'denied') return { label:'Denied', kind:'danger', icon:'fluent:dismiss-circle-24-regular' };
+    return { label:'Expired', kind:'neutral', icon:'fluent:timer-off-24-regular' };
+  }
+  riskRank(r) { return { critical:4, high:3, medium:2, low:1 }[r] || 0; }
+
+  // ── Filters (tiles + quick chips share these predicates) ─────────────────
+  pred(id) {
+    const A = (e)=>e.state==='awaiting';
+    return {
+      needs:   (e)=>A(e) && (e.slaSec<0 || e.esc || e.pex || ['critical','high'].includes(e.risk)),
+      all:     ()=>true,
+      awaiting:(e)=>A(e),
+      overdue: (e)=>A(e) && e.slaSec<0,
+      critical:(e)=>A(e) && ['critical','high'].includes(e.risk),
+      escalated:(e)=>A(e) && e.esc,
+      policyex:(e)=>e.pex===true,
+      approved:(e)=>e.state==='approved',
+      denied:  (e)=>e.state==='denied',
+      expired: (e)=>e.state==='expired',
+    }[id] || (()=>true);
+  }
+  count(id) { const p = this.pred(id); return this.HITL().filter(p).length; }
+  scopeOf(f) {
+    if (['approved','denied','expired'].includes(f)) return 'history';
+    if (['all','policyex'].includes(f)) return 'both';
+    return 'live';
+  }
+
+  // ── Summary tiles ────────────────────────────────────────────────────────
+  tiles() {
+    const h = this.h, f = this.state.filter;
+    const defs = [
+      { id:'awaiting', label:'Pending approvals', icon:'fluent:hourglass-half-24-regular', tone:'var(--main-rsa-blue)' },
+      { id:'critical', label:'Critical / high risk', icon:'fluent:shield-error-24-regular', tone:'var(--danger)' },
+      { id:'overdue',  label:'Overdue', icon:'fluent:clock-alarm-24-regular', tone:'var(--danger)' },
+      { id:'escalated',label:'Escalated', icon:'fluent:arrow-trending-lines-24-regular', tone:'#B4471F' },
+      { id:'policyex', label:'Policy exceptions', icon:'fluent:gavel-24-regular', tone:'#B4471F' },
+      { id:'approved', label:'Recently approved', icon:'fluent:checkmark-circle-24-regular', tone:'var(--success)' },
+      { id:'expired',  label:'Expired', icon:'fluent:timer-off-24-regular', tone:'var(--ink-500)' },
+    ];
+    const tile = (d) => { const active = f === d.id, n = this.count(d.id);
+      return h('button', { key:d.id, onClick:()=>this.setState({ filter:d.id, sel:null }),
+        style:{ appearance:'none', textAlign:'left', flex:'1 1 150px', minWidth:'150px', background:'var(--surface)', border:'1px solid '+(active?d.tone:'var(--line)'), borderRadius:'var(--radius-lg)', boxShadow: active?('0 0 0 3px '+'color-mix(in oklch, '+d.tone+' 16%, transparent)'):'var(--shadow-sm)', padding:'13px 15px', cursor:'pointer', transition:'border-color .12s, box-shadow .12s' },
+        'style-hover':{ borderColor:d.tone } },
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'7px', marginBottom:'9px' } },
+          h('iconify-icon', { icon:d.icon, style:{ fontSize:'17px', color:d.tone } }),
+          h('span', { style:{ fontSize:'11.5px', fontWeight:600, color:'var(--ink-500)', lineHeight:1.2 } }, d.label)),
+        h('div', { style:{ fontSize:'26px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1 } }, n)); };
+    return h('div', { style:{ display:'flex', gap:'12px', flexWrap:'wrap' } }, defs.map(tile));
+  }
+
+  quickFilters() {
+    const h = this.h, f = this.state.filter;
+    const defs = [
+      { id:'needs', label:'Needs attention' }, { id:'all', label:'All' }, { id:'awaiting', label:'Awaiting approval' },
+      { id:'overdue', label:'Overdue' }, { id:'critical', label:'Critical risk' }, { id:'escalated', label:'Escalated' },
+      { id:'policyex', label:'Policy exceptions' }, { id:'approved', label:'Recently approved' }, { id:'denied', label:'Denied' }, { id:'expired', label:'Expired' },
+    ];
+    const chip = (d) => { const active = f === d.id, n = this.count(d.id);
+      return h('button', { key:d.id, onClick:()=>this.setState({ filter:d.id, sel:null }),
+        style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'32px', padding:'0 12px', borderRadius:'999px', border:'1px solid '+(active?'var(--main-rsa-blue)':'var(--line-strong)'), background: active?'var(--informational-50)':'var(--surface)', color: active?'var(--ink-900)':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, cursor:'pointer', whiteSpace:'nowrap' } },
+        d.label, h('span', { style:{ fontWeight:700, fontSize:'11px', color: active?'var(--main-rsa-blue)':'var(--ink-500)', background: active?'var(--surface)':'var(--surface-3)', borderRadius:'999px', padding:'1px 7px' } }, String(n))); };
+    return h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } }, defs.map(chip));
+  }
+
+  // ── Queue row + table ────────────────────────────────────────────────────
+  sortRows(rows) {
+    const k = this.state.sort.key, dir = this.state.sort.dir;
+    const val = (e) => k==='risk' ? this.riskRank(e.risk) : k==='sla' ? (e.state==='awaiting'? e.slaSec : 999999) : k==='requested' ? e.ageMin||e.decidedMin||0 : k==='status' ? this.statusOf(e).label : 0;
+    return rows.slice().sort((a,b)=>{ const av=val(a), bv=val(b); return av<bv?dir: av>bv?-dir:0; });
+  }
+  chanCell(e) {
+    const h = this.h;
+    return h('span', { style:{ display:'inline-flex', flexDirection:'column', gap:'3px', lineHeight:1.2 } },
+      h('span', { style:{ fontSize:'12px', fontWeight:600, color:'var(--ink-900)' } }, e.chan),
+      h('span', { style:{ fontSize:'10.5px', color: e.aal==='AAL1'?'#B4471F':'var(--ink-500)', display:'inline-flex', alignItems:'center', gap:'4px' } },
+        e.aal==='—' ? '—' : h(React.Fragment, null, h('iconify-icon', { icon: e.method==='PIV'||e.method==='FIDO2'?'fluent:usb-stick-24-regular':e.method==='Push'?'fluent:phone-24-regular':'fluent:number-symbol-24-regular', style:{ fontSize:'12px' } }), e.aal+' · '+e.method)));
+  }
+  statusCell(e) {
+    const h = this.h, s = this.statusOf(e);
+    return h('span', { style:{ display:'inline-flex', flexDirection:'column', gap:'4px', alignItems:'flex-start' } },
+      this.pill(h(React.Fragment, null, h('iconify-icon', { icon:s.icon, style:{ fontSize:'13px' } }), s.label), s.kind, true),
+      (e.esc||e.pex||e.authOk===false) ? h('span', { style:{ display:'inline-flex', gap:'4px', flexWrap:'wrap' } },
+        e.esc ? this.pill('Escalated','orange',true) : null,
+        e.pex ? this.pill('Policy exception','danger',true) : null,
+        e.authOk===false ? this.pill('Unauthorized approver','danger',true) : null) : null);
+  }
+  slaCell(e) {
+    const h = this.h;
+    if (e.state === 'awaiting') { const over = e.slaSec<0;
+      return h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontVariantNumeric:'tabular-nums', fontWeight:700, fontSize:'13px', color: over?'var(--danger)':(e.slaSec<60?'#B4471F':'var(--ink-900)') } },
+        h('iconify-icon', { icon: over?'fluent:clock-alarm-24-filled':'fluent:clock-24-regular', style:{ fontSize:'14px', animation: over?'hc-pulse 1.4s infinite':'none' } }),
+        (over?'+':'')+this.fmtSla(e.slaSec), h('span', { style:{ fontSize:'10.5px', fontWeight:600, color:'var(--ink-500)' } }, over?'over':'left')); }
+    return h('span', { style:{ display:'inline-flex', flexDirection:'column', gap:'2px', lineHeight:1.2 } },
+      h('span', { style:{ fontSize:'12px', color:'var(--ink-700)', fontVariantNumeric:'tabular-nums' } }, this.fmtLat(e.latSec)),
+      h('span', { style:{ fontSize:'10.5px', color:'var(--ink-300)' } }, 'latency'));
+  }
+  queueRow(e) {
+    const h = this.h, sel = this.state.sel === e.id;
+    return h('tr', { key:e.id, onClick:()=>this.setState({ sel:e.id }), style:{ cursor:'pointer', background: sel?'var(--surface-3)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+      this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } },
+        h('span', { style:{ width:'9px', height:'9px', borderRadius:'50%', background:this.riskColor(e.risk), flexShrink:0, boxShadow: e.risk==='critical'?'0 0 0 3px color-mix(in oklch, var(--danger) 18%, transparent)':'none' } }),
+        h('span', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-900)' } }, e.risk[0].toUpperCase()+e.risk.slice(1))), { width:'104px' }),
+      this.td(h('span', { style:{ display:'inline-flex', flexDirection:'column', gap:'2px', lineHeight:1.25 } },
+        h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)', wordBreak:'break-all' } }, e.tool),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, e.agent + ' · depth ' + e.depth))),
+      this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } }, this.avatar(e.owner), h('span', { style:{ color:'var(--ink-900)', whiteSpace:'nowrap' } }, e.owner))),
+      this.td(this.chanCell(e)),
+      this.td(this.statusCell(e)),
+      this.td(this.slaCell(e), { whiteSpace:'nowrap' }),
+      this.td(h('span', { style:{ color:'var(--ink-500)', whiteSpace:'nowrap' } }, e.state==='awaiting' ? this.fmtAge(e.ageMin) : this.fmtAge(e.decidedMin)), { whiteSpace:'nowrap' }),
+      this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'6px', color:'var(--type-link)', fontWeight:600, fontSize:'12px', whiteSpace:'nowrap' } }, 'Investigate', h('iconify-icon', { icon:'fluent:chevron-right-24-regular', style:{ fontSize:'15px' } })), { textAlign:'right', width:'118px' }));
+  }
+  queueTable(rows, emptyMsg, cols) {
+    const h = this.h;
+    return h('div', { style:{ overflowX:'auto' } },
+      h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'980px' } },
+        h('thead', null, h('tr', null,
+          this.th('Risk','104px','risk'), this.th('Request · tool call'), this.th('Owner'), this.th('Channel · assurance'), this.th('Status','status'), this.th('SLA / latency','auto','sla'), this.th('Requested','auto','requested'), this.th(''))),
+        h('tbody', null, rows.length ? this.sortRows(rows).map(e=>this.queueRow(e)) : h('tr', null, h('td', { colSpan:8, style:{ padding:'30px 16px', textAlign:'center', fontSize:'13px', color:'var(--ink-500)' } }, emptyMsg)))));
+  }
+
+  tableHeader(title, count, note) {
+    const h = this.h;
+    return h('div', { style:{ padding:'13px 18px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'10px' } },
+      h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, title),
+      h('span', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 9px' } }, String(count)),
+      note ? h('span', { style:{ marginLeft:'auto', fontSize:'11.5px', color:'var(--ink-500)', display:'inline-flex', alignItems:'center', gap:'6px' } }, h('iconify-icon', { icon:'fluent:filter-24-regular', style:{ fontSize:'14px' } }), note) : null);
+  }
+
+  // ── Investigation drawer (single scroll, governance sections) ────────────
+  drawerSection(title, icon, kids, accent) {
+    const h = this.h;
+    return h('div', { style:{ padding:'16px 22px', borderBottom:'1px solid var(--line)' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'12px' } },
+        h('iconify-icon', { icon, style:{ fontSize:'16px', color: accent||'var(--ink-500)' } }),
+        h('span', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--ink-500)' } }, title)),
+      kids);
+  }
+  kv(k, v, mono) {
+    const h = this.h;
+    return h('div', { style:{ display:'grid', gridTemplateColumns:'128px 1fr', gap:'10px', padding:'5px 0' } },
+      h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, k),
+      h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontFamily: mono?'var(--font-mono, monospace)':'inherit', wordBreak:'break-word' } }, v));
+  }
+  timeline(e) {
+    const h = this.h, s = this.statusOf(e);
+    const ev = [];
+    ev.push({ t:'Tool call intercepted', d:'Policy '+ (e.rules.find(r=>r[1]==='trigger')||['require-hitl'])[0].split(' · ')[0]+' required approval', who:'system' });
+    ev.push({ t:'Routed to '+e.approver, d:e.role, who:'system' });
+    ev.push({ t:'Notification delivered', d:e.chan==='CIBA'?'CIBA push to enrolled device':e.chan==='HMAC-URL'?'Signed link via Slack':'Inline agent prompt', who:'system' });
+    if (e.esc) ev.push({ t:'Escalated', d:'No response within first SLA window — escalation policy applied', who:'system', warn:true });
+    if (e.state==='awaiting') ev.push({ t: e.slaSec<0?'SLA breached — awaiting decision':'Awaiting decision', d: (e.slaSec<0?'+'+this.fmtSla(e.slaSec)+' over':this.fmtSla(e.slaSec)+' remaining'), who:'—', warn:e.slaSec<0, live:true });
+    else if (e.state==='expired') ev.push({ t:'Expired', d:'No decision within the approval window', who:'system', warn:true });
+    else ev.push({ t: e.state==='approved'?'Approved':'Denied', d: 'by '+e.approver+' · '+e.aal+' '+e.method+' · '+this.fmtLat(e.latSec)+' latency', who:e.approver, ok:e.state==='approved', warn:e.state==='denied' });
+    return h('div', { style:{ display:'flex', flexDirection:'column' } }, ev.map((x,i)=>h('div', { key:i, style:{ display:'flex', gap:'11px' } },
+      h('div', { style:{ display:'flex', flexDirection:'column', alignItems:'center' } },
+        h('span', { style:{ width:'11px', height:'11px', borderRadius:'50%', marginTop:'3px', background: x.ok?'var(--success)':x.warn?'var(--danger)':x.live?'var(--main-rsa-blue)':'var(--line-strong)', border:'2px solid var(--surface)', boxShadow:'0 0 0 1px '+(x.ok?'var(--success)':x.warn?'var(--danger)':x.live?'var(--main-rsa-blue)':'var(--line-strong)'), animation: x.live?'hc-pulse 1.4s infinite':'none' } }),
+        i<ev.length-1 ? h('span', { style:{ flex:1, width:'2px', background:'var(--line)', margin:'2px 0' } }) : null),
+      h('div', { style:{ paddingBottom:'14px', minWidth:0 } },
+        h('div', { style:{ fontSize:'12.5px', fontWeight:600, color: x.warn?'var(--danger)':'var(--ink-900)' } }, x.t),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'1px' } }, x.d)))));
+  }
+  drawer() {
+    const h = this.h, e = this.HITL().find(x=>x.id===this.state.sel);
+    if (!e) return null;
+    const close = () => this.setState({ sel:null });
+    const s = this.statusOf(e);
+    const paramRow = (p) => h('div', { style:{ display:'flex', justifyContent:'space-between', gap:'12px', padding:'3px 0' } },
+      h('span', { style:{ color:'var(--ink-500)' } }, p[0]),
+      h('span', { style:{ color: p[2]==='flag'?'var(--danger)':'var(--ink-900)', fontWeight: p[2]==='flag'?700:400, textAlign:'right', wordBreak:'break-all' } }, p[1]));
+    const ruleRow = (r) => { const trig = r[1]==='trigger', fail = r[1]==='fail';
+      return h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', padding:'8px 10px', border:'1px solid '+(fail?'var(--status-danger-border)':trig?'#F1B9A8':'var(--line)'), background: fail?'var(--status-danger-bg)':trig?'#FCEEE9':'var(--surface)', borderRadius:'var(--radius-md)' } },
+        h('iconify-icon', { icon: fail?'fluent:dismiss-circle-24-filled':trig?'fluent:flag-24-filled':'fluent:checkmark-circle-24-filled', style:{ fontSize:'16px', color: fail?'var(--danger)':trig?'#B4471F':'var(--success)', flexShrink:0 } }),
+        h('span', { style:{ flex:1, fontSize:'12px', fontFamily:'var(--font-mono, monospace)', color:'var(--ink-900)', wordBreak:'break-all' } }, r[0]),
+        this.pill(fail?'Fail':trig?'Triggered HITL':'Pass', fail?'danger':trig?'orange':'success', true)); };
+    const linkBtn = (icon, label) => h('button', { style:{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'7px', flex:1, height:'38px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12px', fontWeight:600, cursor:'pointer', whiteSpace:'nowrap' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)' } },
+      h('iconify-icon', { icon, style:{ fontSize:'15px', color:'var(--main-rsa-blue)' } }), label);
+    const authAccent = e.authOk===false ? 'var(--danger)' : 'var(--success)';
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:60 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'480px', maxWidth:'96vw', background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.16)', zIndex:61, display:'flex', flexDirection:'column', animation:'hc-slide .18s ease' } },
+        // header
+        h('div', { style:{ padding:'18px 22px', borderBottom:'1px solid var(--line)', flexShrink:0 } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'6px' } }, 'Approval event · '+e.id.toUpperCase()),
+              h('div', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25, fontFamily:'var(--font-mono, monospace)' } }, e.tool)),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'7px', marginTop:'12px', flexWrap:'wrap' } },
+            this.pill(e.risk[0].toUpperCase()+e.risk.slice(1)+' risk', this.riskKind(e.risk)),
+            this.pill(h(React.Fragment, null, h('iconify-icon', { icon:s.icon, style:{ fontSize:'13px' } }), s.label), s.kind),
+            e.esc ? this.pill('Escalated','orange') : null,
+            e.pex ? this.pill('Policy exception','danger') : null)),
+        // scroll body
+        h('div', { style:{ flex:1, overflowY:'auto' } },
+          e.state==='awaiting' ? h('div', { style:{ padding:'14px 22px', background: e.slaSec<0?'var(--status-danger-bg)':'var(--surface-2)', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between' } },
+            h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, e.slaSec<0?'SLA breached — overdue by':'Decision due in'),
+            h('span', { style:{ fontSize:'22px', fontWeight:800, fontVariantNumeric:'tabular-nums', color: e.slaSec<0?'var(--danger)':'var(--ink-900)' } }, (e.slaSec<0?'+':'')+this.fmtSla(e.slaSec))) : null,
+          this.drawerSection('Overview', 'fluent:info-24-regular', h('div', null,
+            this.kv('Agent', e.agent, true), this.kv('Owner', e.owner), this.kv('Requested', e.state==='awaiting'?this.fmtAge(e.ageMin):this.fmtAge(e.decidedMin)), this.kv('Call depth', String(e.depth)),
+            h('p', { style:{ margin:'10px 0 0', fontSize:'12.5px', lineHeight:1.55, color:'var(--ink-700)' } }, e.just))),
+          this.drawerSection('Request parameters', 'fluent:code-24-regular', h('div', { style:{ background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'10px 13px', fontFamily:'var(--font-mono, monospace)', fontSize:'12px' } }, e.params.map((p,i)=>h(React.Fragment,{key:i}, paramRow(p))))),
+          this.drawerSection('Approval chain', 'fluent:people-team-24-regular', h('div', null,
+            this.kv('Routed to', e.approver+' ('+e.role+')'),
+            this.kv('Channel', e.chan),
+            e.esc ? this.kv('Escalation', 'Applied — first SLA window elapsed with no response') : null,
+            this.kv('Current holder', e.state==='awaiting'? e.approver : '—'))),
+          this.drawerSection('Authentication & assurance', e.authOk===false?'fluent:shield-error-24-regular':'fluent:shield-checkmark-24-regular', h('div', null,
+            e.state==='expired' ? h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)' } }, 'No decision recorded — request expired before authentication.') :
+            h('div', null,
+              h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', padding:'10px 12px', borderRadius:'var(--radius-md)', background: e.authOk===false?'var(--status-danger-bg)':'var(--status-success-bg)', border:'1px solid '+(e.authOk===false?'var(--status-danger-border)':'var(--status-success-border)'), marginBottom:'10px' } },
+                h('iconify-icon', { icon: e.authOk===false?'fluent:shield-error-24-filled':'fluent:shield-checkmark-24-filled', style:{ fontSize:'18px', color: authAccent, flexShrink:0 } }),
+                h('span', { style:{ fontSize:'12px', color:'var(--ink-900)', fontWeight:600 } }, e.authOk===false ? 'Approver lacked the required role for this action' : 'Approver authorized for this action')),
+              this.kv('Approver', e.approver),
+              this.kv('Role', e.role + (e.authOk===false?' — insufficient':'')),
+              this.kv('Assurance', e.aal==='—'?'—':e.aal+' · '+e.method),
+              this.kv('Device / IdP', e.aal==='—'?'—':(e.method==='PIV'?'PIV card':e.method==='FIDO2'?'FIDO2 key':e.method==='Push'?'Enrolled mobile':'OTP app')+' · Acme IdP')))),
+          this.drawerSection('Policy evaluation', 'fluent:gavel-24-regular', h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px' } }, e.rules.map((r,i)=>h(React.Fragment,{key:i}, ruleRow(r))))),
+          this.drawerSection('Timeline', 'fluent:history-24-regular', this.timeline(e))),
+        // footer — investigation only, no approve/deny
+        h('div', { style:{ flexShrink:0, padding:'12px 22px 16px', borderTop:'1px solid var(--line)', display:'flex', gap:'8px' } },
+          linkBtn('fluent:document-bullet-list-24-regular','Open in audit log'),
+          linkBtn('fluent:bot-24-regular','View agent'),
+          linkBtn('fluent:arrow-download-24-regular','Export evidence'))));
+  }
+
+  // ── Page ─────────────────────────────────────────────────────────────────
+  page() {
+    const h = this.h, f = this.state.filter, scope = this.scopeOf(f), p = this.pred(f);
+    const awaiting = this.HITL().filter(e=>e.state==='awaiting');
+    const completed = this.HITL().filter(e=>e.state!=='awaiting');
+    const liveRows = (scope==='live'||scope==='both') ? awaiting.filter(p) : awaiting;
+    const histRows = (scope==='history'||scope==='both') ? completed.filter(p) : completed;
+    const activeLabel = { needs:'Needs attention', all:'All', awaiting:'Awaiting approval', overdue:'Overdue', critical:'Critical risk', escalated:'Escalated', policyex:'Policy exceptions', approved:'Recently approved', denied:'Denied', expired:'Expired' }[f];
+    return h('div', null,
+      // context bar
+      h('div', { style:{ height:'56px', background:'var(--surface)', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'9px', padding:'0 28px', fontSize:'13px', color:'var(--ink-500)' } },
+        h('span', null, 'Acme Corp'), h('span', { style:{ color:'var(--ink-300)' } }, '/'), h('span', null, 'Control · Policy'), h('span', { style:{ color:'var(--ink-300)' } }, '/'),
+        h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'HITL console'),
+        h('span', { style:{ marginLeft:'12px' } }, this.pill('Concept','info')),
+        h('span', { style:{ marginLeft:'auto', display:'inline-flex', alignItems:'center', gap:'6px', fontSize:'12px', color:'var(--success)', fontWeight:600 } }, h('span', { style:{ width:'7px', height:'7px', borderRadius:'50%', background:'var(--success)', animation:'hc-pulse 1.6s infinite' } }), 'Live SSE stream')),
+      // head
+      h('div', { style:{ padding:'30px 40px 16px' } },
+        h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, 'Policy'),
+        h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, letterSpacing:'-.015em', color:'var(--type-heading)', margin:'0 0 6px' } }, 'HITL console'),
+        h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'720px' } }, 'Oversight of human-in-the-loop approval activity — governance health, risk, SLA breaches, and the evidence behind every decision. Select any event to investigate.')),
+      // tiles
+      h('div', { style:{ padding:'6px 40px 20px' } }, this.tiles()),
+      // filters + tables
+      h('div', { style:{ padding:'0 40px 40px' } },
+        h('div', { style:{ marginBottom:'16px' } }, this.quickFilters()),
+        this.card(h('div', null,
+          this.tableHeader('Live approval queue', liveRows.length, (scope==='live'||scope==='both') ? activeLabel : 'All awaiting'),
+          this.queueTable(liveRows, 'No awaiting approvals match this filter.')), { overflow:'hidden', marginBottom:'20px' }),
+        this.card(h('div', null,
+          this.tableHeader('Decision history', histRows.length, (scope==='history'||scope==='both') ? activeLabel : 'Recent decisions'),
+          this.queueTable(histRows, 'No decisions match this filter.')), { overflow:'hidden' })),
+      this.state.sel ? this.drawer() : null);
+  }
+
+  renderVals() { return { page: this.page() }; }
+}
+</script>
+</body>
+</html>

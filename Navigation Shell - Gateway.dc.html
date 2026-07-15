@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:9px;height:9px;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;}
+    .nav-scroll-light::-webkit-scrollbar-thumb{background:var(--line-strong);}
+    /* Collapsible left nav */
+    aside[data-nav-collapsed="1"]{width:66px !important;}
+    aside[data-nav-collapsed="1"] .nav-txt{display:none !important;}
+    aside[data-nav-collapsed="1"] .nav-row{justify-content:center !important;padding-left:0 !important;padding-right:0 !important;gap:0 !important;}
+    aside[data-nav-collapsed="1"] .nav-seclabel{height:0 !important;padding:0 !important;margin:10px 18px 4px !important;overflow:hidden !important;color:transparent !important;border-top:1px solid rgba(255,255,255,.1);}
+    aside[data-nav-collapsed="1"] .nav-brand{justify-content:center !important;}
+  </style>
+</helmet>
+
+<div style="display:flex;height:100vh;width:100%;font-family:var(--font-ui);background:var(--surface-2);color:var(--ink-900);overflow:hidden;">
+
+  <aside data-nav-collapsed="{{ navCol }}" style="width:256px;flex-shrink:0;background:var(--main-rsa-black);display:flex;flex-direction:column;overflow:hidden;transition:width .16s ease;">
+
+    <div class="nav-brand" style="display:flex;align-items:center;gap:12px;padding:18px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08);">
+      <img src="assets/rsa-icon-white.png" alt="RSA" style="height:26px;width:auto;display:block;flex-shrink:0;">
+      <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;">
+        <span style="font-family:var(--font-ui);font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;">{{ suiteTitle }}</span>
+        {{ suiteSubtitleNode }}
+      </div>
+    </div>
+
+    <div class="nav-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 0 14px;">
+      <div class="nav-row" title="{{ overview.title }}" style="{{ overview.style }}" style-hover="{{ overview.hoverStyle }}" onClick="{{ overview.onClick }}">
+        <iconify-icon icon="{{ overview.icon }}" style="{{ overview.iconStyle }}"></iconify-icon>
+        <span class="nav-txt" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ overview.label }}</span>
+      </div>
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+        <div class="nav-seclabel" style="font-family:var(--font-ui);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:12px 22px 5px;">{{ sec.label }}</div>
+        <sc-for list="{{ sec.items }}" as="item" hint-placeholder-count="3">
+          <div class="nav-row" title="{{ item.title }}" style="{{ item.style }}" style-hover="{{ item.hoverStyle }}" onClick="{{ item.onClick }}">
+            <iconify-icon icon="{{ item.icon }}" style="{{ item.iconStyle }}"></iconify-icon>
+            <div class="nav-txt" style="display:flex;flex-direction:column;flex:1;min-width:0;">
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.label }}</span>
+              <sc-if value="{{ item.hasSub }}" hint-placeholder-val="{{ false }}">
+                <span style="{{ item.subStyle }}">{{ item.sub }}</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{ item.hasBadge }}" hint-placeholder-val="{{ false }}">
+              <span class="nav-txt" style="{{ item.badgeStyle }}">{{ item.badge }}</span>
+            </sc-if>
+            <sc-if value="{{ item.isLocked }}" hint-placeholder-val="{{ false }}">
+              <iconify-icon class="nav-txt" icon="fluent:lock-closed-24-regular" style="{{ item.lockStyle }}"></iconify-icon>
+            </sc-if>
+          </div>
+        </sc-for>
+      </sc-for>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding:8px 0 8px;">
+      <div class="nav-row" title="{{ settings.title }}" style="{{ settings.style }}" style-hover="{{ settings.hoverStyle }}" onClick="{{ settings.onClick }}">
+        <iconify-icon icon="{{ settings.icon }}" style="{{ settings.iconStyle }}"></iconify-icon>
+        <span class="nav-txt" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ settings.label }}</span>
+      </div>
+      <div class="nav-row" style="display:flex;align-items:center;gap:10px;padding:6px 18px;margin-top:4px;">
+        <div style="width:32px;height:32px;border-radius:999px;background:var(--main-rsa-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">AK</div>
+        <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;flex:1;">
+          <span style="font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ava Karlsson</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Security admin</span>
+        </div>
+        <iconify-icon class="nav-txt" icon="fluent:chevron-up-down-24-regular" style="font-size:16px;color:rgba(255,255,255,.4);flex-shrink:0;"></iconify-icon>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;">
+
+    <header style="height:66px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 28px;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;font-size:13px;color:var(--ink-500);">
+        <button title="Toggle navigation" onClick="{{ toggleNav }}" style="width:36px;height:36px;margin-right:4px;flex-shrink:0;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-700);" style-hover="{{ iconBtnHover }}">
+          <iconify-icon icon="{{ navToggleIcon }}" style="font-size:19px;"></iconify-icon>
+        </button>
+        <span>Acme Corp</span>
+        <span style="color:var(--ink-300);">/</span>
+        <span>Production</span>
+        <span style="color:var(--ink-300);">/</span>
+        <span style="font-weight:700;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pageTitle }}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+        <div style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:0 12px;height:38px;width:200px;">
+          <iconify-icon icon="heroicons:magnifying-glass" style="font-size:16px;color:var(--ink-300);"></iconify-icon>
+          <input placeholder="Search…" style="border:0;outline:0;background:transparent;flex:1;min-width:0;font-family:var(--font-ui);font-size:13px;color:var(--ink-900);">
+        </div>
+        <button style="width:38px;height:38px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-700);position:relative;" style-hover="{{ iconBtnHover }}">
+          <iconify-icon icon="fluent:alert-24-regular" style="font-size:19px;"></iconify-icon>
+          <span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:999px;background:var(--main-rsa-red);border:1.5px solid var(--surface);"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nav-scroll-light" style="flex:1;overflow-y:auto;position:relative;">
+      {{ contentNode }}
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = { sku: 'g', active: 'overview', navCollapsed: (function(){ try { return localStorage.getItem('rsaNavCollapsed') === '1'; } catch (e) { return false; } })() };
+
+  componentDidMount() {
+    let id = (location.hash || '').replace(/^#/, '');
+    try { if (!id) id = localStorage.getItem('rsaNavTarget') || ''; localStorage.removeItem('rsaNavTarget'); } catch (e) {}
+    if (id && (id === 'overview' || id === 'settings' || this.findItem(id))) this.setState({ active: id });
+  }
+
+  // ── New IA (from the integrated Discovery + Gateway structure) ──────────
+  navFor(sku) {
+    const shadow      = { id:'shadow',      label:'Shadow findings',  icon:'flag',              badge:'47', badgeType:'yellow' };
+    const agents      = { id:'agents',      label:'Agents and NHIs',  icon:'people-team' };
+    const graph       = { id:'graph',       label:'Identity graph',   icon:'flowchart' };
+    const mcp         = { id:'mcp',         label:'MCP servers',      icon:'server' };
+    const posture     = { id:'posture',     label:'Posture and risk', icon:'data-trending' };
+    const auditReports= { id:'auditReports',label:'Audit and reports',icon:'document-bullet-list' };
+    const auditLog    = { id:'auditLog',    label:'Audit log',        icon:'document-bullet-list' };
+    const sessions    = { id:'sessions',    label:'Sessions',         icon:'play-circle',        badge:'3', badgeType:'yellow' };
+    const hitl        = { id:'hitl',        label:'HITL queue',       icon:'person-clock',       badge:'1', badgeType:'yellow' };
+    const roles       = { id:'roles',       label:'Roles and scopes', icon:'shield-checkmark' };
+    const policyRules = { id:'policyRules', label:'Policy rules',     icon:'gavel' };
+    const agentMgmt   = { id:'agentMgmt',   label:'Agent management', icon:'people-team' };
+    const connectors  = { id:'connectors',  label:'Connectors',       icon:'plug-connected' };
+    const tenant      = { id:'tenant',      label:'Tenant and IdP',   icon:'building' };
+    const instances   = { id:'instances',   label:'Gateway instances',icon:'grid' };
+
+    if (sku === 'd') return {
+      title:'Discovery', subtitle:'',
+      sections:[
+        { label:'Inventory', items:[shadow, posture, agents, graph, mcp] },
+        { label:'Monitor', items:[auditReports] },
+        { label:'Policy',   items:[{ id:'policyLocked', label:'Policy', icon:'gavel', locked:true, sub:'Requires Gateway' }] },
+      ],
+    };
+    if (sku === 'g') return {
+      title:'Control', subtitle:'',
+      sections:[
+        { label:'Inventory', items:[mcp, agentMgmt] },
+        { label:'Monitor', items:[sessions, hitl, auditLog] },
+        { label:'Policy',   items:[roles, policyRules] },
+      ],
+    };
+    return {
+      title:'RSA agentic security', subtitle:'Integrated suite',
+      sections:[
+        { label:'Inventory', items:[shadow, posture, agents, graph, mcp] },
+        { label:'Monitor', items:[sessions, hitl, auditLog] },
+        { label:'Policy',   items:[roles, policyRules] },
+      ],
+    };
+  }
+
+  DESC() {
+    return {
+      shadow:'Unregistered agents and non-human identities detected across your environment, ranked by risk and ready to claim.',
+      agents:'The registry of every agent and non-human identity — discovered, registered, and enrolled — in one record.',
+      agentMgmt:'Manage the agents connected through the Gateway — their scopes, backends, and runtime state.',
+      graph:'The relationship graph linking identities, their owners, and the resources they reach.',
+      mcp:'Model Context Protocol servers with trust badges and the registration workflow.',
+      posture:'Risk scoring and posture findings across the estate.',
+      auditReports:'Registry and workflow events, plus exportable posture and compliance reports.',
+      auditLog:'Every call decision and workflow event affecting a non-human identity, in one trail.',
+      sessions:'Live and recent Gateway sessions — what each agent is doing right now.',
+      hitl:'Actions awaiting human approval before they execute — the human-in-the-loop queue.',
+      roles:'Roles and scopes that define what each identity is allowed to reach.',
+      policyRules:'The rules that govern agent access, evaluated on every Gateway call.',
+      connectors:'Data sources and connectors feeding discovery.',
+      overview:'A live view of your agentic security estate — the KPIs, health, and activity that matter today.',
+      settings:'Workspace, members, connectors, and administration.',
+      tenant:'Tenant configuration and the identity providers federated into this workspace.',
+      instances:'Deploy and manage the gateway instances running in your environment.',
+      policyLocked:'Policy enforcement is part of the Gateway module. Add Gateway to unlock HITL, roles, and policy rules.',
+    };
+  }
+
+  CTA() {
+    return {
+      shadow:{ l:'Triage findings', i:'fluent:checkmark-24-regular' },
+      agents:{ l:'Add identity', i:'fluent:add-24-regular' },
+      agentMgmt:{ l:'Add identity', i:'fluent:add-24-regular' },
+      graph:{ l:'Change focus', i:'fluent:target-24-regular' },
+      mcp:{ l:'Register server', i:'fluent:add-24-regular' },
+      posture:{ l:'Run scan', i:'fluent:arrow-sync-24-regular' },
+      auditReports:{ l:'Export report', i:'fluent:arrow-download-24-regular' },
+      auditLog:{ l:'Export log', i:'fluent:arrow-download-24-regular' },
+      sessions:{ l:'View live sessions', i:'fluent:play-24-regular' },
+      hitl:{ l:'Review queue', i:'fluent:person-clock-24-regular' },
+      roles:{ l:'New role', i:'fluent:add-24-regular' },
+      policyRules:{ l:'New policy', i:'fluent:add-24-regular' },
+      connectors:{ l:'Add connector', i:'fluent:add-24-regular' },
+      tenant:{ l:'Manage tenant', i:'fluent:settings-24-regular' },
+      instances:{ l:'Deploy gateway', i:'fluent:add-24-regular' },
+    };
+  }
+
+  findItem(id) {
+    if (id === 'overview') return { id:'overview', label:'Overview', icon:'home' };
+    if (id === 'settings') return { id:'settings', label:'Settings', icon:'settings' };
+    for (const s of this.navFor(this.state.sku).sections)
+      for (const it of s.items) if (it.id === id) return it;
+    return null;
+  }
+
+  firstItem(sku) {
+    const secs = this.navFor(sku).sections;
+    for (const s of secs) for (const it of s.items) if (!it.locked) return it.id;
+    return null;
+  }
+
+  setSku(sku) {
+    let active = this.state.active;
+    // does the current active item still exist (and isn't locked) in the new sku?
+    const secs = this.navFor(sku).sections;
+    let ok = active === 'overview' || active === 'settings';
+    for (const s of secs) for (const it of s.items) if (it.id === active && !it.locked) ok = true;
+    if (!ok) active = this.firstItem(sku);
+    this.setState({ sku, active });
+  }
+
+  toggleNav() {
+    this.setState(s => { const v = !s.navCollapsed; try { localStorage.setItem('rsaNavCollapsed', v ? '1' : '0'); } catch (e) {} return { navCollapsed: v }; });
+  }
+  resolve(it) {
+    const isLocked = !!it.locked;
+    const isActive = this.state.active === it.id && !isLocked;
+    const badge = it.badge || '';
+    const badgeType = it.badgeType || 'grey';
+
+    const base = { display:'flex', alignItems:'center', gap:'10px', padding:'8px 12px', margin:'1px 10px', borderRadius:'8px', fontFamily:'var(--font-ui)', fontSize:'13px', lineHeight:'1.25', transition:'background .12s, color .12s', userSelect:'none', cursor: isLocked ? 'default' : 'pointer' };
+
+    let style, hoverStyle, iconColor;
+    if (isActive) {
+      style = { ...base, background:'rgba(40,156,255,.16)', color:'#fff', fontWeight:600, boxShadow:'inset 2px 0 0 #289CFF' };
+      hoverStyle = { background:'rgba(40,156,255,.16)' };
+      iconColor = '#289CFF';
+    } else if (isLocked) {
+      style = { ...base, color:'rgba(255,255,255,.38)', fontWeight:500 };
+      hoverStyle = {};
+      iconColor = 'rgba(255,255,255,.28)';
+    } else {
+      style = { ...base, color:'rgba(255,255,255,.75)', fontWeight:500 };
+      hoverStyle = { background:'rgba(255,255,255,.06)', color:'#fff' };
+      iconColor = 'rgba(255,255,255,.55)';
+    }
+
+    const badgeStyles = {
+      red:    { flexShrink:0, fontSize:'11px', fontWeight:600, padding:'1px 7px', borderRadius:'999px', background:'rgba(236,55,47,.2)', color:'#F5B3AA' },
+      yellow: { flexShrink:0, fontSize:'11px', fontWeight:700, padding:'1px 7px', borderRadius:'999px', background:'rgba(237,204,52,.22)', color:'#F4DD65' },
+      grey:   { flexShrink:0, fontSize:'10.5px', fontWeight:600, padding:'1px 8px', borderRadius:'999px', background:'rgba(255,255,255,.08)', color:'rgba(255,255,255,.6)', border:'1px solid rgba(255,255,255,.14)' },
+    };
+
+    return {
+      id: it.id,
+      label: it.label,
+      title: it.label,
+      icon: 'fluent:' + it.icon + '-24-' + (isActive ? 'filled' : 'regular'),
+      style, hoverStyle,
+      iconStyle: { fontSize:'19px', flexShrink:0, color: iconColor },
+      hasSub: !!it.sub,
+      sub: it.sub || '',
+      subStyle: { fontSize:'11px', fontWeight:400, color:'rgba(255,255,255,.42)', marginTop:'1px', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' },
+      hasBadge: !!badge,
+      badge,
+      badgeStyle: badgeStyles[badgeType] || badgeStyles.grey,
+      isLocked,
+      lockStyle: { fontSize:'14px', color:'rgba(255,255,255,.35)', flexShrink:0 },
+      onClick: isLocked ? () => {} : (it.id === 'graph' ? () => { window.location.href = 'Identity Graph.dc.html'; } : () => this.setState({ active: it.id })),
+    };
+  }
+
+  // ══ Mapped content (ported from the Discovery prototype) ══════════════════
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  D() {
+    if (this._d) return this._d;
+    const people = { 'p-mchen':'Maya Chen','p-jrao':'Jaya Rao','p-aclark':'Andre Clarke','p-bkim':'Ben Kim','p-svogel':'Sara Vogel','p-tlee':'Theo Lee','p-rnaidu':'Reva Naidu','p-dosei':'Dami Osei','p-mfox':'Mira Fox','p-egar':'Elena Garza' };
+    const apps = { 'app-ledger':'Atlas Ledger','app-claims':'Beacon Claims','app-cx':'Helio CX Workbench','app-research':'Drift Research Copilot','app-pipeline':'Foundry Data Pipeline','app-rev':'Pivot Revenue Ops','app-sec':'Watchtower SecOps','app-marketing':'Halo Marketing Suite','app-hr':'Mosaic HR Service','app-search':'Lumen Internal Search' };
+    const inv = [
+      { id:'nhi-0', name:'drift-research-copilot', type:'supervised_agent', typeLabel:'Supervised agent', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'critical', state:'Active', env:'production', model:'Claude Sonnet 4.5', runtime:'LangGraph', autonomy:'Supervised', delegation:'On-behalf-of', tools:['jira.search','pg.query','confluence.search'], lastActive:'just now', rotated:9 },
+      { id:'nhi-1', name:'sentinel-soar-bot', type:'autonomous_agent', typeLabel:'Autonomous agent', source:'Manual', owner:'p-aclark', app:'app-sec', risk:'critical', state:'Active', env:'production', model:'Claude Opus 4', runtime:'LangGraph · self-hosted', autonomy:'Autonomous', delegation:'Service identity', tools:['edr.quarantine','okta.revoke_session','pager.create'], lastActive:'2 min ago', rotated:4 },
+      { id:'nhi-2', name:'m365-sales-research-agent', type:'supervised_agent', typeLabel:'Supervised agent', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Entra Agent ID', autonomy:'Supervised', delegation:'On-behalf-of', tools:['crm.read','crm.update','mail.send'], lastActive:'3 min ago', rotated:18 },
+      { id:'nhi-3', name:'m365-copilot-studio-marketing', type:'human_bound_agent', typeLabel:'Human-bound agent', source:'Microsoft Entra ID', owner:'p-mfox', app:'app-marketing', risk:'medium', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Copilot Studio', autonomy:'Human-bound', delegation:'Per-user (delegated)', tools:['sharepoint.read','mail.send','crm.update'], lastActive:'8 min ago', rotated:22 },
+      { id:'nhi-4', name:'sa-ledger-recon', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'Entra service principal', tools:[], lastActive:'4 hr ago', rotated:412 },
+      { id:'nhi-5', name:'sp-ledger-recon', type:'service_account', typeLabel:'Service account', source:'AWS IAM', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM user', tools:[], lastActive:'4 hr ago', rotated:412 },
+      { id:'nhi-6', name:'oauth-zapier-prod', type:'oauth_app', typeLabel:'OAuth app', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:null, runtime:'OAuth grant (Zapier)', tools:[], lastActive:'22 min ago', rotated:198 },
+      { id:'nhi-7', name:'lumen-vector-indexer', type:'workload_identity', typeLabel:'Workload identity', source:'AWS IAM', owner:'p-egar', app:'app-search', risk:'medium', state:'Active', env:'production', model:null, runtime:'EKS IRSA', tools:[], lastActive:'7 min ago', rotated:31 },
+      { id:'nhi-8', name:'mosaic-hr-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-dosei', app:'app-hr', risk:'medium', state:'Active', env:'production', model:null, runtime:'Okta workflow', tools:[], lastActive:'12 min ago', rotated:60 },
+      { id:'nhi-9', name:'cx-helio-bot', type:'bot_account', typeLabel:'Bot account', source:'Okta', owner:'p-rnaidu', app:'app-cx', risk:'medium', state:'Active', env:'production', model:null, runtime:'Slack bot · Okta-federated', tools:[], lastActive:'1 min ago', rotated:76 },
+      { id:'nhi-10', name:'foundry-ci-deployer', type:'ci_cd_identity', typeLabel:'CI/CD identity', source:'AWS IAM', owner:'p-bkim', app:'app-pipeline', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM role · GitHub OIDC', tools:[], lastActive:'14 min ago', rotated:0 },
+      { id:'nhi-11', name:'legacy-perl-cron', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:null, app:null, risk:'medium', state:'Active', env:'production', model:null, runtime:'Unknown', tools:[], lastActive:'11 mo ago', rotated:1042, stale:true },
+      { id:'nhi-12', name:'pivot-rev-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-tlee', app:'app-rev', risk:'low', state:'Suspended', env:'staging', model:null, runtime:'Okta service principal', tools:[], lastActive:'3 d ago', rotated:88 },
+      { id:'nhi-13', name:'confluence-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'low', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['search','fetch','create_page'], lastActive:'5 min ago', rotated:12 },
+      { id:'nhi-14', name:'snowflake-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-bkim', app:'app-pipeline', risk:'medium', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['query','list_tables'], lastActive:'2 min ago', rotated:20 },
+      { id:'nhi-15', name:'claude-desktop-localmcp@corp-laptop-mc14', type:'mcp_server', typeLabel:'MCP server', source:'CrowdStrike Falcon', owner:null, app:null, risk:'high', state:'Discovered', env:'production', model:null, runtime:'Local MCP (stdio) · macOS endpoint', trust:'in-the-wild', tools:['fs.read','fs.write','shell.exec'], lastActive:'6 min ago', rotated:0 },
+      { id:'nhi-16', name:'mcp-filesystem-devbox', type:'mcp_server', typeLabel:'MCP server', source:'Client-config reader', owner:null, app:null, risk:'medium', state:'Discovered', env:'dev', model:null, runtime:'MCP server (stdio) · workstation', trust:'unknown', tools:['fs.read','fs.list','git.read'], lastActive:'2 hr ago', rotated:0 },
+      { id:'nhi-17', name:'session://drift-research-copilot/8f3a2c', type:'runtime_session', typeLabel:'Runtime session', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'medium', state:'Active', env:'production', model:null, runtime:'Live session · expires in 22m', tools:['jira.search','pg.query'], lastActive:'just now', rotated:0 },
+    ];
+    const connectors = [
+      { label:'Microsoft Entra ID', kind:'Identity provider', status:'healthy', sync:'2 min ago', discovered:38, d24:14 },
+      { label:'Okta', kind:'Identity provider', status:'healthy', sync:'3 min ago', discovered:22, d24:8 },
+      { label:'AWS IAM', kind:'Cloud', status:'healthy', sync:'7 min ago', discovered:29, d24:11 },
+      { label:'CrowdStrike Falcon', kind:'Endpoint / EDR', status:'degraded', sync:'12 min ago', discovered:9, d24:3, note:'Rate-limited by Falcon API' },
+      { label:'Microsoft Defender', kind:'Endpoint / EDR', status:'healthy', sync:'4 min ago', discovered:12, d24:5 },
+      { label:'MCP Gateway', kind:'MCP', status:'healthy', sync:'1 min ago', discovered:14, d24:4 },
+    ];
+    const shadow = [
+      { id:'sf-011', name:'Service account "github-runner-svc"', type:'Service account', sev:'high', source:'CrowdStrike Falcon', detected:'8 min ago', owner:'p-bkim', conf:0.62, evidence:'Privileged service account active on 14 hosts under unusual hours. No matching Entra SP or AWS IAM user — likely a self-hosted CI runner that bypassed registry.' },
+      { id:'sf-005', name:'IAM user: ml-research-bot (long-lived key)', type:'Service account', sev:'critical', source:'AWS IAM', detected:'5 hr ago', owner:null, conf:0.35, evidence:'AWS IAM user with access key age 743 days. Inline policy grants s3:Get* on s3://corpora-research. No MFA. Not in any CMDB or terraform state.' },
+      { id:'sf-001', name:'MCP server in client config: "filesystem-mcp"', type:'MCP server', sev:'high', source:'Client-config reader', detected:'12 min ago', owner:'p-bkim', conf:0.66, evidence:'A client-config reader parsed a developer\u2019s Claude Desktop / Cursor config. Exposes fs.read + shell.exec but was never registered behind the Gateway.' },
+      { id:'sf-002', name:'Entra SP: claims-langchain-prod', type:'Service account', sev:'high', source:'Microsoft Entra ID', detected:'38 min ago', owner:'p-svogel', conf:0.82, evidence:'Service principal created via PIM with admin-consented Mail.Read + Sites.Read.All. Name pattern suggests an AI workload. No registry entry, no parent app.' },
+      { id:'sf-003', name:'Entra SP: sentinel-soar-experiment', type:'Service account', sev:'high', source:'Microsoft Entra ID', detected:'1 hr ago', owner:'p-aclark', conf:0.79, evidence:'Same publisher app as claims-langchain-prod, created within the same 24h window. Admin-consented Sites.Read.All + Files.ReadWrite.All.' },
+      { id:'sf-006', name:'Copilot Studio agent: "Helio CX FAQ"', type:'Human-bound agent', sev:'medium', source:'Microsoft Entra ID', detected:'4 hr ago', owner:'p-rnaidu', conf:0.81, evidence:'Copilot Studio agent published into M365; consumes SharePoint and queries the internal CX wiki. No registry entry, no declared owner team.' },
+      { id:'sf-007', name:'IRSA role: langchain-rsa-prod (broad S3)', type:'Workload identity', sev:'high', source:'AWS IAM', detected:'6 hr ago', owner:'p-egar', conf:0.68, evidence:'EKS pod identity (IRSA) with trust policy bound to ns=research-sandbox. Inline policy: s3:Get*, s3:List* on financial-reports-archive. No parent app linkage.' },
+      { id:'sf-010', name:'IAM access keys: sa-decommissioned-team', type:'Service account', sev:'medium', source:'AWS IAM', detected:'4 d ago', owner:null, conf:0.28, evidence:'IAM user belonging to a team disbanded 3 months ago. 4 active access keys, oldest 612 days. Still used daily by an unknown workload.' },
+    ];
+    const audit = [
+      { ts:'14:22:08', actor:'system', action:'discovery.merge', target:'sa-ledger-recon \u21c4 sp-ledger-recon', meta:'confidence=0.94' },
+      { ts:'14:21:54', actor:'maya.chen', action:'identity.update', target:'drift-research-copilot', meta:'risk_tier=high \u2192 critical' },
+      { ts:'14:18:02', actor:'system', action:'shadow.detected', target:'claims-langchain-prod (Entra SP)', meta:'severity=high' },
+      { ts:'14:11:31', actor:'andre.clarke', action:'finding.quarantine', target:'pivot-rev-sync', meta:'reason=stale_180d' },
+      { ts:'14:02:17', actor:'system', action:'connector.sync', target:'AWS IAM (acct prod)', meta:'discovered=4' },
+      { ts:'13:55:00', actor:'jaya.rao', action:'owner.assign', target:'sa-ledger-recon', meta:'owner=p-jrao' },
+      { ts:'13:44:21', actor:'system', action:'posture.detect', target:'legacy-perl-cron', meta:'orphan, stale' },
+      { ts:'13:30:08', actor:'sara.vogel', action:'identity.register', target:'claims-triage-langchain', meta:'taxonomy=supervised_agent' },
+      { ts:'13:14:55', actor:'system', action:'connector.degraded', target:'CrowdStrike Falcon', meta:'rate_limited_by_falcon_api' },
+    ];
+    this._d = { people, apps, inv, connectors, shadow, audit, total: 132, prodCount: 118 };
+    return this._d;
+  }
+
+  pill(text, kind) {
+    const map = {
+      success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' },
+      warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--status-warning-text)' },
+      danger: { bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' },
+      info:   { bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' },
+      neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' },
+      orange: { bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' },
+    };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'11.5px', fontWeight:600, lineHeight:1, padding:'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  riskKind(r) { return { critical:'danger', high:'orange', medium:'warning', low:'neutral' }[r] || 'neutral'; }
+  stateKind(s) { return { Active:'success', Suspended:'warning', Discovered:'info', Pending:'info', Quarantined:'danger', Decommissioned:'neutral' }[s] || 'neutral'; }
+  riskPill(r) { return this.pill(r[0].toUpperCase()+r.slice(1), this.riskKind(r)); }
+  card(kids, extra) { return this.h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', ...(extra||{}) } }, kids); }
+
+  curEyebrow() {
+    const nav = this.navFor(this.state.sku);
+    const id = this.state.active;
+    if (id === 'overview' || id === 'settings') return nav.title;
+    for (const s of nav.sections) if (s.items.some(x => x.id === id)) return s.label;
+    return nav.title;
+  }
+  pageHead(title, lede, actions) {
+    return this.h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'24px', padding:'32px 40px 18px' } },
+      this.h('div', { style:{ minWidth:0 } },
+        this.h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, this.curEyebrow()),
+        this.h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, color:'var(--type-heading)', margin:'0 0 6px', letterSpacing:'-.015em' } }, title),
+        this.h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'680px' } }, lede),
+      ),
+      actions ? this.h('div', { style:{ display:'flex', gap:'10px', flexShrink:0 } }, actions) : null,
+    );
+  }
+  btn(label, opts) {
+    opts = opts || {};
+    const primary = opts.primary;
+    return this.h('button', { onClick:opts.onClick, style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1px solid '+(primary?'var(--main-rsa-red)':'var(--line-strong)'), background:primary?'var(--main-rsa-red)':'var(--surface)', color:primary?'#fff':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:primary?700:600, cursor:'pointer', whiteSpace:'nowrap' }, 'style-hover': primary?{ background:'var(--main-rsa-dark-red)' }:{ background:'var(--surface-2)' } },
+      opts.icon ? this.h('iconify-icon', { icon:opts.icon, style:{ fontSize:'17px' } }) : null, label);
+  }
+  section(kids, extra) { return this.h('div', { style:{ padding:'0 40px 24px', ...(extra||{}) } }, kids); }
+
+  filterChip(label, value) {
+    const h = this.h;
+    return h('button', { style:{ display:'inline-flex', alignItems:'center', gap:'6px', height:'32px', padding:'0 11px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:500, cursor:'pointer' } },
+      h('span', { style:{ color:'var(--ink-500)' } }, label),
+      h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, value),
+      h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'14px', color:'var(--ink-300)' } }));
+  }
+  segTabs(tabs, active, onPick) {
+    const h = this.h;
+    return h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } },
+      tabs.map(t => h('button', { key:t.id, onClick:()=>onPick(t.id), style:{ display:'inline-flex', alignItems:'center', gap:'6px', border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'6px 12px', borderRadius:'7px', color: active===t.id?'var(--ink-900)':'var(--ink-500)', background: active===t.id?'var(--surface)':'transparent', boxShadow: active===t.id?'var(--shadow-sm)':'none' } },
+        t.label, h('span', { style:{ color:'var(--ink-300)', fontWeight:600 } }, t.count))));
+  }
+  th(label, w) { return this.h('th', { style:{ textAlign:'left', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px 14px', borderBottom:'1px solid var(--line)', whiteSpace:'nowrap', width:w||'auto', background:'var(--surface-2)' } }, label); }
+  td(kids, extra) { return this.h('td', { style:{ padding:'11px 14px', fontSize:'13px', color:'var(--ink-700)', borderBottom:'1px solid var(--line)', verticalAlign:'middle', ...(extra||{}) } }, kids); }
+  ownerCell(id) {
+    const h = this.h, d = this.D();
+    if (!id) return this.pill('Unowned', 'orange');
+    const name = d.people[id]; const initials = name.split(' ').map(x=>x[0]).join('');
+    return h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } },
+      h('span', { style:{ width:'22px', height:'22px', borderRadius:'999px', background:'var(--secondary-100,#dbe4ec)', color:'var(--secondary-700)', fontSize:'10px', fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center' } }, initials),
+      h('span', { style:{ color:'var(--ink-900)' } }, name));
+  }
+  toolChips(tools, max) {
+    const h = this.h; const shown = tools.slice(0, max||3); const extra = tools.length-shown.length;
+    return h('span', { style:{ display:'inline-flex', gap:'4px', flexWrap:'wrap' } },
+      shown.map((t,i)=>h('span', { key:i, style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11px', padding:'2px 6px', borderRadius:'var(--radius-sm)', background:'var(--surface-3)', color:'var(--ink-700)' } }, t)),
+      extra>0 ? h('span', { style:{ fontSize:'11px', color:'var(--ink-500)', alignSelf:'center' } }, '+'+extra) : null);
+  }
+
+  // ── Agents and NHIs (Inventory) ─────────────────────────────────────────
+  sc_agents() {
+    const h = this.h, d = this.D();
+    const scope = this.state.invScope || 'all';
+    const agentTypes = ['autonomous_agent','supervised_agent','human_bound_agent'];
+    let rows = d.inv.filter(n => n.type !== 'runtime_session');
+    if (scope === 'agents') rows = rows.filter(n => agentTypes.includes(n.type));
+    const isAgents = scope === 'agents';
+    const head = isAgents
+      ? [this.th('Agent','22%'), this.th('Model · Runtime'), this.th('Autonomy'), this.th('Tools declared'), this.th('Owner'), this.th('Risk'), this.th('State'), this.th('Last active')]
+      : [this.th('Identity name','24%'), this.th('Type'), this.th('Source'), this.th('Owner'), this.th('Parent app'), this.th('Risk'), this.th('State'), this.th('Last active')];
+    const row = (n) => h('tr', { key:n.id, onClick:()=>this.setState({detailId:n.id}), style:{ cursor:'pointer', background: this.state.detailId===n.id?'var(--surface-3)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+      isAgents ? [
+        this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, n.name), { key:'a' }),
+        this.td(h('span', null, h('div', { style:{ color:'var(--ink-900)' } }, n.model||'—'), h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, n.runtime)), { key:'b' }),
+        this.td(this.pill(n.autonomy||'—', n.autonomy==='Autonomous'?'danger':n.autonomy==='Supervised'?'warning':'neutral'), { key:'c' }),
+        this.td(this.toolChips(n.tools), { key:'d' }),
+        this.td(this.ownerCell(n.owner), { key:'e' }),
+        this.td(this.riskPill(n.risk), { key:'f' }),
+        this.td(this.pill(n.state, this.stateKind(n.state)), { key:'g' }),
+        this.td(n.lastActive, { key:'h', style:{ color:'var(--ink-500)' } }),
+      ] : [
+        this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)', fontFamily: n.name.includes('://')?'var(--font-mono, monospace)':'inherit', fontSize: n.name.includes('://')?'12px':'13px' } }, n.name), { key:'a' }),
+        this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, n.typeLabel), { key:'b' }),
+        this.td(n.source, { key:'c' }),
+        this.td(this.ownerCell(n.owner), { key:'d' }),
+        this.td(n.app ? d.apps[n.app] : this.pill('No parent app','orange'), { key:'e' }),
+        this.td(this.riskPill(n.risk), { key:'f' }),
+        this.td(this.pill(n.state, this.stateKind(n.state)), { key:'g' }),
+        this.td(n.lastActive, { key:'h', style:{ color:'var(--ink-500)' } }),
+      ]);
+    return h('div', { style:{ position:'relative' } },
+      this.pageHead('Agents and NHIs', 'The registry of every agent and non-human identity — discovered, registered, and enrolled — in one record. Click any row to open its identity record.', [
+        this.btn('Export CSV', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('Add identity', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.section(h('div', null,
+        h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', marginBottom:'14px', flexWrap:'wrap' } },
+          this.segTabs([ {id:'all',label:'All identities',count:d.total}, {id:'agents',label:'AI agents',count:34} ], scope, (s)=>this.setState({invScope:s})),
+          h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } },
+            this.filterChip('Type','All'), this.filterChip('Source','All'), this.filterChip('Risk','All'), this.filterChip('State','All'))),
+        this.card(h('div', null,
+          h('div', { style:{ padding:'11px 16px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'10px', color:'var(--ink-500)', fontSize:'12.5px' } },
+            h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'15px' } }),
+            h('span', null, 'Showing '+rows.length+' of '+d.total+' identities'),
+            h('span', { style:{ marginLeft:'auto', color:'var(--ink-300)' } }, 'Sorted by risk')),
+          h('div', { style:{ overflowX:'auto' } },
+            h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'860px' } },
+              h('thead', null, h('tr', null, head)),
+              h('tbody', null, rows.map(row)))),
+        ), { overflow:'hidden' }),
+      )),
+      this.state.detailId ? this.detailPanel() : null,
+    );
+  }
+
+  detailPanel() {
+    const h = this.h, d = this.D();
+    const n = d.inv.find(x => x.id === this.state.detailId);
+    if (!n) return null;
+    const close = () => this.setState({ detailId:null });
+    const field = (k, v) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)' } },
+      h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'3px' } }, k),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-900)' } }, v));
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:40 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'440px', background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.14)', zIndex:41, display:'flex', flexDirection:'column' } },
+        h('div', { style:{ padding:'20px 24px', borderBottom:'1px solid var(--line)' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'6px' } }, n.typeLabel),
+              h('div', { style:{ fontSize:'17px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, n.name)),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'8px', marginTop:'12px' } }, this.riskPill(n.risk), this.pill(n.state, this.stateKind(n.state)), n.env?this.pill(n.env,'neutral'):null)),
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'6px 24px 24px' } },
+          field('Owner', n.owner ? d.people[n.owner] : 'Unassigned — mandatory ownership not met'),
+          field('Parent application', n.app ? d.apps[n.app] : 'None'),
+          field('Discovery source', n.source),
+          field('Runtime', n.runtime),
+          n.model ? field('Model', n.model) : null,
+          n.autonomy ? field('Autonomy · delegation', n.autonomy + ' · ' + (n.delegation||'—')) : null,
+          n.tools && n.tools.length ? field('Tools', this.toolChips(n.tools, 8)) : null,
+          field('Credential age', n.rotated + ' days' + (n.rotated>180?' · beyond SLA':'')),
+          field('Last active', n.lastActive)),
+      ));
+  }
+
+  // ── Shadow findings ─────────────────────────────────────────────────────
+  sc_shadow() {
+    const h = this.h, d = this.D();
+    const selId = this.state.shadowId || d.shadow[0].id;
+    const sel = d.shadow.find(f => f.id === selId) || d.shadow[0];
+    const sevDot = (s) => h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', flexShrink:0, background: s==='critical'?'var(--danger)':s==='high'?'#B4471F':'var(--warning)' } });
+    const listItem = (f) => h('div', { key:f.id, onClick:()=>this.setState({shadowId:f.id}), style:{ display:'flex', gap:'11px', padding:'13px 15px', borderBottom:'1px solid var(--line)', cursor:'pointer', background: f.id===selId?'var(--surface-3)':'transparent', borderLeft: f.id===selId?'3px solid var(--main-rsa-blue)':'3px solid transparent' } },
+      h('div', { style:{ paddingTop:'4px' } }, sevDot(f.sev)),
+      h('div', { style:{ minWidth:0, flex:1 } },
+        h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)', lineHeight:1.35 } }, f.name),
+        h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'3px' } }, f.source+' · '+f.detected)));
+    const steps = ['Evidence','Classify','Owner & app','Confirm'];
+    const stepper = h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'18px' } },
+      steps.map((s, i) => h(React.Fragment, { key:i },
+        h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'7px', fontSize:'12px', fontWeight:600, color: i===0?'var(--ink-900)':'var(--ink-300)' } },
+          h('span', { style:{ width:'20px', height:'20px', borderRadius:'999px', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'11px', color:'#fff', background: i===0?'var(--main-rsa-blue)':'var(--ink-300)' } }, i+1), s),
+        i<steps.length-1 ? h('span', { style:{ flex:'0 0 20px', height:'1px', background:'var(--line-strong)' } }) : null)));
+    return h('div', null,
+      this.pageHead('Shadow findings', 'Unregistered agents and non-human identities detected across your environment, ranked by risk and ready to claim, register, or dismiss.', [
+        this.btn('Bulk register', { primary:true, icon:'fluent:checkmark-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'380px 1fr', gap:'16px', alignItems:'start' } },
+        this.card(h('div', null,
+          h('div', { style:{ padding:'12px 15px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between' } },
+            h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, 'Triage queue'),
+            this.pill(d.shadow.length+' open', 'danger')),
+          h('div', null, d.shadow.map(listItem))
+        ), { overflow:'hidden' }),
+        this.card(h('div', { style:{ padding:'22px 24px' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px', marginBottom:'16px' } },
+            h('div', null,
+              h('div', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)', lineHeight:1.3 } }, sel.name),
+              h('div', { style:{ display:'flex', gap:'8px', marginTop:'10px' } }, this.pill(sel.sev[0].toUpperCase()+sel.sev.slice(1), this.riskKind(sel.sev)), this.pill(sel.type,'neutral'), this.pill(sel.source,'info')))),
+          stepper,
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'7px' } }, 'Detection evidence'),
+          h('div', { style:{ fontSize:'13px', lineHeight:1.6, color:'var(--ink-700)', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'13px 15px' } }, sel.evidence),
+          h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px', margin:'16px 0' } },
+            h('div', null, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'5px' } }, 'Suggested owner'),
+              sel.owner ? this.ownerCell(sel.owner) : this.pill('No suggestion','orange')),
+            h('div', null, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'5px' } }, 'Detection confidence'),
+              h('span', { style:{ fontSize:'15px', fontWeight:700, color:'var(--ink-900)' } }, Math.round(sel.conf*100)+'%'))),
+          h('div', { style:{ display:'flex', gap:'10px', paddingTop:'16px', borderTop:'1px solid var(--line)' } },
+            this.btn('Register identity', { primary:true, icon:'fluent:checkmark-24-regular' }),
+            this.btn('Quarantine', { icon:'fluent:shield-24-regular' }),
+            this.btn('Dismiss', { icon:'fluent:dismiss-24-regular' })),
+        )),
+      )),
+    );
+  }
+
+  // ── Posture and risk ──────────────────────────────────────────────────
+  sc_posture() {
+    const h = this.h;
+    const detector = (label, count, kind, desc, onClick) => h('div', { onClick, role:onClick?'button':null, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderTop:'3px solid '+({danger:'var(--danger)',orange:'#B4471F',warning:'var(--warning)'}[kind]||'var(--line-strong)'), borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'15px 16px', cursor:onClick?'pointer':'default' } },
+      h('div', { style:{ fontSize:'30px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)' } }, count),
+      h('div', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)', marginTop:'2px' } }, label),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'3px', lineHeight:1.4 } }, desc));
+    const buckets = [
+      { label:'AI agents', orphan:2, noParent:3, unrotated:1, clean:28 },
+      { label:'MCP server / tool', orphan:3, noParent:4, unrotated:0, clean:9 },
+      { label:'Workloads & service accounts', orphan:6, noParent:5, unrotated:11, clean:40 },
+      { label:'OAuth / API / bots', orphan:2, noParent:3, unrotated:4, clean:20 },
+    ];
+    const heat = (v) => { const t = Math.min(1, v/12); return v===0 ? { bg:'var(--surface-2)', tx:'var(--ink-300)' } : { bg:'color-mix(in oklch, var(--danger) '+Math.round(10+t*42)+'%, var(--surface))', tx: t>0.5?'#fff':'var(--ink-900)' }; };
+    const cell = (v, clean) => { const c = clean ? { bg:'color-mix(in oklch, var(--success) '+Math.round(12+Math.min(1,v/45)*30)+'%, var(--surface))', tx:'var(--ink-900)' } : heat(v); return h('td', { style:{ textAlign:'center', padding:'12px', fontSize:'14px', fontWeight:700, fontVariantNumeric:'tabular-nums', border:'2px solid var(--surface)', background:c.bg, color:c.tx } }, v); };
+    return h('div', null,
+      this.pageHead('Posture and risk', 'Orphan, stale, unowned, and unrotated detections across the discovered inventory. Risk scoring lands with the enforcement module.', [
+        this.btn('Export findings', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('Re-scan now', { primary:true, icon:'fluent:arrow-sync-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:'14px' } },
+        detector('Orphan (no owner)', 19, 'danger', 'Mandatory ownership not met.'),
+        detector('Stale (\u2265 60d idle)', 6, 'orange', 'Candidates for decommission.'),
+        detector('Unrotated > 180 days', 14, 'orange', 'Beyond credential SLA.'),
+        detector('No parent application', 12, 'warning', 'Missing audit context.'),
+        detector('Unregistered', 12, 'danger', 'Shadow findings awaiting triage \u2192', ()=>this.setState({active:'shadow'})),
+      )),
+      this.section(this.card(h('div', { style:{ padding:'20px 22px' } },
+        h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'4px' } }, 'Posture by type'),
+        h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', marginBottom:'14px' } }, 'Ownership and hygiene posture cut by identity type — no weighted score.'),
+        h('table', { style:{ width:'100%', borderCollapse:'collapse' } },
+          h('thead', null, h('tr', null,
+            this.th('Identity type','30%'),
+            ['Orphan','No parent app','Unrotated','Clean'].map((c,i)=>h('th', { key:i, style:{ textAlign:'center', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px', background:'var(--surface-2)' } }, c)))),
+          h('tbody', null, buckets.map((b,i)=>h('tr', { key:i },
+            h('td', { style:{ padding:'12px 14px', fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, b.label),
+            cell(b.orphan), cell(b.noParent), cell(b.unrotated), cell(b.clean, true))))),
+      ))),
+    );
+  }
+
+  // ── Sources and connectors ────────────────────────────────────────────
+  connectorsBody() {
+    const h = this.h, d = this.D();
+    const icons = { 'Identity provider':'fluent:person-key-24-regular', 'Cloud':'fluent:cloud-24-regular', 'Endpoint / EDR':'fluent:shield-24-regular', 'MCP':'fluent:plug-connected-24-regular' };
+    const card = (c) => h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'18px 20px' } },
+      h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+        h('div', { style:{ display:'flex', gap:'12px', minWidth:0 } },
+          h('div', { style:{ width:'40px', height:'40px', flexShrink:0, borderRadius:'var(--radius-md)', background:'var(--surface-2)', border:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'center' } }, h('iconify-icon', { icon:icons[c.kind]||'fluent:link-24-regular', style:{ fontSize:'21px', color:'var(--main-rsa-blue)' } })),
+          h('div', { style:{ minWidth:0 } }, h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, c.label), h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, c.kind))),
+        this.pill(c.status==='healthy'?'Healthy':'Degraded', c.status==='healthy'?'success':'warning')),
+      h('div', { style:{ display:'flex', gap:'24px', marginTop:'16px', paddingTop:'14px', borderTop:'1px solid var(--line)' } },
+        h('div', null, h('div', { style:{ fontSize:'20px', fontWeight:800, color:'var(--ink-900)' } }, c.discovered), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'discovered')),
+        h('div', null, h('div', { style:{ fontSize:'20px', fontWeight:800, color:'var(--success)' } }, '+'+c.d24), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'last 24h')),
+        h('div', { style:{ marginLeft:'auto', textAlign:'right', alignSelf:'flex-end' } }, h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, 'Synced '+c.sync))),
+      c.note ? h('div', { style:{ marginTop:'12px', fontSize:'11.5px', color:'var(--warning-800)', background:'var(--status-warning-bg)', border:'1px solid var(--status-warning-border)', borderRadius:'var(--radius-sm)', padding:'7px 10px' } }, c.note) : null);
+    const soon = [ ['GitHub (Org)','Source control','fluent:code-24-regular'], ['HashiCorp Vault','Secrets','fluent:key-24-regular'] ];
+    return h('div', null,
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:'16px' } }, d.connectors.map((c,i)=>h(React.Fragment,{key:i}, card(c)))), { paddingTop:0 }),
+      this.section(h('div', null,
+        h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-700)', marginBottom:'12px' } }, 'Available connectors'),
+        h('div', { style:{ display:'flex', gap:'12px', flexWrap:'wrap' } }, soon.map((s,i)=>h('div', { key:i, style:{ display:'flex', alignItems:'center', gap:'11px', padding:'12px 16px', border:'1px dashed var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)' } },
+          h('iconify-icon', { icon:s[2], style:{ fontSize:'20px', color:'var(--ink-300)' } }),
+          h('div', null, h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-700)' } }, s[0]), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, s[1])),
+          this.pill('V1', 'neutral'))))),
+      { paddingTop:0 }),
+    );
+  }
+  sc_connectors() {
+    return this.h('div', null,
+      this.pageHead('Sources and connectors', 'The data sources feeding discovery. Each connector continuously syncs identities into a single inventory.', [
+        this.btn('Add connector', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.connectorsBody());
+  }
+
+  // ── Settings (tabbed — Sources & connectors is the first tab) ───────────
+  sc_settings() {
+    const h = this.h;
+    const tabs = [
+      { id:'connectors', label:'Sources and connectors', icon:'fluent:plug-connected-24-regular' },
+      { id:'tenant', label:'Tenant and IdP', icon:'fluent:building-24-regular' },
+      { id:'instances', label:'Gateway instances', icon:'fluent:grid-24-regular' },
+      { id:'general', label:'General', icon:'fluent:options-24-regular' },
+    ];
+    const active = this.state.settingsTab || 'connectors';
+    const tabBtn = (t) => h('button', { key:t.id, onClick:()=>this.setState({ settingsTab:t.id }), style:{ display:'inline-flex', alignItems:'center', gap:'8px', border:0, borderBottom:'2px solid '+(active===t.id?'var(--main-rsa-red)':'transparent'), background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:600, color: active===t.id?'var(--ink-900)':'var(--ink-500)', padding:'0 2px 12px', marginBottom:'-1px', whiteSpace:'nowrap' }, 'style-hover': active===t.id?{}:{ color:'var(--ink-700)' } },
+      h('iconify-icon', { icon:t.icon, style:{ fontSize:'17px' } }), t.label);
+    const stub = (label) => h('div', null, this.section(h('div', { style:{ minHeight:'260px', border:'1.5px dashed var(--line-strong)', borderRadius:'var(--radius-lg)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'12px', textAlign:'center', padding:'44px' } },
+      this.pill('Coming soon', 'info'),
+      h('div', { style:{ fontSize:'14px', fontWeight:600, color:'var(--ink-700)' } }, label+' isn\u2019t built out yet.'),
+      h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', maxWidth:'400px', lineHeight:1.5 } }, 'This settings tab is reserved. Sources and connectors is the built-out example.')), { paddingTop:0 }));
+    return h('div', null,
+      this.pageHead('Settings', 'Workspace administration — data sources, tenancy, and configuration.'),
+      h('div', { style:{ padding:'0 40px', borderBottom:'1px solid var(--line)', display:'flex', gap:'24px', marginBottom:'22px' } }, tabs.map(tabBtn)),
+      active === 'connectors' ? this.connectorsBody() : active === 'tenant' ? this.tenantBody() : stub(tabs.find(t=>t.id===active).label));
+  }
+
+  // ── Audit and reports (Audit & SIEM) ────────────────────────────────────
+  sc_auditReports() {
+    const h = this.h, d = this.D();
+    const metric = (lbl, val, sub, tone) => h('div', { style:{ flex:1, background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, lbl),
+      h('div', { style:{ fontSize:'28px', fontWeight:900, letterSpacing:'-.02em', color: tone||'var(--ink-900)', fontVariantNumeric:'tabular-nums' } }, val),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, sub));
+    const kv = (k, v) => h('div', { style:{ display:'flex', gap:'14px', padding:'9px 0', borderTop:'1px solid var(--line)' } },
+      h('div', { style:{ width:'130px', flexShrink:0, fontSize:'12.5px', color:'var(--ink-500)' } }, k),
+      h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontWeight:500 } }, v));
+    return h('div', null,
+      this.pageHead('Audit and reports', 'Append-only audit pipeline, CIM-aligned and forwarded to your SIEM. Every decision affecting a non-human identity, in one exportable trail.', [
+        this.btn('Export NDJSON', { icon:'fluent:arrow-download-24-regular' }),
+        this.btn('SIEM forwarder', { primary:true, icon:'fluent:arrow-forward-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        metric('Events / hour', '14,228', 'CIM-aligned'),
+        metric('Forwarder', 'OK', 'last forward 18s ago', 'var(--success)'),
+        metric('Retention', '365d', 'single-tenant isolation'),
+        metric('Backlog', '0', 'queue drained'),
+      )),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'1.5fr 1fr', gap:'16px', alignItems:'start' } },
+        this.card(h('div', null,
+          h('div', { style:{ padding:'16px 20px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between' } },
+            h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Audit log — live tail'),
+            h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)', fontFamily:'var(--font-mono, monospace)' } }, 'tailing · scope: tenant')),
+          h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'640px' } },
+            h('thead', null, h('tr', null, this.th('Time','90px'), this.th('Actor'), this.th('Action'), this.th('Target'), this.th('Detail'))),
+            h('tbody', null, d.audit.map((a,i)=>h('tr', { key:i },
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, a.ts)),
+              this.td(h('span', { style:{ fontSize:'12.5px', color: a.actor==='system'?'var(--ink-500)':'var(--ink-900)' } }, a.actor)),
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--main-rsa-blue)', fontWeight:600 } }, a.action)),
+              this.td(h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } }, a.target)),
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, a.meta)))))))
+        ), { overflow:'hidden' }),
+        h('div', { style:{ display:'flex', flexDirection:'column', gap:'16px' } },
+          this.card(h('div', { style:{ padding:'18px 20px' } },
+            h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'6px' } },
+              h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'SIEM forwarder'),
+              this.pill('Forwarding', 'success')),
+            kv('Format', 'CIM-aligned · syslog / JSON'),
+            kv('Destinations', 'Splunk · Sentinel · QRadar · Chronicle'),
+            kv('Last forward', '18s ago · OK'),
+            kv('Backlog', '0 (queue drained)'))),
+          this.card(h('div', { style:{ padding:'18px 20px' } },
+            h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)', marginBottom:'6px' } }, 'Retention by record class'),
+            [['NHI records','7 years','Tier 1 · regulated'],['Audit log','365 days','Tier 1 · regulated'],['Evidence artifacts','90 days','Tier 2']].map((r,i)=>
+              h('div', { key:i, style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px', padding:'9px 0', borderTop:'1px solid var(--line)' } },
+                h('div', null, h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, r[0]), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, r[2])),
+                this.pill(r[1], 'info'))))),
+        ),
+      )),
+    );
+  }
+
+  scPlaceholder() {
+    const h = this.h;
+    const id = this.state.active;
+    const it = this.findItem(id) || { label:id, icon:'apps' };
+    const desc = this.DESC()[id] || '';
+    const nav = this.navFor(this.state.sku);
+    const skuNote = {
+      d:'Discovery module only — enforcement and Gateway policy are hidden.',
+      g:'Gateway module only — discovery and posture features are hidden.',
+      i:'Discovery + Gateway — the full agentic security suite is active.',
+    }[this.state.sku];
+    return h('div', null,
+      this.pageHead(it.label, desc),
+      this.section(h('div', null,
+        h('div', { style:{ display:'inline-flex', alignItems:'center', gap:'8px', padding:'7px 13px', borderRadius:'999px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', marginBottom:'20px' } },
+          h('iconify-icon', { icon:'fluent:info-24-filled', style:{ fontSize:'16px', color:'var(--main-rsa-blue)' } }),
+          h('span', { style:{ fontSize:'12.5px', fontWeight:500, color:'var(--secondary-700)' } }, skuNote)),
+        this.card(h('div', { style:{ minHeight:'300px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'14px', textAlign:'center', padding:'44px', border:'1.5px dashed var(--line-strong)', background:'transparent', boxShadow:'none' } },
+          h('div', { style:{ width:'64px', height:'64px', borderRadius:'16px', background:'var(--surface-2)', border:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'center' } },
+            h('iconify-icon', { icon:'fluent:'+it.icon+'-24-regular', style:{ fontSize:'30px', color:'var(--main-rsa-blue)' } })),
+          this.pill('Coming soon', 'info'),
+          h('div', { style:{ fontSize:'15px', fontWeight:600, color:'var(--ink-700)', maxWidth:'440px' } }, it.label+' isn\u2019t built out in this shell yet.'),
+          h('div', { style:{ fontSize:'13px', color:'var(--ink-500)', maxWidth:'420px', lineHeight:1.55 } }, 'This destination is here to validate the navigation structure. Content will be designed once the IA is agreed.'),
+        ), { border:'none', boxShadow:'none', background:'transparent' }),
+      )),
+    );
+  }
+
+  // ── MCP servers (Gateway registration & management) ─────────────────────
+  mcpData() {
+    return [
+      { id:'jira', name:'Jira MCP', ns:'jira', tools:12, status:'active', transport:'Streamable HTTP', refreshed:'5 min ago', issue:false, risk:'High' },
+      { id:'github', name:'GitHub MCP', ns:'github', tools:18, status:'active', transport:'SSE', refreshed:'5 min ago', issue:false, risk:'High' },
+      { id:'confluence', name:'Confluence MCP', ns:'confluence', tools:8, status:'active', transport:'Streamable HTTP', refreshed:'1 hour ago', issue:false, risk:'Medium' },
+      { id:'slack', name:'Slack MCP', ns:'slack', tools:5, status:'active', transport:'Streamable HTTP', refreshed:'2 hours ago', issue:true, risk:'Medium' },
+      { id:'salesforce', name:'Salesforce MCP', ns:'salesforce', tools:4, status:'active', transport:'Streamable HTTP', refreshed:'1 day ago', issue:false, risk:'Medium' },
+      { id:'legacydb', name:'Legacy DB MCP', ns:'legacydb', tools:0, status:'disabled', transport:'Streamable HTTP', refreshed:'3 days ago', issue:false, risk:'Low' },
+    ];
+  }
+  statusBadge(s) {
+    const map = { active:['Active','success'], disabled:['Disabled','neutral'], discovering:['Discovering','info'] };
+    const [label, kind] = map[s] || ['—','neutral'];
+    return this.pill(label, kind);
+  }
+  nsBadge(ns) { return this.h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', padding:'2px 8px', borderRadius:'var(--radius-sm)', background:'var(--surface-3)', color:'var(--ink-700)' } }, ns); }
+
+  sc_mcp() {
+    const h = this.h, servers = this.mcpData();
+    const total = servers.length;
+    const active = servers.filter(s => s.status==='active').length;
+    const disabledN = servers.filter(s => s.status==='disabled').length;
+    const totalTools = servers.reduce((a,s)=>a+s.tools,0);
+    const issues = servers.filter(s => s.issue).length;
+
+    const stat = (icon, tone, val, label, sub) => h('div', { style:{ flex:1, display:'flex', gap:'14px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ width:'40px', height:'40px', flexShrink:0, borderRadius:'var(--radius-md)', background:tone.bg, color:tone.fg, display:'flex', alignItems:'center', justifyContent:'center' } }, h('iconify-icon', { icon, style:{ fontSize:'21px' } })),
+      h('div', null,
+        h('div', { style:{ fontSize:'26px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1.1 } }, val),
+        h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-700)' } }, label),
+        h('div', { style:{ fontSize:'11px', color:'var(--ink-500)', marginTop:'2px' } }, sub)));
+
+    const cardIds = ['jira','github','slack','legacydb'];
+    const serverCard = (s) => { const disabled = s.status==='disabled'; return h('div', { key:s.id, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px', opacity: disabled?0.72:1 } },
+      h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'10px', marginBottom:'12px' } },
+        h('div', null, h('div', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, s.name), h('div', { style:{ marginTop:'4px' } }, this.nsBadge(s.ns)))),
+      h('div', { style:{ display:'flex', flexDirection:'column', gap:'7px', paddingBottom:'12px', borderBottom:'1px solid var(--line)' } },
+        h('div', { style:{ display:'flex', justifyContent:'space-between', fontSize:'12.5px' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'Transport'), h('span', { style:{ color:'var(--ink-900)', fontWeight:500 } }, s.transport)),
+        h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'center', fontSize:'12.5px' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'Status'), this.statusBadge(s.status)),
+        h('div', { style:{ display:'flex', justifyContent:'space-between', fontSize:'12.5px' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'Tools'), h('span', { style:{ color:'var(--ink-900)' } }, h('b', null, s.tools), ' '+(s.tools===1?'tool':'tools'))),
+        s.issue ? h('div', { style:{ display:'flex', alignItems:'center', gap:'6px', fontSize:'11.5px', color:'var(--warning-800)' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'15px' } }), 'Backend unreachable on last check') : null),
+      h('div', { style:{ display:'flex', gap:'8px', marginTop:'12px' } },
+        disabled
+          ? this.btn('Re-enable', { icon:'fluent:power-24-regular' })
+          : this.btn('Refresh tools', { icon:'fluent:arrow-sync-24-regular' }),
+        this.btn('View mapping', { icon:'fluent:organization-24-regular', onClick:()=>this.setState({ mcpDetail:s.id }) }))); };
+
+    return h('div', { style:{ position:'relative' } },
+      this.pageHead('MCP server registration', 'Register backend MCP servers and make their tools available to agents.', [
+        this.btn('Register MCP server', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        stat('fluent:server-24-regular', { bg:'var(--informational-50)', fg:'var(--main-rsa-blue)' }, total, 'Total MCP servers', active+' active · '+disabledN+' disabled'),
+        stat('fluent:grid-24-regular', { bg:'var(--status-success-bg)', fg:'var(--success)' }, totalTools, 'Total tools available', 'across '+active+' active servers'),
+        stat('fluent:warning-24-regular', { bg:'var(--status-warning-bg)', fg:'var(--warning-800)' }, issues, 'Servers with issues', 'backend unreachable'),
+      )),
+      this.section(h('div', null,
+        h('div', { style:{ fontSize:'12px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'10px' } }, 'Server → tools mapping'),
+        this.card(h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'720px' } },
+          h('thead', null, h('tr', null, this.th('Server name','26%'), this.th('Namespace'), this.th('Tool count'), this.th('Status'), this.th('Last refreshed'))),
+          h('tbody', null, servers.map(s => h('tr', { key:s.id, onClick:()=>this.setState({ mcpDetail:s.id }), style:{ cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)' } },
+            this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, s.name)),
+            this.td(this.nsBadge(s.ns)),
+            this.td(h('span', null, h('b', { style:{ color: s.tools===0?'var(--ink-300)':'var(--ink-900)' } }, s.tools), h('span', { style:{ color:'var(--ink-500)', fontSize:'12px' } }, ' tools'))),
+            this.td(this.statusBadge(s.status)),
+            this.td(h('span', { style:{ color:'var(--ink-500)' } }, s.refreshed))))))), { overflow:'hidden' }))),
+      this.section(h('div', null,
+        h('div', { style:{ fontSize:'12px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'12px' } }, 'Registered servers'),
+        h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap:'16px' } }, cardIds.map(id => serverCard(servers.find(s=>s.id===id)))))),
+      this.state.mcpDetail ? this.mcpDetailPanel() : null,
+    );
+  }
+
+  mcpDetailPanel() {
+    const h = this.h;
+    const s = this.mcpData().find(x => x.id === this.state.mcpDetail);
+    if (!s) return null;
+    const close = () => this.setState({ mcpDetail:null });
+    const highRisk = Math.max(1, Math.round(s.tools*0.2));
+    const tab = this.state.mcpTab || 'evidence';
+    const tabBtn = (id, label) => h('button', { onClick:()=>this.setState({ mcpTab:id }), style:{ border:0, borderBottom:'2px solid '+(tab===id?'var(--main-rsa-red)':'transparent'), background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, color: tab===id?'var(--ink-900)':'var(--ink-500)', padding:'0 2px 10px', marginBottom:'-1px' } }, label);
+    const tile = (v, k, amber) => h('div', { style:{ flex:1, background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'12px 14px' } },
+      h('div', { style:{ fontSize:'22px', fontWeight:800, color: amber?'var(--warning-800)':'var(--ink-900)' } }, v),
+      h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, k));
+    const sig = (icon, k, v) => h('div', { style:{ display:'flex', gap:'11px', padding:'10px 0', borderTop:'1px solid var(--line)' } },
+      h('iconify-icon', { icon, style:{ fontSize:'18px', color:'var(--ink-500)', flexShrink:0, marginTop:'1px' } }),
+      h('div', null, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.04em', color:'var(--ink-500)' } }, k), h('div', { style:{ fontSize:'13px', color:'var(--ink-900)', marginTop:'2px' } }, v)));
+    const evidence = h('div', null,
+      h('div', { style:{ display:'flex', gap:'10px', marginBottom:'18px' } }, tile(s.tools,'Tools exposed'), tile(highRisk,'High-risk tools', true), tile(1,'Consuming identities'), tile(2,'Backend connections')),
+      h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'2px' } }, 'Signals'),
+      sig('fluent:people-24-regular','Consumed by','Sarah Lee · AI agent'),
+      sig('fluent:key-24-regular','Credential connections','AWS Role (Trust), '+s.name.split(' ')[0]+' Connection (OAuth)'),
+      sig('fluent:pulse-24-regular','Transport', s.transport),
+      sig('fluent:lock-closed-24-regular','Sensitivity','Sensitive — touches customer data'),
+      h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', margin:'18px 0 8px' } }, 'Recent activity'),
+      [['4 min ago','Tool list refreshed — '+s.tools+' tools re-fetched from the '+s.ns+' backend.'],['2 hours ago','Sarah Lee invoked a write tool — granted via a scoped OAuth grant.'],['Yesterday','AI-suggested risk tiers applied to 3 high-risk tools.']].map((a,i)=>
+        h('div', { key:i, style:{ display:'flex', gap:'11px', padding:'7px 0' } }, h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', background:'var(--main-rsa-blue)', flexShrink:0, marginTop:'5px' } }), h('div', null, h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, a[0]), h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } }, a[1])))));
+    const mapNode = (icon, title, sub, chip) => h('div', { style:{ display:'flex', gap:'11px', alignItems:'center', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'11px 13px' } },
+      h('div', { style:{ width:'32px', height:'32px', flexShrink:0, borderRadius:'8px', background:'var(--surface-2)', border:'1px solid var(--line)', display:'grid', placeItems:'center', color:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon, style:{ fontSize:'18px' } })),
+      h('div', { style:{ minWidth:0, flex:1 } }, h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, title), sub?h('div', { style:{ fontSize:'11px', color:'var(--ink-500)', fontFamily: chip?'var(--font-mono, monospace)':'inherit' } }, sub):null));
+    const arrow = () => h('div', { style:{ display:'flex', justifyContent:'center', color:'var(--ink-300)', padding:'2px 0' } }, h('iconify-icon', { icon:'fluent:arrow-down-24-regular', style:{ fontSize:'18px' } }));
+    const mapping = h('div', { style:{ display:'flex', flexDirection:'column', gap:'2px' } },
+      h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px' } }, mapNode('fluent:grid-24-regular','Claude Desktop','10.4.22.18 · stdio client'), mapNode('fluent:grid-24-regular','Cursor IDE','10.4.22.51 · SSE client')),
+      arrow(),
+      mapNode('fluent:server-24-regular', s.ns+'_mcp', 'MCP server · consumed by Sarah Lee (AI agent)'),
+      arrow(),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', justifyContent:'center', padding:'8px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', borderRadius:'var(--radius-md)', fontSize:'12.5px', fontWeight:600, color:'var(--secondary-700)' } }, h('iconify-icon', { icon:'fluent:checkmark-circle-24-filled', style:{ fontSize:'17px', color:'var(--main-rsa-blue)' } }), 'MCP Gateway decision point'),
+      arrow(),
+      h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px' } }, mapNode('fluent:key-24-regular','AWS Role','s3:*', true), mapNode('fluent:branch-24-regular', s.name.split(' ')[0]+' Connection','scoped OAuth grant')));
+
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:40 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'480px', background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.14)', zIndex:41, display:'flex', flexDirection:'column' } },
+        h('div', { style:{ padding:'20px 24px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+          h('div', { style:{ display:'flex', gap:'12px', minWidth:0 } },
+            h('div', { style:{ width:'38px', height:'38px', flexShrink:0, borderRadius:'var(--radius-md)', background:'var(--surface-2)', border:'1px solid var(--line)', display:'grid', placeItems:'center', color:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon:'fluent:server-24-regular', style:{ fontSize:'21px' } })),
+            h('div', { style:{ minWidth:0 } },
+              h('div', { style:{ display:'flex', alignItems:'center', gap:'8px' } }, h('span', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)' } }, s.name), this.pill(s.risk, s.risk==='High'?'orange':s.risk==='Medium'?'warning':'neutral')),
+              h('div', { style:{ fontSize:'12px', color:'var(--ink-500)', marginTop:'2px' } }, 'MCP server · '+s.ns+'_mcp'))),
+          h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+        h('div', { style:{ display:'flex', gap:'22px', padding:'0 24px', borderBottom:'1px solid var(--line)' } }, tabBtn('evidence','Evidence'), tabBtn('mapping','Mapping')),
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'20px 24px' } }, tab==='mapping' ? mapping : evidence),
+        h('div', { style:{ padding:'14px 24px', borderTop:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'10px' } },
+          h('button', { onClick:close, style:{ border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, color:'var(--ink-500)' } }, 'Disable at gateway'),
+          h('div', { style:{ display:'flex', gap:'8px' } }, this.btn('Refresh tools', { icon:'fluent:arrow-sync-24-regular' }), this.btn('Edit server', { primary:true, icon:'fluent:edit-24-regular' })))));
+  }
+
+  // ══ Gateway Overview (CA-0) ═════════════════════════════════════════════
+  sc_overview() {
+    const h = this.h;
+    const gw = { name:'Production', env:'PROD', region:'us-east-1', url:'gw-prod.acme.rsa.com', agents:12, aActive:10, aQuar:1, aDecom:1, sessions:4, toolCalls:1247, violations:6, servers:6 };
+    const stat = (icon, tone, val, label, sub, subCls) => h('div', { style:{ flex:1, background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', marginBottom:'8px' } }, h('div', { style:{ width:'30px', height:'30px', borderRadius:'8px', background:tone.bg, color:tone.fg, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon, style:{ fontSize:'17px' } })), h('span', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, label)),
+      h('div', { style:{ fontSize:'28px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)' } }, val),
+      h('div', { style:{ fontSize:'11.5px', color: subCls||'var(--ink-500)', marginTop:'2px' } }, sub));
+    const hourly = [20,14,11,9,8,12,22,48,86,132,198,176,120,92,64,41,58,74,80,70,56,44,33,26];
+    const maxH = Math.max(...hourly);
+    const areaW=520, areaH=120;
+    const pts = hourly.map((v,i)=>[(i/(hourly.length-1))*areaW, areaH-(v/maxH)*(areaH-8)]);
+    const path = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    const areaChart = h('svg', { viewBox:'0 0 '+areaW+' '+areaH, style:{ width:'100%', height:'auto', display:'block' } },
+      h('path', { d:path+' L'+areaW+' '+areaH+' L0 '+areaH+' Z', fill:'var(--informational-50)' }),
+      h('path', { d:path, fill:'none', stroke:'var(--main-rsa-blue)', strokeWidth:2 }));
+    const viol = [['Scope Gate',6,'var(--danger)'],['Tool Permission',4,'#B4471F'],['Rate Limit',3,'var(--warning)'],['Agent',2,'var(--ink-500)'],['Time',3,'var(--line-strong)']];
+    const maxV = Math.max(...viol.map(v=>v[1]));
+    const barChart = h('div', { style:{ display:'flex', alignItems:'flex-end', gap:'14px', height:'130px', padding:'8px 4px 0' } },
+      viol.map((v,i)=>h('div', { key:i, style:{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', height:'100%', justifyContent:'flex-end' } },
+        h('div', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-900)' } }, v[1]),
+        h('div', { style:{ width:'100%', maxWidth:'42px', height:(v[1]/maxV*90)+'px', background:v[2], borderRadius:'4px 4px 0 0' } }),
+        h('div', { style:{ fontSize:'10.5px', color:'var(--ink-500)', textAlign:'center' } }, v[0]))));
+    const anomalies = [['data-exporter','Volume Spike','3× baseline','14:28 UTC today'],['legacy-agent','Behavioral Deviation','new tool pattern','09:14 UTC today']];
+    return h('div', null,
+      this.pageHead(gw.name+' — Overview', 'Health for the '+gw.name+' gateway — agents, sessions, activity and anomalies. This gateway has its own agent and MCP registries.', [
+        this.btn('View fleet', { icon:'fluent:organization-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'8px 14px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-sm)', marginBottom:'2px' } },
+        h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', background:'var(--success)' } }),
+        h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, gw.name),
+        this.pill(gw.env, 'info'),
+        h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', fontFamily:'var(--font-mono, monospace)' } }, gw.url+' · '+gw.region),
+        this.pill('Policy baseline', 'neutral')), { paddingBottom:'12px' }),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        stat('fluent:bot-24-regular', { bg:'var(--informational-50)', fg:'var(--main-rsa-blue)' }, gw.agents, 'Total agents', gw.aActive+' active · '+gw.aQuar+' quarantined · '+gw.aDecom+' decommissioned'),
+        stat('fluent:pulse-24-regular', { bg:'var(--status-success-bg)', fg:'var(--success)' }, gw.sessions, 'Active sessions', 'live on '+gw.name),
+        stat('fluent:data-bar-vertical-24-regular', { bg:'#EFE9FB', fg:'#6B46C1' }, gw.toolCalls.toLocaleString(), 'Tool calls today', '↑ 18% vs yesterday', 'var(--success)'),
+        stat('fluent:warning-24-regular', { bg:'var(--status-warning-bg)', fg:'var(--warning-800)' }, gw.violations, 'Policy violations today', 'enforced by this gateway'),
+      )),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'1.3fr 1fr', gap:'16px' } },
+        this.card(h('div', { style:{ padding:'18px 20px' } }, h('div', { style:{ display:'flex', justifyContent:'space-between', marginBottom:'12px' } }, h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Tool call volume'), h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, 'Last 24 hours')), areaChart)),
+        this.card(h('div', { style:{ padding:'18px 20px' } }, h('div', { style:{ display:'flex', justifyContent:'space-between', marginBottom:'6px' } }, h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Policy violations by type'), h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, 'Last 7 days')), barChart)),
+      )),
+      this.section(this.card(h('div', null,
+        h('div', { style:{ padding:'16px 20px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'9px' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'19px', color:'var(--warning-800)' } }), h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Active anomaly flags'), this.pill(anomalies.length+' flagged', 'warning')),
+        h('table', { style:{ width:'100%', borderCollapse:'collapse' } },
+          h('thead', null, h('tr', null, this.th('Agent name'), this.th('Anomaly type'), this.th('Detected at'), this.th('Actions'))),
+          h('tbody', null, anomalies.map((a,i)=>h('tr', { key:i },
+            this.td(h('span', { style:{ fontWeight:600, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)', fontSize:'12.5px' } }, a[0])),
+            this.td(h('span', null, h('b', { style:{ color:'var(--ink-900)' } }, a[1]), h('span', { style:{ color:'var(--ink-500)' } }, ' ('+a[2]+')'))),
+            this.td(h('span', { style:{ color:'var(--ink-500)' } }, a[3])),
+            this.td(h('div', { style:{ display:'flex', gap:'8px' } }, this.btn('Quarantine', { icon:'fluent:shield-24-regular' })))))))))),
+    );
+  }
+
+  // ══ Roles & scopes (CA-3) ═══════════════════════════════════════════════
+  rolesModel() {
+    if (this._roles) return this._roles;
+    const roles = [
+      { id:'finance-role', desc:'Finance team access to billing and invoicing tools', agents:1 },
+      { id:'dev-role', desc:'Standard developer access to code and project tools', agents:3 },
+      { id:'analyst-role', desc:'Read and reporting access for data analysts', agents:1 },
+      { id:'hr-role', desc:'HR operations access for onboarding workflows', agents:1 },
+      { id:'ops-role', desc:'Platform operations: incident, infra and approvals', agents:2 },
+      { id:'read-only-role', desc:'View-only access across all connected tools', agents:0 },
+    ];
+    const servers = [
+      { id:'jira', name:'Jira', desc:'Issue tracking & project management', scopes:[['jira:browse','read','Browse projects and view issues'],['jira:comment','write','Add comments to issues'],['jira:write','write','Create and edit issues'],['jira:transition','write','Move issues across workflow states'],['jira:delete','admin','Delete issues and projects'],['jira:admin','admin','Manage project configuration']] },
+      { id:'github', name:'GitHub', desc:'Source control & CI', scopes:[['github:repo:read','read','Read repository contents'],['github:repo:write','write','Push commits and branches'],['github:pr:write','write','Open and review pull requests'],['github:actions','write','Trigger and manage Actions workflows'],['github:admin','admin','Manage repo settings and access']] },
+      { id:'confluence', name:'Confluence', desc:'Knowledge base & docs', scopes:[['confluence:read','read','View spaces and pages'],['confluence:write','write','Create and edit pages'],['confluence:export','write','Export spaces and attachments'],['confluence:admin','admin','Manage space permissions']] },
+      { id:'slack', name:'Slack', desc:'Messaging & notifications', scopes:[['slack:read','read','Read channel messages'],['slack:send','write','Send messages and DMs'],['slack:admin','admin','Manage channels and workspace']] },
+    ];
+    const matrix = {
+      'finance-role':['jira:browse','jira:write','confluence:read'],
+      'dev-role':['jira:browse','jira:write','jira:transition','github:repo:read','github:repo:write','github:pr:write','confluence:read'],
+      'analyst-role':['jira:browse','confluence:read','confluence:write'],
+      'hr-role':['jira:browse','slack:send'],
+      'ops-role':['github:actions','slack:read','slack:send'],
+      'read-only-role':['jira:browse','github:repo:read','confluence:read','slack:read'],
+    };
+    this._roles = { roles, servers, matrix, total: servers.reduce((n,s)=>n+s.scopes.length,0) };
+    return this._roles;
+  }
+  scopeKindPill(k) { return this.pill({ read:'Read', write:'Write', admin:'Admin' }[k], k==='admin'?'danger':k==='write'?'warning':'neutral'); }
+  sc_roles() {
+    const h = this.h, m = this.rolesModel();
+    const selId = this.state.rolesSel || 'dev-role';
+    const role = m.roles.find(r => r.id === selId);
+    const grantOverrides = this.state.roleGrants || {};
+    const granted = new Set(grantOverrides[selId] || m.matrix[selId] || []);
+    const toggle = (sid) => { const cur = new Set(grantOverrides[selId] || m.matrix[selId] || []); cur.has(sid)?cur.delete(sid):cur.add(sid); this.setState({ roleGrants: { ...grantOverrides, [selId]: [...cur] } }); };
+    const rail = h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', overflow:'hidden' } },
+      h('div', { style:{ padding:'14px 16px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between' } }, h('span', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, 'Roles'), this.pill(String(m.roles.length),'neutral')),
+      m.roles.map(r => { const n = (grantOverrides[r.id] || m.matrix[r.id] || []).length; return h('div', { key:r.id, onClick:()=>this.setState({ rolesSel:r.id }), style:{ padding:'11px 16px', borderTop:'1px solid var(--line)', cursor:'pointer', background: r.id===selId?'var(--surface-3)':'transparent', borderLeft: r.id===selId?'3px solid var(--main-rsa-blue)':'3px solid transparent' } },
+        h('div', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)' } }, r.id),
+        h('div', { style:{ fontSize:'11px', color:'var(--ink-500)', marginTop:'2px' } }, n+' scope'+(n!==1?'s':'')+' · '+r.agents+' agent'+(r.agents!==1?'s':''))); }));
+    const scopeRow = (s) => { const on = granted.has(s[0]); return h('div', { key:s[0], onClick:()=>toggle(s[0]), style:{ display:'flex', alignItems:'center', gap:'11px', padding:'9px 14px', borderTop:'1px solid var(--line)', cursor:'pointer', background: on?'var(--status-success-bg)':'transparent' } },
+      h('span', { style:{ width:'18px', height:'18px', borderRadius:'5px', border:'1.5px solid '+(on?'var(--success)':'var(--line-strong)'), background: on?'var(--success)':'transparent', color:'#fff', display:'grid', placeItems:'center', flexShrink:0 } }, on?h('iconify-icon', { icon:'heroicons:check', style:{ fontSize:'13px' } }):null),
+      h('span', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)', minWidth:'150px' } }, s[1]),
+      h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', flex:1 } }, s[2]),
+      this.scopeKindPill(s[1] ? s[1].__k : null) || this.scopeKindPill(s[2] ? null : null)); };
+    // build server groups
+    const groups = m.servers.map(srv => { const gh = srv.scopes.filter(sc => granted.has(sc[0])).length; return h('div', { key:srv.id, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', overflow:'hidden', marginBottom:'12px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'11px', padding:'13px 16px', borderBottom:'1px solid var(--line)' } },
+        h('div', { style:{ width:'30px', height:'30px', borderRadius:'8px', background:'var(--surface-2)', border:'1px solid var(--line)', display:'grid', placeItems:'center', color:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon:'fluent:server-24-regular', style:{ fontSize:'17px' } })),
+        h('div', { style:{ flex:1 } }, h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, srv.name), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, srv.desc)),
+        h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, h('b', { style:{ color:'var(--ink-900)' } }, gh), '/'+srv.scopes.length)),
+      srv.scopes.map(sc => { const on = granted.has(sc[0]); return h('div', { key:sc[0], onClick:()=>toggle(sc[0]), style:{ display:'flex', alignItems:'center', gap:'11px', padding:'9px 14px', borderTop:'1px solid var(--line)', cursor:'pointer', background: on?'var(--status-success-bg)':'transparent' } },
+        h('span', { style:{ width:'18px', height:'18px', borderRadius:'5px', border:'1.5px solid '+(on?'var(--success)':'var(--line-strong)'), background: on?'var(--success)':'transparent', color:'#fff', display:'grid', placeItems:'center', flexShrink:0 } }, on?h('iconify-icon', { icon:'heroicons:check', style:{ fontSize:'13px' } }):null),
+        h('span', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)', minWidth:'160px' } }, sc[0]),
+        h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', flex:1 } }, sc[2]),
+        this.scopeKindPill(sc[1])); })); });
+    return h('div', null,
+      this.pageHead('Roles and scopes', 'Grant backend scopes per role, grouped by MCP server. Each toggle takes effect on the next tool call.', [
+        this.btn('New role', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'260px 1fr', gap:'16px', alignItems:'start' } },
+        rail,
+        h('div', null,
+          this.card(h('div', { style:{ padding:'16px 20px' } },
+            h('div', { style:{ fontSize:'15px', fontWeight:800, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)' } }, role.id),
+            h('div', { style:{ fontSize:'12.5px', color:'var(--ink-500)', marginTop:'3px' } }, role.desc),
+            h('div', { style:{ display:'flex', gap:'18px', marginTop:'10px', fontSize:'12.5px', color:'var(--ink-500)' } },
+              h('span', null, h('b', { style:{ color:'var(--ink-900)' } }, granted.size), ' of '+m.total+' scopes'),
+              h('span', null, h('b', { style:{ color:'var(--ink-900)' } }, m.servers.filter(s=>s.scopes.some(sc=>granted.has(sc[0]))).length), ' of '+m.servers.length+' servers'),
+              h('span', null, h('b', { style:{ color:'var(--ink-900)' } }, role.agents), ' agent'+(role.agents!==1?'s':'')))), { extra:1 }),
+          h('div', { style:{ height:'12px' } }),
+          groups))),
+    );
+  }
+
+  // ══ Policy rules (CA-4) ═════════════════════════════════════════════════
+  sc_policyRules() {
+    const h = this.h;
+    const RT = { scope:['Scope Gate','info'], tool:['Tool Permission','neutral'], agent:['Agent Restriction','warning'], group:['Group Membership','neutral'], rate:['Rate Limit','neutral'], time:['Time Window','neutral'] };
+    const rules = [
+      { type:'scope', cond:'Requires <code>jira:write</code> for all <code>jira__</code> tools', action:'deny', active:true },
+      { type:'tool', cond:'Blocks <code>jira__delete_issue</code> for all agents', action:'deny', active:true },
+      { type:'agent', cond:'<code>legacy-agent</code> blocked from <code>github__</code> tools', action:'deny', active:true, conflict:true },
+      { type:'group', cond:'Only <code>hr-group</code> can call <code>slack__send_dm</code>', action:'deny', active:true },
+      { type:'rate', cond:'<code>billing-agent</code>: max 100 calls/min on <code>jira__</code>', action:'deny', active:false },
+      { type:'time', cond:'All agents: no tool calls outside 08:00–20:00 UTC', action:'deny', active:true },
+    ];
+    const cond = (html) => h('span', { style:{ fontSize:'12.5px', color:'var(--ink-700)' }, dangerouslySetInnerHTML:{ __html: html.replace(/<code>/g,'<code style="font-family:var(--font-mono,monospace);font-size:11.5px;background:var(--surface-3);padding:1px 5px;border-radius:4px;color:var(--ink-900)">') } });
+    return h('div', null,
+      this.pageHead('Policy rules', 'Rules evaluate top-down on every tool call — the first match wins. Drag to reorder priority.', [
+        this.btn('New rule', { primary:true, icon:'fluent:add-24-regular' }),
+      ]),
+      this.section(this.card(h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'760px' } },
+        h('thead', null, h('tr', null, this.th('Priority','80px'), this.th('Rule type'), this.th('Condition'), this.th('Action'), this.th('Status'))),
+        h('tbody', null, rules.map((r,i)=>h('tr', { key:i },
+          this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } }, h('iconify-icon', { icon:'fluent:re-order-dots-vertical-24-regular', style:{ fontSize:'16px', color:'var(--ink-300)' } }), h('b', { style:{ color:'var(--ink-900)' } }, i+1))),
+          this.td(this.pill(RT[r.type][0], RT[r.type][1])),
+          this.td(h('span', null, cond(r.cond), r.conflict ? h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'4px', marginLeft:'8px', fontSize:'11px', color:'var(--warning-800)' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'14px' } }), 'priority conflict') : null)),
+          this.td(this.pill(r.action, 'danger')),
+          this.td(this.pill(r.active?'Active':'Inactive', r.active?'success':'neutral'))))))), { overflow:'hidden' })),
+    );
+  }
+
+  // ══ HITL queue (CA-6) ═══════════════════════════════════════════════════
+  hitlData() {
+    return {
+      pending:[
+        { id:'p1', agent:'data-exporter', owner:'S. Patel', tool:'confluence__export_all_pages', risk:'critical', chan:'CIBA', chanNote:"Push sent to S. Patel's device", secs:'00:47', depth:2, urgent:true },
+        { id:'p2', agent:'billing-agent', owner:'J. Smith', tool:'jira__bulk_delete', risk:'high', chan:'HMAC-URL', chanNote:'Link sent via Slack', secs:'01:43', depth:1 },
+        { id:'p3', agent:'onboarding-bot', owner:'J. Smith', tool:'slack__send_dm', risk:'medium', chan:'Inline', chanNote:'Waiting for agent response', secs:'01:58', depth:1 },
+      ],
+      history:[
+        ['jira__delete_issue','billing-agent','HMAC-URL','approved','J. Smith','2h ago','38s'],
+        ['github__delete_repo','pr-reviewer','CIBA','denied','M. Lee','4h ago','12s'],
+        ['confluence__publish','data-exporter','CIBA','approved','S. Patel','Yesterday','67s'],
+        ['slack__send_dm','onboarding-bot','Inline','expired','—','Yesterday','120s timeout'],
+        ['jira__bulk_delete','billing-agent','HMAC-URL','denied','J. Smith','2 days ago','55s'],
+      ],
+    };
+  }
+  sc_hitl() {
+    const h = this.h, d = this.hitlData();
+    const riskKind = (r) => r==='critical'?'danger':r==='high'?'orange':'warning';
+    const pcard = (p) => h('div', { key:p.id, style:{ background:'var(--surface)', border:'1px solid '+(p.urgent?'var(--status-danger-border)':'var(--line)'), borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'14px 16px', marginBottom:'12px' } },
+      h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'10px' } },
+        h('div', null, h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)' } }, p.agent), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Owner: '+p.owner)),
+        this.pill(p.risk[0].toUpperCase()+p.risk.slice(1), riskKind(p.risk))),
+      h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)', margin:'10px 0 8px' } }, p.tool),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap', marginBottom:'12px' } }, this.pill(p.chan,'info'), h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, p.chanNote), h('span', { style:{ fontSize:'11px', color:'var(--ink-500)', marginLeft:'auto' } }, 'Depth: '+p.depth)),
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', paddingTop:'12px', borderTop:'1px solid var(--line)' } },
+        h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:'12px', fontWeight:600, color: p.urgent?'var(--danger)':'var(--ink-700)' } }, h('iconify-icon', { icon:'fluent:clock-24-regular', style:{ fontSize:'15px' } }), p.secs+' remaining'),
+        this.btn('Review', { primary:true, onClick:()=>this.setState({ hitlReview:p.id }) })));
+    const hdec = (dc) => this.pill(dc, dc==='approved'?'success':dc==='denied'?'danger':'neutral');
+    return h('div', { style:{ position:'relative' } },
+      this.pageHead('HITL queue', 'Review high-risk tool calls awaiting human approval. Live SSE stream.'),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'380px 1fr', gap:'16px', alignItems:'start' } },
+        h('div', null,
+          h('div', { style:{ display:'flex', alignItems:'center', gap:'9px', marginBottom:'12px' } }, h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Pending approvals'), this.pill(String(d.pending.length),'danger')),
+          h('div', { style:{ display:'flex', gap:'10px', marginBottom:'14px', flexWrap:'wrap' } }, this.pill('CIBA Push','success'), this.pill('HMAC-URL','success'), this.pill('Inline · off','neutral')),
+          d.pending.map(pcard)),
+        this.card(h('div', null,
+          h('div', { style:{ padding:'16px 20px', borderBottom:'1px solid var(--line)', fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, 'Approval history'),
+          h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'640px' } },
+            h('thead', null, h('tr', null, this.th('Tool'), this.th('Agent'), this.th('Channel'), this.th('Decision'), this.th('Approver'), this.th('Decided'), this.th('Latency'))),
+            h('tbody', null, d.history.map((r,i)=>h('tr', { key:i },
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-900)' } }, r[0])),
+              this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-500)' } }, r[1])),
+              this.td(r[2]), this.td(hdec(r[3])), this.td(r[4]),
+              this.td(h('span', { style:{ color:'var(--ink-500)', whiteSpace:'nowrap' } }, r[5])),
+              this.td(h('span', { style:{ color:'var(--ink-500)' } }, r[6])))))))), { overflow:'hidden' }),
+      )),
+      this.state.hitlReview ? this.hitlModal() : null,
+    );
+  }
+  hitlModal() {
+    const h = this.h;
+    const p = this.hitlData().pending.find(x => x.id === this.state.hitlReview);
+    if (!p) return null;
+    const close = () => this.setState({ hitlReview:null });
+    const kv = (k, v, mono) => h('div', { style:{ display:'flex', gap:'12px', padding:'8px 0' } }, h('span', { style:{ width:'90px', flexShrink:0, fontSize:'12px', color:'var(--ink-500)' } }, k), h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontFamily: mono?'var(--font-mono, monospace)':'inherit' } }, v));
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:40 } }),
+      h('div', { style:{ position:'fixed', top:'50%', left:'50%', transform:'translate(-50%,-50%)', width:'460px', maxWidth:'92vw', maxHeight:'88vh', overflowY:'auto', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'0 20px 60px rgba(0,0,0,.22)', zIndex:41 } },
+        h('div', { style:{ padding:'18px 22px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
+          h('span', { style:{ fontSize:'15px', fontWeight:800, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)' } }, p.tool),
+          this.pill(p.risk[0].toUpperCase()+p.risk.slice(1), p.risk==='critical'?'danger':p.risk==='high'?'orange':'warning')),
+        h('div', { style:{ padding:'16px 22px' } },
+          kv('Agent', p.agent, true), kv('Owner', p.owner),
+          h('div', { style:{ display:'flex', gap:'9px', alignItems:'flex-start', padding:'11px 13px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', borderRadius:'var(--radius-md)', margin:'8px 0' } }, h('iconify-icon', { icon:'fluent:info-24-filled', style:{ fontSize:'16px', color:'var(--main-rsa-blue)', flexShrink:0 } }), h('span', { style:{ fontSize:'12px', color:'var(--secondary-700)' } }, 'CIBA push sent to '+p.owner+"'s enrolled mobile device via Acme IdP.")),
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', margin:'12px 0 6px' } }, 'Parameter summary'),
+          h('div', { style:{ background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'10px 13px', fontFamily:'var(--font-mono, monospace)', fontSize:'12px' } },
+            h('div', { style:{ display:'flex', justifyContent:'space-between', padding:'2px 0' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'space_key'), h('span', { style:{ color:'var(--ink-900)' } }, '"ENGINEERING"')),
+            h('div', { style:{ display:'flex', justifyContent:'space-between', padding:'2px 0' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'include_attachments'), h('span', { style:{ color:'var(--ink-900)' } }, 'true')),
+            h('div', { style:{ display:'flex', justifyContent:'space-between', padding:'2px 0' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'export_format'), h('span', { style:{ color:'var(--danger)' } }, '[REDACTED]'))),
+          h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginTop:'14px', padding:'12px 14px', background:'var(--surface-2)', borderRadius:'var(--radius-md)' } }, h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, 'Time remaining'), h('span', { style:{ fontSize:'18px', fontWeight:800, color:'var(--ink-900)', fontFamily:'var(--font-mono, monospace)' } }, p.secs))),
+        h('div', { style:{ padding:'14px 22px', borderTop:'1px solid var(--line)', display:'flex', gap:'10px' } },
+          this.btn('Approve', { primary:true, icon:'fluent:checkmark-24-regular', onClick:close }),
+          this.btn('Deny', { icon:'fluent:dismiss-24-regular', onClick:close }))));
+  }
+
+  // ══ Sessions (CA — Activity) ════════════════════════════════════════════
+  sessData() {
+    return [
+      { id:'sess_8f3a2c', label:'jira · create_issue',      agent:'billing-agent',  deleg:'autonomous', owner:'J. Smith', ownerSub:'jsmith@acme.com', state:'active',  hitlId:'p2', ns:['jira'],                allow:5,  deny:1, esc:0, start:'14:22:08', end:null },
+      { id:'sess_2b7e91', label:'confluence · search',      agent:'data-exporter',  deleg:'tightly',    owner:'S. Patel', ownerSub:'spatel@acme.com', state:'active',  hitlId:'p1', ns:['confluence'],          allow:3,  deny:0, esc:1, start:'14:28:11', end:null },
+      { id:'sess_5c1d04', label:'slack · list_channels',    agent:'onboarding-bot', deleg:'autonomous', owner:'J. Smith', ownerSub:'jsmith@acme.com', state:'active',  hitlId:'p3', ns:['slack'],               allow:2,  deny:0, esc:0, start:'14:30:52', end:null },
+      { id:'sess_9a4f18', label:'github · list_prs',        agent:'pr-reviewer',    deleg:'loosely',    owner:'M. Lee',   ownerSub:'mlee@acme.com',   state:'active',  hitlId:null, ns:['github'],              allow:8,  deny:0, esc:0, start:'14:30:22', end:null },
+      { id:'sess_1e6b73', label:'jira · list_projects',     agent:'billing-agent',  deleg:'autonomous', owner:'J. Smith', ownerSub:'jsmith@acme.com', state:'active',  hitlId:null, ns:['jira'],                allow:4,  deny:0, esc:0, start:'14:27:03', end:null },
+      { id:'sess_3d8c50', label:'github · get_pr',          agent:'pr-reviewer',    deleg:'loosely',    owner:'M. Lee',   ownerSub:'mlee@acme.com',   state:'expired', hitlId:null, ns:['github','salesforce'], allow:12, deny:2, esc:0, start:'12:05:41', end:'12:41:09' },
+      { id:'sess_7f2a9d', label:'salesforce · query',       agent:'data-exporter',  deleg:'tightly',    owner:'S. Patel', ownerSub:'spatel@acme.com', state:'expired', hitlId:null, ns:['salesforce'],          allow:6,  deny:1, esc:0, start:'11:20:18', end:'11:52:44' },
+      { id:'sess_0b5e2f', label:'legacydb · read',          agent:'legacy-agent',   deleg:'loosely',    owner:'M. Lee',   ownerSub:'mlee@acme.com',   state:'expired', hitlId:null, ns:['legacydb'],            allow:2,  deny:3, esc:0, start:'18:02 (yest)', end:'18:19 (yest)' },
+    ];
+  }
+  sessStatusOf(s) { return s.hitlId ? 'waiting' : (s.state === 'active' ? 'ongoing' : 'expired'); }
+  sessUserCell(name, sub) {
+    const h = this.h;
+    const initials = name.split(/[ .]+/).filter(Boolean).map(x => x[0]).join('').slice(0,2).toUpperCase();
+    return h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px' } },
+      h('span', { style:{ width:'24px', height:'24px', flexShrink:0, borderRadius:'999px', background:'var(--secondary-100,#dbe4ec)', color:'var(--secondary-700)', fontSize:'10px', fontWeight:700, display:'flex', alignItems:'center', justifyContent:'center' } }, initials),
+      h('span', { style:{ display:'flex', flexDirection:'column', lineHeight:1.25 } },
+        h('span', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, name),
+        h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, sub)));
+  }
+  sessStatusCell(s) {
+    const h = this.h, st = this.sessStatusOf(s);
+    if (st === 'ongoing') return this.pill(h(React.Fragment, null, h('span', { style:{ width:'7px', height:'7px', borderRadius:'999px', background:'var(--success)', flexShrink:0 } }), 'Ongoing'), 'success');
+    if (st === 'expired') return this.pill('Expired', 'neutral');
+    // waiting approval — deep-links into the HITL queue's pending record for this session
+    return h('button', { title:'Open in HITL queue', onClick:()=>this.setState({ active:'hitl', hitlReview:s.hitlId }), style:{ border:0, background:'transparent', padding:0, cursor:'pointer', display:'inline-flex' } },
+      this.pill(h(React.Fragment, null, h('iconify-icon', { icon:'fluent:person-clock-24-regular', style:{ fontSize:'13px' } }), 'Waiting approval', h('iconify-icon', { icon:'fluent:arrow-right-24-regular', style:{ fontSize:'13px' } })), 'warning'));
+  }
+  sessPolicyCell(s) {
+    const h = this.h, parts = [];
+    if (s.allow) parts.push(s.allow + ' allow');
+    if (s.deny) parts.push(s.deny + ' deny');
+    if (s.esc) parts.push(s.esc + ' escalate');
+    return h('span', { style:{ fontSize:'12.5px', color:'var(--ink-700)' } }, parts.join(', ') || '—');
+  }
+  sessNsCell(list) {
+    const h = this.h;
+    return h('span', { style:{ display:'inline-flex', gap:'5px', flexWrap:'wrap' } }, list.map(n => h('span', { key:n, style:{ display:'inline-flex' } }, this.nsBadge(n))));
+  }
+  sessFilter(stateKey, label, options) {
+    const h = this.h;
+    const cur = this.state[stateKey] || options[0].v;
+    const curLabel = (options.find(o => o.v === cur) || options[0]).label;
+    const open = this.state.sessMenu === stateKey;
+    return h('div', { style:{ position:'relative' } },
+      h('button', { onClick:()=>this.setState({ sessMenu: open?null:stateKey }), style:{ display:'inline-flex', alignItems:'center', gap:'6px', height:'32px', padding:'0 11px', borderRadius:'var(--radius-md)', border:'1px solid '+(open?'var(--focus)':'var(--line-strong)'), background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:500, cursor:'pointer' } },
+        h('span', { style:{ color:'var(--ink-500)' } }, label),
+        h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, curLabel),
+        h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'14px', color:'var(--ink-300)' } })),
+      open ? h('div', { style:{ position:'absolute', top:'37px', left:0, zIndex:20, minWidth:'190px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-md)', padding:'4px' } },
+        options.map(o => h('button', { key:o.v, onClick:()=>this.setState({ [stateKey]:o.v, sessMenu:null }), style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'10px', width:'100%', border:0, background: o.v===cur?'var(--surface-2)':'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:500, color:'var(--ink-900)', padding:'7px 9px', borderRadius:'var(--radius-sm)', textAlign:'left' }, 'style-hover':{ background:'var(--surface-2)' } },
+          o.label, o.v===cur ? h('iconify-icon', { icon:'fluent:checkmark-24-regular', style:{ fontSize:'15px', color:'var(--main-rsa-blue)' } }) : null))) : null);
+  }
+  sc_sessions() {
+    const h = this.h;
+    const all = this.sessData();
+    const search = (this.state.sessSearch || '').toLowerCase();
+    const fAgent = this.state.sessAgent || 'all';
+    const fStatus = this.state.sessStatus || 'all';
+    const fPolicy = this.state.sessPolicy || 'all';
+    const rows = all.filter(s => {
+      if (search && !s.label.toLowerCase().includes(search) && !s.id.toLowerCase().includes(search)) return false;
+      if (fAgent !== 'all' && s.agent !== fAgent) return false;
+      if (fStatus !== 'all' && this.sessStatusOf(s) !== fStatus) return false;
+      if (fPolicy === 'deny' && s.deny === 0) return false;
+      if (fPolicy === 'esc' && s.esc === 0) return false;
+      if (fPolicy === 'clean' && (s.deny > 0 || s.esc > 0)) return false;
+      return true;
+    });
+    const ongoing = all.filter(s => this.sessStatusOf(s) === 'ongoing').length;
+    const waiting = all.filter(s => this.sessStatusOf(s) === 'waiting').length;
+    const expired = all.filter(s => this.sessStatusOf(s) === 'expired').length;
+
+    const agentOpts = [{ v:'all', label:'All agents' }].concat([...new Set(all.map(s => s.agent))].map(a => ({ v:a, label:a })));
+    const statusOpts = [{ v:'all', label:'All' }, { v:'ongoing', label:'Ongoing' }, { v:'waiting', label:'Waiting approval' }, { v:'expired', label:'Expired' }];
+    const policyOpts = [{ v:'all', label:'All' }, { v:'deny', label:'Has denials' }, { v:'esc', label:'Escalated' }, { v:'clean', label:'Allow-only' }];
+
+    const stat = (icon, tone, val, label, sub) => h('div', { style:{ flex:1, display:'flex', gap:'14px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'16px 18px' } },
+      h('div', { style:{ width:'40px', height:'40px', flexShrink:0, borderRadius:'var(--radius-md)', background:tone.bg, color:tone.fg, display:'flex', alignItems:'center', justifyContent:'center' } }, h('iconify-icon', { icon, style:{ fontSize:'21px' } })),
+      h('div', null,
+        h('div', { style:{ fontSize:'26px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1.1 } }, val),
+        h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-700)' } }, label),
+        h('div', { style:{ fontSize:'11px', color:'var(--ink-500)', marginTop:'2px' } }, sub)));
+
+    const graphBtn = (s) => h('button', { title:'View session in identity graph', onClick:(e)=>{ e.stopPropagation(); try { localStorage.setItem('rsaNavTarget','graph'); } catch(err){} window.location.href='Identity Graph.dc.html'; }, style:{ display:'inline-grid', placeItems:'center', width:'30px', height:'30px', border:'1px solid transparent', background:'transparent', color:'var(--ink-500)', cursor:'pointer', borderRadius:'var(--radius-md)' }, 'style-hover':{ background:'var(--surface-3)', color:'var(--main-rsa-blue)' } },
+      h('iconify-icon', { icon:'fluent:flowchart-24-regular', style:{ fontSize:'17px' } }));
+
+    return h('div', { style:{ position:'relative' } },
+      this.pageHead('Sessions', 'Every Gateway session — a rollup of that session\u2019s audit records, keyed by session id. Track what each agent is doing right now and what has already closed.', [
+        this.btn('Export CSV', { icon:'fluent:arrow-download-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', gap:'16px' } },
+        stat('fluent:play-circle-24-regular', { bg:'var(--status-success-bg)', fg:'var(--success)' }, ongoing, 'Ongoing', 'active sessions right now'),
+        stat('fluent:person-clock-24-regular', { bg:'var(--status-warning-bg)', fg:'var(--warning-800)' }, waiting, 'Waiting approval', 'blocked on a human decision'),
+        stat('fluent:history-24-regular', { bg:'var(--surface-3)', fg:'var(--ink-500)' }, expired, 'Expired', 'closed or timed out'),
+      )),
+      // Filter bar — mirrors the Audit & Analytics pattern (search + filter chips)
+      this.section(h('div', { style:{ position:'relative', zIndex:10, display:'flex', gap:'8px', alignItems:'center', marginBottom:'14px', flexWrap:'wrap' } },
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', height:'32px', padding:'0 11px', width:'240px', background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)' } },
+          h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'15px', color:'var(--ink-300)' } }),
+          h('input', { value:this.state.sessSearch || '', onChange:(e)=>this.setState({ sessSearch:e.target.value }), placeholder:'Search sessions\u2026', style:{ border:0, outline:0, background:'transparent', flex:1, minWidth:0, fontFamily:'var(--font-ui)', fontSize:'12.5px', color:'var(--ink-900)' } }),
+          this.state.sessSearch ? h('button', { onClick:()=>this.setState({ sessSearch:'' }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-300)', display:'inline-flex' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'14px' } })) : null),
+        this.sessFilter('sessAgent', 'Agent', agentOpts),
+        this.sessFilter('sessStatus', 'Status', statusOpts),
+        this.sessFilter('sessPolicy', 'Policy', policyOpts))),
+      this.section(this.card(h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'1040px' } },
+        h('thead', null, h('tr', null, this.th('Session','20%'), this.th('Agent'), this.th('User'), this.th('Status'), this.th('Policy hits'), this.th('Namespace'), this.th('Started'), this.th('Ended'), this.th('','44px'))),
+        h('tbody', null,
+          rows.length === 0
+            ? h('tr', null, h('td', { colSpan:9, style:{ padding:'40px', textAlign:'center', color:'var(--ink-500)', fontSize:'13px' } }, 'No sessions match these filters.'))
+            : rows.map(s => h('tr', { key:s.id, style:{ background: this.sessStatusOf(s)==='expired'?'transparent':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+                this.td(h('div', { style:{ display:'flex', flexDirection:'column', lineHeight:1.3 } },
+                  h('span', { style:{ fontSize:'13px', fontWeight:600, color:'var(--ink-900)' } }, s.label),
+                  h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11px', color:'var(--ink-500)' } }, s.id))),
+                this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'8px', flexWrap:'wrap' } },
+                  h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-900)' } }, s.agent),
+                  this.amDelegPill(s.deleg))),
+                this.td(this.sessUserCell(s.owner, s.ownerSub)),
+                this.td(this.sessStatusCell(s)),
+                this.td(this.sessPolicyCell(s)),
+                this.td(this.sessNsCell(s.ns)),
+                this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-700)', whiteSpace:'nowrap' } }, s.start)),
+                this.td(s.end ? h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-500)', whiteSpace:'nowrap' } }, s.end) : h('span', { style:{ fontSize:'12px', color:'var(--success)', fontWeight:600 } }, 'Live')),
+                this.td(graphBtn(s))))))), { overflow:'visible' })),
+      this.state.sessMenu ? h('div', { onClick:()=>this.setState({ sessMenu:null }), style:{ position:'fixed', inset:0, zIndex:5 } }) : null,
+    );
+  }
+
+  // ══ Audit & Analytics (CA-5) ════════════════════════════════════════════
+  sc_auditLog() {
+    const h = this.h;
+    const rows = [
+      { id:1, ts:'14:32:01', agent:'billing-agent', tool:'jira__create_issue', dec:'allow', rule:'Scope Gate', depth:1, lat:'42ms' },
+      { id:2, ts:'14:31:47', agent:'billing-agent', tool:'jira__delete_issue', dec:'deny', rule:'Tool Permission #2', depth:1, lat:'18ms' },
+      { id:3, ts:'14:30:22', agent:'pr-reviewer', tool:'github__create_pr', dec:'allow', rule:null, depth:2, lat:'65ms' },
+      { id:4, ts:'14:29:55', agent:'billing-agent', tool:'jira__update_issue', dec:'allow', rule:'Scope Gate', depth:1, lat:'38ms' },
+      { id:5, ts:'14:28:11', agent:'data-exporter', tool:'confluence__export', dec:'escalate', rule:'Risk Escalation', depth:3, lat:'210ms' },
+      { id:6, ts:'14:27:03', agent:'billing-agent', tool:'jira__list_projects', dec:'allow', rule:null, depth:1, lat:'29ms' },
+    ];
+    const exp = this.state.auditExp != null ? this.state.auditExp : 5;
+    const q = (this.state.gaQuery || '').trim().toLowerCase();
+    const shown = q ? rows.filter(r => [r.ts, r.agent, r.tool, r.dec, r.rule].filter(Boolean).join(' ').toLowerCase().includes(q)) : rows;
+    const searchField = h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'0 12px', height:'34px', width:'260px', marginLeft:'auto' } },
+      h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ fontSize:'16px', color:'var(--ink-300)', flexShrink:0 } }),
+      h('input', { value:this.state.gaQuery||'', onChange:(ev)=>this.setState({ gaQuery:ev.target.value, auditExp:null }), placeholder:'Search agent, tool, decision\u2026', style:{ border:0, outline:0, background:'transparent', flex:1, minWidth:0, fontFamily:'var(--font-ui)', fontSize:'12.5px', color:'var(--ink-900)' } }),
+      (this.state.gaQuery) ? h('button', { title:'Clear', onClick:()=>this.setState({ gaQuery:'', auditExp:null }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-500)', display:'flex', padding:0, flexShrink:0 } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'16px' } })) : null);
+    const decPill = (dc) => this.pill({ allow:'Allow', deny:'Deny', escalate:'Escalate' }[dc], dc==='allow'?'success':dc==='deny'?'danger':'warning');
+    const detail = (r) => h('tr', { key:'d'+r.id }, h('td', { colSpan:8, style:{ padding:0, borderBottom:'1px solid var(--line)', background:'var(--surface-2)' } },
+      h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'20px', padding:'16px 20px' } },
+        h('div', null,
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'8px' } }, 'Forensics'),
+          h('div', { style:{ display:'flex', justifyContent:'space-between', fontSize:'12px', padding:'3px 0' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'Parameter hash'), h('span', { style:{ fontFamily:'var(--font-mono, monospace)', color:'var(--ink-900)' } }, 'sha256:a3f9b2c1d8e4…')),
+          h('div', { style:{ display:'flex', justifyContent:'space-between', fontSize:'12px', padding:'3px 0' } }, h('span', { style:{ color:'var(--ink-500)' } }, 'Backend target'), h('span', { style:{ fontFamily:'var(--font-mono, monospace)', color:'var(--ink-900)' } }, 'confluence-mcp.acme.internal')),
+          r.dec==='escalate' ? h('div', { style:{ display:'flex', gap:'8px', marginTop:'10px', padding:'10px 12px', background:'var(--status-warning-bg)', border:'1px solid var(--status-warning-border)', borderRadius:'var(--radius-md)', fontSize:'12px', color:'var(--warning-800)' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'15px', flexShrink:0 } }), h('span', null, h('b', null, 'Escalated at Risk Stage'), ' — tool classified High risk; HITL approval required before execution.')) : null),
+        h('div', null,
+          h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'8px' } }, 'Delegation chain'),
+          h('div', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-700)', lineHeight:1.7 } }, h('div', null, 'orchestrator-agent'), h('div', { style:{ paddingLeft:'16px' } }, '└── ', h('b', { style:{ color:'var(--ink-900)' } }, r.agent), ' (this agent)'), h('div', { style:{ paddingLeft:'34px', color:'var(--ink-300)' } }, '└── no further delegation')))))); 
+    return h('div', null,
+      this.pageHead('Audit and reports', 'Forensic investigation of every tool call across Acme Corp.', [
+        this.btn('Export CSV', { icon:'fluent:arrow-download-24-regular' }),
+      ]),
+      this.section(h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'14px', flexWrap:'wrap' } },
+        this.filterChip('Agent','billing-agent'), this.filterChip('Tool prefix','jira__'), this.filterChip('Decision','Allow · Deny'), this.filterChip('Date range','Last 24h'), searchField)),
+      this.section(this.card(h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'820px' } },
+        h('thead', null, h('tr', null, this.th('','30px'), this.th('Timestamp'), this.th('Agent'), this.th('Tool'), this.th('Decision'), this.th('Matched rule'), this.th('Depth'), this.th('Latency'))),
+        h('tbody', null, shown.length ? shown.map(r => [
+          h('tr', { key:r.id, onClick:()=>this.setState({ auditExp: exp===r.id?null:r.id }), style:{ cursor:'pointer', background: exp===r.id?'var(--surface-3)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+            this.td(h('iconify-icon', { icon: exp===r.id?'fluent:chevron-down-24-regular':'fluent:chevron-right-24-regular', style:{ fontSize:'15px', color:'var(--ink-300)' } })),
+            this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-700)' } }, r.ts)),
+            this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-900)' } }, r.agent)),
+            this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-900)' } }, r.tool)),
+            this.td(decPill(r.dec)),
+            this.td(r.rule ? h('span', { style:{ fontSize:'12px', color:'var(--ink-700)' } }, r.rule) : h('span', { style:{ color:'var(--ink-300)' } }, '—')),
+            this.td(h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, 'Depth: '+r.depth)),
+            this.td(h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, r.lat))),
+          exp===r.id ? detail(r) : null,
+        ]) : h('tr', null, h('td', { colSpan:8, style:{ padding:'34px 16px', textAlign:'center', color:'var(--ink-500)', fontSize:'13px' } }, h('div', { style:{ display:'inline-flex', flexDirection:'column', alignItems:'center', gap:'8px' } }, h('iconify-icon', { icon:'fluent:search-24-regular', style:{ fontSize:'26px', color:'var(--ink-300)' } }), h('span', null, 'No calls match ', h('b', { style:{ color:'var(--ink-900)' } }, '“'+(this.state.gaQuery||'')+'”')), h('button', { onClick:()=>this.setState({ gaQuery:'', auditExp:null }), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--type-link)', fontWeight:600, fontSize:'12.5px' } }, 'Clear search'))))))), { overflow:'hidden' })),
+    );
+  }
+
+  // ══ Tenant & IdP settings tab (CA-7) ════════════════════════════════════
+  tenantBody() {
+    const h = this.h;
+    const fields = [['IdP issuer URL','https://acme.okta.com'],['JWKS URI','https://acme.okta.com/oauth2/v1/keys'],['Audience value','https://mcp-gateway.rsa.com/acme'],['Token endpoint','https://acme.okta.com/oauth2/v1/token'],['Authorization endpoint','https://acme.okta.com/oauth2/v1/authorize']];
+    const fld = (label, val) => h('div', { style:{ marginBottom:'14px' } },
+      h('label', { style:{ display:'block', fontSize:'12.5px', fontWeight:600, color:'var(--ink-700)', marginBottom:'6px' } }, label),
+      h('div', { style:{ height:'40px', display:'flex', alignItems:'center', padding:'0 12px', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)', fontFamily:'var(--font-mono, monospace)', fontSize:'12.5px', color:'var(--ink-900)' } }, val));
+    return h('div', null, this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'1.4fr 1fr', gap:'20px', alignItems:'start' } },
+      this.card(h('div', { style:{ padding:'20px 22px' } }, fields.map(f=>fld(f[0],f[1])),
+        this.btn('Re-run OIDC discovery', { icon:'fluent:arrow-sync-24-regular' }))),
+      h('div', null,
+        this.card(h('div', { style:{ padding:'20px 22px' } },
+          this.btn('Test JWKS connectivity', { icon:'fluent:shield-checkmark-24-regular' }),
+          h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', margin:'14px 0', fontSize:'12.5px', color:'var(--success)' } }, h('span', { style:{ width:'8px', height:'8px', borderRadius:'50%', background:'var(--success)' } }), 'Keys fetched successfully — 3 signing keys cached.'),
+          this.btn('Save changes', { primary:true }))),
+        h('div', { style:{ height:'12px' } }),
+        h('div', { style:{ display:'flex', gap:'9px', alignItems:'flex-start', padding:'14px', background:'var(--informational-50)', border:'1px solid var(--informational-100)', borderRadius:'var(--radius-md)' } }, h('iconify-icon', { icon:'fluent:info-24-filled', style:{ fontSize:'17px', color:'var(--main-rsa-blue)', flexShrink:0 } }), h('span', { style:{ fontSize:'12px', color:'var(--secondary-700)', lineHeight:1.5 } }, 'Your IdP manages signing-key rotation automatically. After a rotation, use Test JWKS Connectivity to force a re-fetch; the gateway also re-fetches on the next unknown key ID.')))), { paddingTop:0 }));
+  }
+
+  // ══ Agent management (Gateway) — ported from the Agent Management prototype ══
+  amInitial() {
+    return [
+      { id:'a1', name:'billing-agent',  deleg:'autonomous', role:'finance-role', status:'active',         owner:'J. Smith', last:'2 min ago',  sessions:3, hitl:0, subs:0, clientId:'a1b2c3d4-e5f6-7890-ab12-cd34ef567890' },
+      { id:'a2', name:'pr-reviewer',    deleg:'loosely',    role:'dev-role',     status:'active',         owner:'M. Lee',   last:'1 hour ago', sessions:1, hitl:0, subs:0, clientId:'b2c3d4e5-f6a7-8901-bc23-de45fa678901' },
+      { id:'a3', name:'data-exporter',  deleg:'tightly',    role:'analyst-role', status:'quarantined',    owner:'S. Patel', last:'3 hours ago',sessions:2, hitl:1, subs:1, clientId:'c3d4e5f6-a7b8-9012-cd34-ef56ab789012' },
+      { id:'a4', name:'onboarding-bot', deleg:'autonomous', role:'hr-role',      status:'active',         owner:'J. Smith', last:'Yesterday',  sessions:0, hitl:0, subs:0, clientId:'d4e5f6a7-b8c9-0123-de45-fa67bc890123' },
+      { id:'a5', name:'legacy-agent',   deleg:'loosely',    role:'dev-role',     status:'decommissioned', owner:'M. Lee',   last:'14 days ago',sessions:0, hitl:0, subs:0, clientId:'e5f6a7b8-c9d0-1234-ef56-ab78cd901234' },
+    ];
+  }
+  AM_DELEG() { return { autonomous:['Autonomous','info'], loosely:['Loosely coupled','neutral'], tightly:['Tightly coupled','success'] }; }
+  AM_DELEG_DESC() { return {
+    autonomous:{ name:'Autonomous', text:'Agent acts independently with no user delegation. Suitable for fully automated background tasks.' },
+    loosely:{ name:'Loosely coupled', text:'Agent acts on behalf of users, with trust established once at registration. Good for assistive tools.' },
+    tightly:{ name:'Tightly coupled', text:'Agent requires a per-request user token with cryptographic delegation proof. Highest assurance.' },
+  }; }
+  AM_ROLES() { return ['finance-role','dev-role','analyst-role','hr-role']; }
+  AM_JWT() { return 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjhZZ0ZqM2RQcSJ9.eyJzdWIiOiJhMWIyYzNkNCIsImlzcyI6Imh0dHBzOi8vYWNtZS5va3RhLmNvbSIsImF1ZCI6Im1jcC1nYXRld2F5LnJzYS5jb20vYWNtZSIsImV4cCI6MTc0OTc0MzIwMH0.QmF1bU5xR3pY...'; }
+
+  amDelegPill(d) { const m = this.AM_DELEG()[d]; return this.pill(m[0], m[1]); }
+  amStatusBadge(s) {
+    const h = this.h;
+    if (s === 'quarantined') return this.pill(h(React.Fragment, null, h('iconify-icon', { icon:'fluent:warning-24-filled', style:{ fontSize:'13px' } }), 'Quarantined'), 'warning');
+    if (s === 'active') return this.pill('Active', 'success');
+    return this.pill('Decommissioned', 'neutral');
+  }
+
+  amPushToast(t) {
+    const id = 'to' + Date.now() + Math.random().toString(36).slice(2,5);
+    this.setState(s => ({ amToasts:[...(s.amToasts||[]), { ...t, id }] }));
+    const dur = t.type === 'error' ? 9000 : t.type === 'warning' ? 8000 : 4000;
+    setTimeout(() => this.amDismiss(id), dur);
+  }
+  amDismiss(id) { this.setState(s => ({ amToasts:(s.amToasts||[]).filter(x => x.id !== id) })); }
+
+  amCloseDrawer() { this.setState({ amDrawer:null }); }
+  amOpenCreate(editing) {
+    const f = editing
+      ? { name:editing.name, clientId:editing.clientId, deleg:editing.deleg, role:editing.role, owner:'jane.smith@acme.com', sponsor:'' }
+      : { name:'budget-forecast-agent', clientId:'a1b2c3d4-e5f6-7890-ab12-cd34ef567890', deleg:'autonomous', role:'finance-role', owner:'jane.smith@acme.com', sponsor:'' };
+    this.setState({ amDrawer:{ mode: editing ? 'edit' : 'create', agent: editing || null }, amForm:f, amHelp:false });
+  }
+  amSetForm(k, v) { this.setState(s => ({ amForm:{ ...s.amForm, [k]:v } })); }
+  amOpenDetail(agent) { this.setState({ amDrawer:{ mode:'detail', agent }, amJwt:this.AM_JWT(), amVerify:null, amVerifying:false }); }
+  amRunVerify(force) {
+    this.setState({ amVerifying:true, amVerify:null });
+    setTimeout(() => this.setState({ amVerifying:false, amVerify: force || 'pass' }), 750);
+  }
+
+  amAction(action, agent) {
+    if (action === 'detail' || action === 'verify') return this.amOpenDetail(agent);
+    if (action === 'edit') return this.amOpenCreate(agent);
+    if (action === 'quarantine') return this.setState({ amConfirm:{ type:'quarantine', id:agent.id } });
+    if (action === 'decommission') return this.setState({ amConfirm:{ type:'decommission', id:agent.id } });
+    if (action === 'release') {
+      this.setState(s => ({ amAgents:(s.amAgents||this.amInitial()).map(a => a.id===agent.id ? { ...a, status:'active' } : a) }));
+      this.amPushToast({ type:'success', title:agent.name+' released', msg:'Quarantine lifted. Paused sessions will resume.' });
+    }
+  }
+  amConfirmAccept(agent) {
+    const type = (this.state.amConfirm||{}).type;
+    if (type === 'quarantine') {
+      this.setState(s => ({ amAgents:(s.amAgents||this.amInitial()).map(a => a.id===agent.id ? { ...a, status:'quarantined', sessions:0 } : a) }));
+      this.amPushToast({ type:'warning', title:agent.name+' quarantined', msg:'Sessions paused. Investigate before decommissioning or releasing.' });
+    } else {
+      this.setState(s => ({ amAgents:(s.amAgents||this.amInitial()).map(a => a.id===agent.id ? { ...a, status:'decommissioned', sessions:0 } : a) }));
+      this.amPushToast({ type:'error', title:agent.name+' decommissioned', msg:'In-flight requests will complete their current cycle. Credentials revoked.' });
+    }
+    this.setState({ amConfirm:null });
+  }
+  amSave() {
+    const f = this.state.amForm || {}; const dr = this.state.amDrawer || {};
+    if (dr.mode === 'edit' && dr.agent) {
+      this.setState(s => ({ amAgents:(s.amAgents||this.amInitial()).map(a => a.id===dr.agent.id ? { ...a, name:f.name.trim(), deleg:f.deleg, role:f.role, owner:a.owner, clientId:f.clientId } : a) }));
+      this.amPushToast({ type:'success', title:f.name.trim()+' updated', msg:'Changes take effect on the next tool call.' });
+    } else {
+      const newA = { id:'an'+Date.now(), name:f.name.trim(), deleg:f.deleg, role:f.role, status:'active', owner:(f.owner.split('@')[0]||'owner'), last:'just now', sessions:0, hitl:0, subs:0, clientId:f.clientId };
+      this.setState(s => ({ amAgents:[newA, ...(s.amAgents||this.amInitial())] }));
+      this.amPushToast({ type:'success', title:f.name.trim()+' registered', msg:'Agent is Active. Changes take effect on the next tool call.' });
+    }
+    this.amCloseDrawer();
+  }
+
+  amActBtn(icon, title, kind, disabled, onClick) {
+    const h = this.h;
+    const hoverBg = kind==='danger' ? '#FFF1F0' : kind==='warn' ? '#FDF3E3' : 'var(--surface-3)';
+    const hoverTx = kind==='danger' ? 'var(--danger)' : kind==='warn' ? '#B45309' : 'var(--ink-900)';
+    return h('button', { title, disabled, onClick, style:{ display:'inline-grid', placeItems:'center', width:'32px', height:'32px', border:'1px solid transparent', background:'transparent', color: disabled ? 'var(--line-strong)' : 'var(--ink-500)', cursor: disabled ? 'not-allowed' : 'pointer', borderRadius:'var(--radius-md)' }, 'style-hover': disabled ? {} : { background:hoverBg, color:hoverTx } },
+      h('iconify-icon', { icon, style:{ fontSize:'17px' } }));
+  }
+
+  amInventorySetup() {
+    const h = this.h;
+    const cardBase = { background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'22px', display:'flex', flexDirection:'column' };
+    const ico = (icon, primary) => h('div', { style:{ width:'40px', height:'40px', borderRadius:'var(--radius-md)', display:'grid', placeItems:'center', flex:'none', background: primary?'var(--informational-50)':'var(--surface-3)', color: primary?'var(--main-rsa-blue)':'var(--ink-500)' } }, h('iconify-icon', { icon, style:{ fontSize:'20px' } }));
+    const head = (icon, title, pill, primary) => h('div', { style:{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'12px' } }, ico(icon, primary), h('h3', { style:{ fontFamily:'var(--font-ui)', fontWeight:900, fontSize:'17px', letterSpacing:'-.01em', color:'var(--ink-900)', margin:0, flex:1 } }, title), pill);
+    const desc = (t) => h('p', { style:{ fontSize:'13px', color:'var(--ink-500)', lineHeight:1.55, margin:'0 0 16px' } }, t);
+
+    const skel = h('div', { style:{ marginBottom:'18px', flex:1 } },
+      h('div', { style:{ border:'1px solid var(--line)', borderRadius:'var(--radius-md)', overflow:'hidden' } },
+        [68,52,60].map((w,i)=>h('div', { key:i, style:{ display:'flex', alignItems:'center', gap:'12px', padding:'11px 14px', background:'var(--surface)', borderTop: i?'1px solid var(--line)':'none' } },
+          h('div', { style:{ width:'26px', height:'26px', borderRadius:'var(--radius-md)', flex:'none', background:'var(--surface-3)' } }),
+          h('div', { style:{ height:'9px', borderRadius:'999px', width:w+'%', background:'var(--surface-3)' } }),
+          h('div', { style:{ height:'16px', width:'62px', borderRadius:'999px', marginLeft:'auto', flex:'none', background:'var(--surface-3)' } })))),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'7px', fontSize:'11.5px', color:'var(--ink-300)', marginTop:'10px' } }, h('iconify-icon', { icon:'fluent:arrow-sync-24-regular', style:{ fontSize:'13px' } }), 'Discovered agents will appear here for review.'));
+
+    const mini = h('div', { style:{ marginBottom:'18px', flex:1 } },
+      h('div', { style:{ border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'14px', display:'flex', flexDirection:'column', gap:'12px', background:'var(--surface-2)' } },
+        [['Display name','budget-forecast-agent'],['IdP client identifier','a1b2c3d4-e5f6-7890…']].map((r,i)=>h('div', { key:i },
+          h('div', { style:{ fontSize:'11px', fontWeight:700, color:'var(--ink-500)', marginBottom:'5px' } }, r[0]),
+          h('div', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-500)', background:'var(--surface)', border:'1.5px solid var(--line-strong)', borderRadius:'var(--radius-md)', padding:'8px 10px' } }, r[1])))));
+
+    return h('div', { style:{ marginBottom:'28px' } },
+      h('p', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.14em', textTransform:'uppercase', color:'var(--ink-500)', margin:'0 0 4px' } }, 'Populate agent inventory'),
+      h('p', { style:{ fontSize:'13.5px', color:'var(--ink-500)', margin:'0 0 16px' } }, 'Two ways to bring agents under management for Acme Corp.'),
+      h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px' } },
+        h('div', { style:cardBase },
+          head('fluent:organization-24-regular', 'Sync from Discovery', this.pill('Coming soon','neutral'), false),
+          desc('Auto-populate the inventory by pulling agents the Discovery service has already mapped from your IdP and runtime traffic. No manual entry.'),
+          skel,
+          h('div', null, h('button', { disabled:true, style:{ display:'inline-flex', alignItems:'center', gap:'8px', height:'40px', padding:'0 16px', borderRadius:'var(--radius-md)', border:'1.5px solid var(--line-strong)', background:'var(--surface-2)', color:'var(--ink-300)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:'not-allowed' } }, h('iconify-icon', { icon:'fluent:arrow-sync-24-regular', style:{ fontSize:'16px' } }), 'Connect Discovery'))),
+        h('div', { style:{ ...cardBase, borderTop:'3px solid var(--main-rsa-blue)' } },
+          head('fluent:add-24-regular', 'Register manually', this.pill('Available now','success'), true),
+          desc('Add a single agent by entering its IdP client identifier, delegation model, role and owner. Active the moment it is saved.'),
+          mini,
+          h('div', null, this.btn('Register agent', { primary:true, icon:'fluent:add-24-regular', onClick:()=>this.amOpenCreate(null) })))));
+  }
+
+  amConfirmRow(agent, kind) {
+    const h = this.h; const dgr = kind === 'decommission';
+    return h('tr', null, h('td', { colSpan:7, style:{ padding:0, borderBottom:'1px solid var(--line)' } },
+      h('div', { style:{ padding:'16px 22px', display:'flex', alignItems:'center', gap:'20px', background: dgr?'#FFF4F3':'#FEF7EC', borderLeft:'3px solid '+(dgr?'var(--danger)':'#B45309') } },
+        h('div', { style:{ width:'38px', height:'38px', borderRadius:'var(--radius-md)', display:'grid', placeItems:'center', flex:'none', background: dgr?'#FBD9D6':'#FBE6C4', color: dgr?'var(--main-rsa-dark-red)':'#8A5200' } }, h('iconify-icon', { icon: dgr?'fluent:delete-24-regular':'fluent:warning-24-regular', style:{ fontSize:'20px' } })),
+        h('div', { style:{ flex:1, minWidth:0 } },
+          h('p', { style:{ fontSize:'14px', fontWeight:700, margin:'0 0 3px', color: dgr?'var(--main-rsa-dark-red)':'#5C3700' } }, (dgr?'Decommission ':'Quarantine ')+agent.name+'?'),
+          h('p', { style:{ fontSize:'13px', margin:'0 0 8px', lineHeight:1.5, color: dgr?'#7A2420':'#6B4A12' } }, dgr ? 'Credentials will be permanently revoked. In-flight requests will complete their current cycle. This cannot be undone — to pause instead, use Quarantine.' : 'All active sessions will be paused. Sub-agent sessions will also be suspended. Credentials are preserved — quarantine is reversible.'),
+          h('div', { style:{ display:'flex', gap:'18px', flexWrap:'wrap', fontSize:'12px', color: dgr?'#7A2420':'#6B4A12' } },
+            h('span', null, h('b', { style:{ fontWeight:900, fontSize:'15px', marginRight:'5px' } }, agent.sessions), 'Active sessions'),
+            h('span', null, h('b', { style:{ fontWeight:900, fontSize:'15px', marginRight:'5px' } }, agent.hitl), 'Pending HITL'),
+            dgr ? null : h('span', null, h('b', { style:{ fontWeight:900, fontSize:'15px', marginRight:'5px' } }, agent.subs), 'Sub-agents affected'))),
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', flex:'none' } },
+          h('button', { onClick:()=>this.setState({ amConfirm:null }), style:{ background:'transparent', border:'1px solid var(--line-strong)', color:'var(--ink-700)', cursor:'pointer', fontSize:'13.5px', fontWeight:600, padding:'9px 15px', borderRadius:'var(--radius-md)' } }, 'Cancel'),
+          h('button', { onClick:()=>this.amConfirmAccept(agent), style:{ background: dgr?'var(--danger)':'#B45309', color:'#fff', border:0, cursor:'pointer', fontSize:'13.5px', fontWeight:700, padding:'10px 16px', borderRadius:'var(--radius-md)' } }, dgr?'Confirm decommission':'Confirm quarantine')))));
+  }
+
+  amTable(agents, confirm) {
+    const h = this.h;
+    if (!agents.length) return this.card(h('div', { style:{ padding:'48px', textAlign:'center', color:'var(--ink-500)' } }, 'No agents match your filter.'));
+    const rows = [];
+    agents.forEach(a => {
+      const dead = a.status === 'decommissioned';
+      const quar = a.status === 'quarantined';
+      rows.push(h('tr', { key:a.id, style:{ background: (confirm && confirm.id===a.id) ? 'var(--informational-50)' : 'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+        this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'10px' } },
+          h('span', { style:{ width:'30px', height:'30px', borderRadius:'var(--radius-md)', flex:'none', display:'grid', placeItems:'center', background:'var(--surface-3)', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'fluent:bot-24-regular', style:{ fontSize:'16px' } })),
+          h('button', { onClick:()=>this.amAction('detail', a), style:{ fontFamily:'var(--font-mono, monospace)', fontWeight:600, fontSize:'13.5px', color:'var(--ink-900)', background:'none', border:0, padding:0, cursor:'pointer', textAlign:'left' }, 'style-hover':{ color:'var(--main-rsa-blue)', textDecoration:'underline' } }, a.name))),
+        this.td(this.amDelegPill(a.deleg)),
+        this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'13px', color:'var(--ink-700)' } }, a.role)),
+        this.td(this.amStatusBadge(a.status)),
+        this.td(h('span', { style:{ color:'var(--ink-900)' } }, a.owner)),
+        this.td(h('span', { style:{ color:'var(--ink-500)', whiteSpace:'nowrap' } }, a.last)),
+        this.td(h('div', { style:{ display:'inline-flex', alignItems:'center', gap:'2px' } },
+          this.amActBtn('fluent:key-24-regular', 'Verify token', 'plain', dead, ()=>this.amAction('verify', a)),
+          this.amActBtn('fluent:edit-24-regular', 'Edit', 'plain', dead, ()=>this.amAction('edit', a)),
+          quar ? this.amActBtn('fluent:arrow-clockwise-24-regular', 'Release quarantine', 'warn', false, ()=>this.amAction('release', a))
+               : this.amActBtn('fluent:warning-24-regular', 'Quarantine', 'warn', dead, ()=>this.amAction('quarantine', a)),
+          this.amActBtn('fluent:delete-24-regular', 'Decommission', 'danger', dead, ()=>this.amAction('decommission', a))), { style:{ textAlign:'right', whiteSpace:'nowrap' } })));
+      if (confirm && confirm.id === a.id) rows.push(h(React.Fragment, { key:a.id+'-c' }, this.amConfirmRow(a, confirm.type)));
+    });
+    return this.card(h('div', { style:{ overflowX:'auto' } },
+      h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'820px' } },
+        h('thead', null, h('tr', null, this.th('Agent name','24%'), this.th('Delegation model'), this.th('Role'), this.th('Status'), this.th('Owner'), this.th('Last active'), this.th('Actions'))),
+        h('tbody', null, rows))), { overflow:'hidden' });
+  }
+
+  amInput(value, onChange, opts) {
+    opts = opts || {};
+    return this.h('input', { value, onChange:(e)=>onChange(e.target.value), placeholder:opts.placeholder||'', spellCheck:false, style:{ width:'100%', boxSizing:'border-box', fontFamily: opts.mono?'var(--font-mono, monospace)':'var(--font-ui)', fontSize: opts.mono?'13px':'14px', padding:'11px 13px', border:'1.5px solid var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)', color:'var(--ink-900)' } });
+  }
+  amSelect(value, onChange, options) {
+    const h = this.h;
+    return h('div', { style:{ position:'relative' } },
+      h('select', { value, onChange:(e)=>onChange(e.target.value), style:{ width:'100%', boxSizing:'border-box', appearance:'none', WebkitAppearance:'none', fontFamily:'var(--font-ui)', fontSize:'14px', padding:'11px 38px 11px 13px', border:'1.5px solid var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)', color:'var(--ink-900)', cursor:'pointer' } }, options.map(o => h('option', { key:o.v, value:o.v }, o.l))),
+      h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ position:'absolute', right:'12px', top:'50%', transform:'translateY(-50%)', pointerEvents:'none', color:'var(--ink-300)', fontSize:'16px' } }));
+  }
+  amFieldLabel(text, req, opt) {
+    const h = this.h;
+    return h('label', { style:{ display:'flex', alignItems:'center', gap:'6px', fontSize:'13px', fontWeight:600, color:'var(--ink-700)', marginBottom:'8px' } }, text,
+      req ? h('span', { style:{ color:'var(--main-rsa-red)' } }, '*') : null,
+      opt ? h('span', { style:{ color:'var(--ink-300)', fontWeight:400, fontSize:'12px' } }, '(optional)') : null);
+  }
+  amHint(t) { return this.h('div', { style:{ fontSize:'12.5px', color:'var(--ink-400,var(--ink-500))', marginTop:'7px', lineHeight:1.45 } }, t); }
+
+  amDrawerShell(titleNode, bodyNode, footNode) {
+    const h = this.h;
+    return h(React.Fragment, null,
+      h('div', { onClick:()=>this.amCloseDrawer(), style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:80 } }),
+      h('aside', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'480px', maxWidth:'94vw', background:'var(--surface)', boxShadow:'var(--shadow-xl, -8px 0 30px rgba(0,0,0,.16))', zIndex:81, display:'flex', flexDirection:'column' } },
+        titleNode,
+        h('div', { style:{ padding:'22px 26px', overflowY:'auto', flex:1 } }, bodyNode),
+        footNode));
+  }
+  amDrawerHead(glyph, titleNode, subNode) {
+    const h = this.h;
+    return h('div', { style:{ padding:'22px 26px 18px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'flex-start', gap:'14px' } },
+      h('div', { style:{ width:'42px', height:'42px', borderRadius:'var(--radius-md)', background:'var(--surface-3)', display:'grid', placeItems:'center', color:'var(--ink-500)', flex:'none' } }, h('iconify-icon', { icon:glyph, style:{ fontSize:'20px' } })),
+      h('div', { style:{ flex:1, minWidth:0 } }, titleNode, subNode),
+      h('button', { onClick:()=>this.amCloseDrawer(), style:{ marginLeft:'auto', background:'transparent', border:0, cursor:'pointer', color:'var(--ink-300)', width:'32px', height:'32px', display:'grid', placeItems:'center', borderRadius:'var(--radius-md)', flex:'none' }, 'style-hover':{ background:'var(--surface-2)', color:'var(--ink-900)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } })));
+  }
+
+  amDrawerCreate() {
+    const h = this.h; const dr = this.state.amDrawer; const editing = dr.mode === 'edit'; const f = this.state.amForm || {};
+    const dd = this.AM_DELEG_DESC()[f.deleg];
+    const valid = (f.name||'').trim() && (f.clientId||'').trim() && (f.owner||'').trim();
+    const fld = (kids, mb) => h('div', { style:{ marginBottom: mb==null?'20px':mb } }, kids);
+
+    const title = this.amDrawerHead('fluent:bot-24-regular',
+      h('h2', { style:{ fontFamily:'var(--font-ui)', fontWeight:900, fontSize:'21px', letterSpacing:'-.01em', margin:0, color:'var(--ink-900)' } }, editing ? 'Edit agent' : 'Register agent'),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-500)', marginTop:'4px' } }, editing ? f.name : 'Add a new AI agent to Acme Corp.'));
+
+    const body = h('div', null,
+      fld([ this.amFieldLabel('Display name', true), this.amInput(f.name||'', v=>this.amSetForm('name',v), { mono:true, placeholder:'e.g. budget-forecast-agent' }) ]),
+      fld([ this.amFieldLabel('IdP client identifier', true), this.amInput(f.clientId||'', v=>this.amSetForm('clientId',v), { mono:true, placeholder:'client_id from your IdP' }),
+        this.amHint('Create a service principal in your IdP admin portal and paste the issued client_id here.'),
+        h('button', { onClick:()=>this.setState(s=>({ amHelp:!s.amHelp })), style:{ display:'inline-flex', alignItems:'center', gap:'5px', background:'transparent', border:0, color:'var(--main-rsa-blue)', fontSize:'12.5px', fontWeight:700, cursor:'pointer', padding:'8px 0 0' } }, 'How to create a service principal', h('iconify-icon', { icon:'fluent:open-24-regular', style:{ fontSize:'14px' } })),
+        this.state.amHelp ? h('div', { style:{ background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'14px 16px', marginTop:'10px' } },
+          h('h4', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-700)', margin:'0 0 8px' } }, 'Creating a service principal'),
+          h('ul', { style:{ margin:0, paddingLeft:'18px' } },
+            [['Entra ID:',' App registrations → New registration → copy the Application (client) ID.'],['Okta:',' Applications → Create App Integration → API Services → copy the Client ID.'],['Ping / ID Plus:',' Applications → Add → Worker app → copy the Client ID.']].map((li,i)=>
+              h('li', { key:i, style:{ fontSize:'12.5px', color:'var(--ink-700)', lineHeight:1.6, marginBottom:'3px' } }, h('b', null, li[0]), li[1])))) : null ]),
+      fld([ this.amFieldLabel('Delegation model', true), this.amSelect(f.deleg, v=>this.amSetForm('deleg',v), [{v:'autonomous',l:'Autonomous'},{v:'loosely',l:'Loosely coupled'},{v:'tightly',l:'Tightly coupled'}]),
+        h('div', { style:{ background:'var(--surface-2)', border:'1px solid var(--line)', borderLeft:'3px solid var(--main-rsa-blue)', borderRadius:'var(--radius-md)', padding:'12px 14px', marginTop:'10px' } },
+          h('p', { style:{ fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)', margin:'0 0 4px' } }, dd.name),
+          h('p', { style:{ fontSize:'12.5px', color:'var(--ink-500)', margin:0, lineHeight:1.5 } }, dd.text)) ]),
+      fld([ this.amFieldLabel('Role', true), this.amSelect(f.role, v=>this.amSetForm('role',v), this.AM_ROLES().map(r=>({v:r,l:r}))) ]),
+      fld([ this.amFieldLabel('Owner', true), this.amInput(f.owner||'', v=>this.amSetForm('owner',v), { placeholder:'owner@acme.com' }), this.amHint('This person receives HITL approval requests for this agent and is accountable for its actions.') ]),
+      fld([ this.amFieldLabel('Sponsor', false, true), this.amInput(f.sponsor||'', v=>this.amSetForm('sponsor',v), { placeholder:'sponsor@acme.com' }), this.amHint('Secondary stakeholder who authorized this agent\u2019s deployment. For audit traceability only.') ], '4px'));
+
+    const foot = h('div', { style:{ padding:'16px 26px', borderTop:'1px solid var(--line)', background:'var(--surface-2)' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } },
+        h('button', { onClick:()=>this.amCloseDrawer(), style:{ background:'transparent', border:0, color:'var(--ink-500)', fontSize:'13.5px', fontWeight:600, cursor:'pointer', padding:'8px 4px' } }, 'Cancel'),
+        h('button', { disabled:!valid, onClick:()=>this.amSave(), style:{ display:'inline-flex', alignItems:'center', gap:'7px', height:'40px', padding:'0 18px', borderRadius:'var(--radius-md)', border:0, background: valid?'var(--main-rsa-red)':'var(--surface-3)', color: valid?'#fff':'var(--ink-300)', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:700, cursor: valid?'pointer':'not-allowed' } }, editing ? 'Save changes' : 'Save agent')),
+      h('p', { style:{ fontSize:'12px', color:'var(--ink-300)', margin:'10px 0 0', lineHeight:1.45 } }, 'Agent becomes Active immediately. Changes take effect on the next tool call.'));
+
+    return this.amDrawerShell(title, body, foot);
+  }
+
+  amDrawerDetail() {
+    const h = this.h; const agent = this.state.amDrawer.agent; const res = this.state.amVerify; const verifying = this.state.amVerifying;
+    const title = this.amDrawerHead('fluent:bot-24-regular',
+      h('h2', { style:{ fontFamily:'var(--font-mono, monospace)', fontWeight:700, fontSize:'18px', margin:0, color:'var(--ink-900)', wordBreak:'break-all' } }, agent.name),
+      h('div', { style:{ marginTop:'8px' } }, this.amStatusBadge(agent.status)));
+
+    const metaCell = (k, v, mono) => h('div', { style:{ background:'var(--surface)', padding:'12px 14px' } },
+      h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-300)', marginBottom:'5px' } }, k),
+      h('div', { style:{ fontSize: mono?'12.5px':'13.5px', color:'var(--ink-900)', fontWeight:600, fontFamily: mono?'var(--font-mono, monospace)':'var(--font-ui)', wordBreak: mono?'break-all':'normal' } }, v));
+
+    const body = h('div', null,
+      h('div', { style:{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1px', background:'var(--line)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', overflow:'hidden', marginBottom:'24px' } },
+        metaCell('Delegation', this.amDelegPill(agent.deleg)),
+        metaCell('Role', agent.role, true),
+        metaCell('Owner', agent.owner),
+        metaCell('Client ID', agent.clientId, true)),
+      h('p', { style:{ fontSize:'12px', fontWeight:700, letterSpacing:'.1em', textTransform:'uppercase', color:'var(--ink-500)', margin:'0 0 14px', display:'flex', alignItems:'center', gap:'8px' } }, h('iconify-icon', { icon:'fluent:key-24-regular', style:{ fontSize:'15px', color:'var(--ink-300)' } }), 'Verify token'),
+      this.amFieldLabel('Paste a sample JWT from your IdP'),
+      h('textarea', { value:this.state.amJwt||'', spellCheck:false, onChange:(e)=>this.setState({ amJwt:e.target.value }), style:{ width:'100%', boxSizing:'border-box', resize:'vertical', minHeight:'92px', fontFamily:'var(--font-mono, monospace)', fontSize:'12.5px', lineHeight:1.5, wordBreak:'break-all', padding:'11px 13px', border:'1.5px solid var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)', color:'var(--ink-900)' } }),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'14px', marginTop:'12px' } },
+        h('button', { onClick:()=>this.amRunVerify(), disabled:verifying, style:{ display:'inline-flex', alignItems:'center', gap:'8px', height:'40px', padding:'0 18px', borderRadius:'var(--radius-md)', border:0, background:'var(--main-rsa-black)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:700, cursor: verifying?'wait':'pointer' } },
+          h('iconify-icon', { icon:'fluent:shield-checkmark-24-regular', style:{ fontSize:'16px' } }), verifying ? 'Verifying…' : 'Verify'),
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--ink-300)' } }, 'Simulate',
+          h('button', { onClick:()=>this.amRunVerify('pass'), style:{ background:'transparent', border:0, color:'var(--ink-500)', fontSize:'12.5px', fontWeight:600, cursor:'pointer', textDecoration:'underline' } }, 'pass'),
+          h('button', { onClick:()=>this.amRunVerify('fail'), style:{ background:'transparent', border:0, color:'var(--ink-500)', fontSize:'12.5px', fontWeight:600, cursor:'pointer', textDecoration:'underline' } }, 'fail'))),
+      res === 'pass' ? h('div', { style:{ marginTop:'18px', border:'1px solid var(--status-success-border)', background:'var(--status-success-bg)', borderRadius:'var(--radius-md)', padding:'14px 16px', display:'flex', alignItems:'center', gap:'10px' } },
+        h('div', { style:{ width:'30px', height:'30px', borderRadius:'50%', display:'grid', placeItems:'center', flex:'none', background:'#CDEFDB', color:'var(--success)' } }, h('iconify-icon', { icon:'fluent:shield-checkmark-24-filled', style:{ fontSize:'18px' } })),
+        h('div', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--status-success-text)', lineHeight:1.4 } }, 'Signature valid. IdP identity matches registered agent.')) : null,
+      res === 'fail' ? h('div', { style:{ marginTop:'18px', border:'1px solid var(--status-danger-border)', background:'var(--status-danger-bg)', borderRadius:'var(--radius-md)', overflow:'hidden' } },
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', padding:'14px 16px' } },
+          h('div', { style:{ width:'30px', height:'30px', borderRadius:'50%', display:'grid', placeItems:'center', flex:'none', background:'#FBD9D6', color:'var(--danger)' } }, h('iconify-icon', { icon:'fluent:shield-error-24-filled', style:{ fontSize:'18px' } })),
+          h('div', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--status-danger-text)', lineHeight:1.4 } }, 'Verification failed. Token identity does not match the registered agent.')),
+        h('table', { style:{ width:'100%', borderCollapse:'collapse', borderTop:'1px solid var(--status-danger-border)' } },
+          h('thead', null, h('tr', null, ['Field','Expected','Actual'].map((c,i)=>h('th', { key:i, style:{ fontSize:'10.5px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--main-rsa-dark-red)', textAlign:'left', padding:'8px 14px', background:'rgba(190,58,52,.08)' } }, c)))),
+          h('tbody', null, [['sub','a1b2c3d4','x9y8z7w6'],['issuer','https://acme.okta.com','https://other.idp.com'],['audience','mcp-gateway.rsa.com/acme','mcp-gateway.rsa.com/beta']].map((r,i)=>
+            h('tr', { key:i }, h('td', { style:{ fontSize:'12px', padding:'9px 14px', borderTop:'1px solid var(--status-danger-border)', fontWeight:700, color:'var(--ink-900)', whiteSpace:'nowrap' } }, r[0]),
+              h('td', { style:{ fontSize:'12px', padding:'9px 14px', borderTop:'1px solid var(--status-danger-border)', fontFamily:'var(--font-mono, monospace)', color:'var(--success)', wordBreak:'break-all' } }, r[1]),
+              h('td', { style:{ fontSize:'12px', padding:'9px 14px', borderTop:'1px solid var(--status-danger-border)', fontFamily:'var(--font-mono, monospace)', color:'var(--main-rsa-dark-red)', wordBreak:'break-all' } }, r[2]))))) ) : null);
+
+    return this.amDrawerShell(title, body, null);
+  }
+
+  amToastHost() {
+    const h = this.h; const toasts = this.state.amToasts || [];
+    const tint = { success:'var(--success)', warning:'#B45309', error:'var(--danger)' };
+    const tico = { success:'fluent:checkmark-circle-24-filled', warning:'fluent:warning-24-filled', error:'fluent:error-circle-24-filled' };
+    return h('div', { style:{ position:'fixed', bottom:'22px', right:'22px', zIndex:200, display:'flex', flexDirection:'column', gap:'10px', width:'360px', maxWidth:'calc(100vw - 44px)' } },
+      toasts.map(t => h('div', { key:t.id, style:{ display:'flex', alignItems:'flex-start', gap:'11px', background:'var(--surface)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-lg, 0 12px 28px rgba(16,19,23,.16))', padding:'13px 14px', borderLeft:'3px solid '+(tint[t.type]||'var(--ink-300)') } },
+        h('iconify-icon', { icon:tico[t.type]||'fluent:info-24-filled', style:{ fontSize:'18px', flex:'none', marginTop:'1px', color:tint[t.type]||'var(--ink-500)' } }),
+        h('div', { style:{ flex:1, minWidth:0 } },
+          h('p', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--ink-900)', margin:'0 0 2px' } }, t.title),
+          t.msg ? h('p', { style:{ fontSize:'12.5px', color:'var(--ink-500)', margin:0, lineHeight:1.45 } }, t.msg) : null),
+        h('button', { onClick:()=>this.amDismiss(t.id), style:{ background:'transparent', border:0, cursor:'pointer', color:'var(--ink-300)', width:'22px', height:'22px', display:'grid', placeItems:'center', borderRadius:'var(--radius-sm)', flex:'none' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'14px' } })))));
+  }
+
+  sc_agentMgmt() {
+    const h = this.h;
+    const agents = this.state.amAgents || this.amInitial();
+    const query = this.state.amQuery || '';
+    const confirm = this.state.amConfirm || null;
+    const drawer = this.state.amDrawer || null;
+    const q = query.trim().toLowerCase();
+    const filtered = agents.filter(a => !q || a.name.toLowerCase().includes(q) || a.role.toLowerCase().includes(q) || a.status.includes(q) || this.AM_DELEG()[a.deleg][0].toLowerCase().includes(q));
+
+    return h('div', null,
+      this.pageHead('Agent management', 'Register, verify, quarantine and decommission the AI agents connected through the Gateway for Acme Corp.', [
+        this.btn('Register agent', { primary:true, icon:'fluent:add-24-regular', onClick:()=>this.amOpenCreate(null) }),
+      ]),
+      this.section(h('div', null,
+        this.amInventorySetup(),
+        h('p', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.14em', textTransform:'uppercase', color:'var(--ink-500)', margin:'0 0 14px' } }, 'Current inventory'),
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'16px' } },
+          h('div', { style:{ position:'relative', flex:1, maxWidth:'460px' } },
+            h('iconify-icon', { icon:'heroicons:magnifying-glass', style:{ position:'absolute', left:'12px', top:'50%', transform:'translateY(-50%)', fontSize:'16px', color:'var(--ink-300)', pointerEvents:'none' } }),
+            h('input', { value:query, onChange:(e)=>this.setState({ amQuery:e.target.value }), placeholder:'Filter by name, status, or delegation model…', style:{ width:'100%', boxSizing:'border-box', fontSize:'14px', padding:'10px 12px 10px 36px', border:'1.5px solid var(--line-strong)', borderRadius:'var(--radius-md)', background:'var(--surface)', color:'var(--ink-900)', fontFamily:'var(--font-ui)' } })),
+          h('span', { style:{ fontSize:'13px', color:'var(--ink-500)', marginLeft:'auto' } }, filtered.length+' of '+agents.length+' agents')),
+        this.amTable(filtered, confirm),
+      )),
+      drawer && (drawer.mode === 'create' || drawer.mode === 'edit') ? this.amDrawerCreate() : null,
+      drawer && drawer.mode === 'detail' && drawer.agent ? this.amDrawerDetail() : null,
+      this.amToastHost(),
+    );
+  }
+
+  renderContent() {
+    const mapped = { overview:'sc_overview', mcp:'sc_mcp', roles:'sc_roles', policyRules:'sc_policyRules', hitl:'sc_hitl', auditLog:'sc_auditLog', sessions:'sc_sessions', shadow:'sc_shadow', agents:'sc_agents', agentMgmt:'sc_agentMgmt', posture:'sc_posture', connectors:'sc_connectors', auditReports:'sc_auditReports', settings:'sc_settings' };
+    const m = mapped[this.state.active];
+    if (m && typeof this[m] === 'function') return this[m]();
+    return this.scPlaceholder();
+  }
+
+  renderVals() {
+    const sku = this.state.sku;
+    const nav = this.navFor(sku);
+
+    const sections = nav.sections
+      .map(s => ({ label: s.label, items: s.items.map(it => this.resolve(it)) }));
+
+    const activeDef = this.findItem(this.state.active) || this.findItem(this.firstItem(sku));
+
+    // eyebrow = section label containing the active item
+    let eyebrow = 'Console';
+    for (const s of nav.sections) if (s.items.some(x => x.id === activeDef.id)) eyebrow = s.label;
+    if (activeDef.id === 'overview' || activeDef.id === 'settings') eyebrow = nav.title;
+
+    const skuNote = {
+      d:'Discovery module only — enforcement and Gateway policy are hidden.',
+      g:'Gateway module only — discovery and posture features are hidden.',
+      i:'Discovery + Gateway — the full agentic security suite is active.',
+    }[sku];
+
+    const segBase = { border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'5px 12px', borderRadius:'7px', whiteSpace:'nowrap', transition:'background .12s, color .12s' };
+    const skuButtons = [ { key:'d', text:'Discovery' }, { key:'g', text:'Gateway' }, { key:'i', text:'Both' } ].map(b => ({
+      text: b.text,
+      style: b.key === sku
+        ? { ...segBase, background:'var(--surface)', color:'var(--ink-900)', boxShadow:'var(--shadow-sm)' }
+        : { ...segBase, background:'transparent', color:'var(--ink-500)' },
+      onClick: () => this.setSku(b.key),
+    }));
+
+    // Page-level primary CTA — RSA Red
+    const cta = this.CTA()[activeDef.id];
+    const ctaStyle = { display:'inline-flex', alignItems:'center', gap:'8px', flexShrink:0, height:'40px', padding:'0 17px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13.5px', fontWeight:700, cursor:'pointer', boxShadow:'var(--shadow-sm)', transition:'background .12s' };
+
+    return {
+      suiteTitle: nav.title,
+      suiteSubtitleNode: nav.subtitle ? this.h('span', { style:{ fontFamily:'var(--font-ui)', fontSize:'10.5px', fontWeight:500, color:'rgba(255,255,255,.5)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, nav.subtitle) : null,
+      sections,
+      overview: this.resolve({ id:'overview', label:'Overview', icon:'home' }),
+      settings: this.resolve({ id:'settings', label:'Settings', icon:'settings' }),
+      contentNode: this.renderContent(),
+      skuButtons,
+      navCol: this.state.navCollapsed ? '1' : '0',
+      toggleNav: () => this.toggleNav(),
+      navToggleIcon: this.state.navCollapsed ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular',
+      eyebrow,
+      pageTitle: activeDef.label,
+      pageDesc: this.DESC()[activeDef.id] || '',
+      pageIcon: 'fluent:' + activeDef.icon + '-24-regular',
+      skuNote,
+      hasCta: !!cta,
+      ctaLabel: cta ? cta.l : '',
+      ctaIcon: cta ? cta.i : '',
+      ctaStyle,
+      ctaHover: { background:'var(--main-rsa-dark-red)' },
+      iconBtnHover: { background:'var(--surface-2)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/figma/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/styles.css">
+  <script src="_ds/uxd-design-system-096cce34-0ccb-48a6-b277-69dba9007292/_ds_bundle.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script src="rsa-shell.js"></script>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:10px;height:10px;}
+    ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;}
+    @keyframes ar-fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+    @keyframes ar-slide{from{transform:translateX(24px);opacity:.4;}to{transform:none;opacity:1;}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:var(--surface-2);font-family:var(--font-ui);color:var(--ink-900);">
+  {{ page }}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940}}">
+class Component extends DCLogic {
+  state = { src:'all', view:'timeline', sel:null, exp:{} };
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+
+  // ── Unified event model — merges the two existing audit trails 1:1 ───────
+  // Discovery events (actor/action/target/meta) + Control events (agent/tool/
+  // decision/rule/depth/latency + forensics + delegation). Nothing invented.
+  EVENTS() {
+    if (this._e) return this._e;
+    const D = (ts, actor, action, target, meta) => ({ src:'discovery', ts, actor, action, target, meta });
+    const C = (ts, agent, tool, dec, rule, depth, lat, extra) => Object.assign({ src:'control', ts, agent, tool, dec, rule, depth, lat }, extra||{});
+    const H = (ts, agent, tool, hitlDec, approver, aal, method, lat) => ({ src:'control', hitl:true, ts, agent, tool, dec:(hitlDec==='approved'?'allow':'deny'), rule:'HITL decision', depth:3, lat, approver, aal, method, hitlDec });
+    this._e = [
+      H('14:28:44','data-exporter','confluence__export','approved','S. Patel','AAL2','FIDO2','33.2s'),
+      H('14:15:09','billing-agent','jira__bulk_delete','denied','J. Smith','AAL2','Push','55s'),
+      C('14:32:01','billing-agent','jira__create_issue','allow','Scope Gate',1,'42ms'),
+      D('14:22:08','system','discovery.merge','sa-ledger-recon \u21c4 sp-ledger-recon','confidence=0.94'),
+      C('14:31:47','billing-agent','jira__delete_issue','deny','Tool Permission #2',1,'18ms'),
+      D('14:21:54','maya.chen','identity.update','drift-research-copilot','risk_tier=high \u2192 critical'),
+      C('14:30:22','pr-reviewer','github__create_pr','allow',null,2,'65ms'),
+      C('14:29:55','billing-agent','jira__update_issue','allow','Scope Gate',1,'38ms'),
+      C('14:28:11','data-exporter','confluence__export','escalate','Risk Escalation',3,'210ms', { esc:true }),
+      D('14:18:02','system','shadow.detected','claims-langchain-prod (Entra SP)','severity=high'),
+      C('14:27:03','billing-agent','jira__list_projects','allow',null,1,'29ms'),
+      D('14:11:31','andre.clarke','finding.quarantine','pivot-rev-sync','reason=stale_180d'),
+      D('14:02:17','system','connector.sync','AWS IAM (acct prod)','discovered=4'),
+      D('13:55:00','jaya.rao','owner.assign','sa-ledger-recon','owner=p-jrao'),
+      D('13:44:21','system','posture.detect','legacy-perl-cron','orphan, stale'),
+      D('13:30:08','sara.vogel','identity.register','claims-triage-langchain','taxonomy=supervised_agent'),
+    ];
+    return this._e;
+  }
+  rows() {
+    let r = this.EVENTS().slice();
+    if (this.state.src !== 'all') r = r.filter(e=>e.src===this.state.src);
+    return r.sort((a,b)=> a.ts<b.ts?1:a.ts>b.ts?-1:0);
+  }
+
+  // ── Primitives (consistent with the shell) ───────────────────────────────
+  pill(text, kind, small) {
+    const map = { success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' }, warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--warning-800)' }, danger:{ bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' }, info:{ bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' }, neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' }, discovery:{ bg:'var(--informational-50)', bd:'#BCD7EE', tx:'var(--main-rsa-blue)' }, control:{ bg:'#F1EAF6', bd:'#D6C2E6', tx:'#6B3FA0' } };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:small?'10.5px':'11.5px', fontWeight:600, lineHeight:1, padding:small?'2px 7px':'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  card(kids, extra) { return this.h('div', { style:{ background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', ...(extra||{}) } }, kids); }
+  th(label, w) { return this.h('th', { style:{ textAlign:'left', fontFamily:'var(--font-ui)', fontSize:'11px', fontWeight:700, letterSpacing:'.04em', textTransform:'uppercase', color:'var(--ink-500)', padding:'10px 14px', borderBottom:'1px solid var(--line)', whiteSpace:'nowrap', width:w||'auto', background:'var(--surface-2)' } }, label); }
+  td(kids, extra) { return this.h('td', { style:{ padding:'11px 14px', fontSize:'13px', color:'var(--ink-700)', borderBottom:'1px solid var(--line)', verticalAlign:'middle', ...(extra||{}) } }, kids); }
+  btn(label, opts) { opts = opts || {}; const k = opts.kind||'default'; const h=this.h; const primary=k==='primary'; return h('button', { onClick:opts.onClick, style:{ display:'inline-flex', alignItems:'center', justifyContent:'center', gap:'7px', height:opts.sm?'34px':'40px', padding:'0 15px', borderRadius:'var(--radius-md)', border:'1px solid '+(primary?'var(--main-rsa-red)':'var(--line-strong)'), background:primary?'var(--main-rsa-red)':'var(--surface)', color:primary?'#fff':'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:primary?700:600, cursor:'pointer', whiteSpace:'nowrap' }, 'style-hover':primary?{ background:'var(--main-rsa-dark-red)' }:{ background:'var(--surface-2)' } }, opts.icon?h('iconify-icon', { icon:opts.icon, style:{ fontSize:'17px' } }):null, label); }
+  section(kids) { return this.h('div', { style:{ padding:'0 32px 20px' } }, kids); }
+  modeSubtitle() {
+    const m = this.state.src;
+    if (m === 'discovery') return 'Governance, inventory, and lifecycle events for every non-human identity \u2014 discovery, ownership, registration, and risk changes, in one exportable, CIM-aligned trail forwarded to your SIEM.';
+    if (m === 'control') return 'Runtime enforcement across every tool call \u2014 allow / deny decisions, escalations, HITL outcomes, and delegation forensics, in one exportable, CIM-aligned trail forwarded to your SIEM.';
+    return 'One append-only, CIM-aligned trail across Discover and Control \u2014 every identity lifecycle event and every runtime tool-call decision, in one exportable timeline forwarded to your SIEM.';
+  }
+  modeMetrics() {
+    // Same card frame; context-appropriate reads. All values already exist on the source pages.
+    const m = this.state.src, ev = this.EVENTS();
+    if (m === 'discovery') return [ this.metric('Events / hour','14,228','CIM-aligned'), this.metric('Discovery events', String(ev.filter(e=>e.src==='discovery').length), 'last 24h'), this.metric('Retention','365d','single-tenant isolation'), this.metric('Backlog','0','queue drained') ];
+    if (m === 'control') return [ this.metric('Events / hour','14,228','CIM-aligned'), this.metric('Control events', String(ev.filter(e=>e.src==='control').length), 'last 24h'), this.metric('Retention','365d','single-tenant isolation'), this.metric('Backlog','0','queue drained') ];
+    return [ this.metric('Events / hour','14,228','CIM-aligned'), this.metric('Forwarder','OK','last forward 18s ago','var(--success)'), this.metric('Retention','365d','single-tenant isolation'), this.metric('Backlog','0','queue drained') ];
+  }
+  modeFilters() {
+    // Filters adapt to mode, reusing only fields already present in each source.
+    const m = this.state.src;
+    if (m === 'control') return [ this.filterChip('Agent','All'), this.filterChip('Tool prefix','All'), this.filterChip('Decision','Allow · Deny'), this.filterChip('Date range','Last 24h') ];
+    if (m === 'discovery') return [ this.filterChip('Actor','All'), this.filterChip('Action','All'), this.filterChip('Connector','All'), this.filterChip('Date range','Last 24h') ];
+    return [ this.filterChip('Actor / agent','All'), this.filterChip('Action','All'), this.filterChip('Decision','Allow · Deny'), this.filterChip('Date range','Last 24h') ];
+  }
+
+  // ── Source distinction ────────────────────────────────────────────────────
+  srcMark(src) { const h=this.h; const isD = src==='discovery';
+    return h('span', { title: isD?'Discovery-originated':'Control-originated', style:{ display:'inline-flex', alignItems:'center', gap:'6px' } },
+      h('span', { style:{ width:'8px', height:'8px', borderRadius:'2px', background: isD?'var(--main-rsa-blue)':'#6B3FA0', flexShrink:0 } }),
+      h('span', { style:{ fontSize:'11px', fontWeight:700, color: isD?'var(--main-rsa-blue)':'#6B3FA0' } }, isD?'Discovery':'Control')); }
+  decPill(dc) { return this.pill({ allow:'Allow', deny:'Deny', escalate:'Escalate' }[dc], dc==='allow'?'success':dc==='deny'?'danger':'warning', true); }
+  ctrlDecCell(e) { return e.hitl ? this.pill(e.hitlDec==='approved'?'HITL approved':'HITL denied', e.hitlDec==='approved'?'success':'danger', true) : this.decPill(e.dec); }
+
+  // ── KPI / report rail (reused from Discover audit page) ──────────────────
+  metric(lbl, val, sub, tone) { const h=this.h; return h('div', { style:{ flex:'1 1 0', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'15px 18px' } }, h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-500)' } }, lbl), h('div', { style:{ fontSize:'26px', fontWeight:900, letterSpacing:'-.02em', color: tone||'var(--ink-900)', fontVariantNumeric:'tabular-nums', lineHeight:1.1 } }, val), h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px' } }, sub)); }
+  kv(k, v) { const h=this.h; return h('div', { style:{ display:'flex', gap:'14px', padding:'9px 0', borderTop:'1px solid var(--line)' } }, h('div', { style:{ width:'118px', flexShrink:0, fontSize:'12.5px', color:'var(--ink-500)' } }, k), h('div', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontWeight:500 } }, v)); }
+
+  reportRail() {
+    const h = this.h;
+    return h('div', { style:{ display:'flex', flexDirection:'column', gap:'16px' } },
+      this.card(h('div', { style:{ padding:'16px 18px' } },
+        h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'8px' } }, h('span', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--ink-900)' } }, 'SIEM forwarder'), this.pill('Forwarding','success',true)),
+        this.kv('Format','CIM-aligned · syslog / JSON'), this.kv('Destinations','Splunk · Sentinel · QRadar · Chronicle'), this.kv('Last forward','18s ago · OK'), this.kv('Backlog','0 (queue drained)'))),
+      this.card(h('div', { style:{ padding:'16px 18px' } },
+        h('div', { style:{ fontSize:'13.5px', fontWeight:700, color:'var(--ink-900)', marginBottom:'4px' } }, 'Retention by record class'),
+        [['NHI records','7 years','Tier 1 · regulated'],['Audit log','365 days','Tier 1 · regulated'],['Evidence artifacts','90 days','Tier 2']].map((r,i)=>h('div', { key:i, style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px', padding:'9px 0', borderTop:'1px solid var(--line)' } }, h('div', null, h('div', { style:{ fontSize:'12.5px', fontWeight:600, color:'var(--ink-900)' } }, r[0]), h('div', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, r[2])), this.pill(r[1],'info',true))))));
+  }
+
+  // ── Filters + source segmented control ────────────────────────────────────
+  filterChip(label, val) { const h=this.h; return h('button', { style:{ display:'inline-flex', alignItems:'center', gap:'8px', height:'34px', padding:'0 12px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', color:'var(--ink-700)' }, 'style-hover':{ background:'var(--surface-2)' } }, h('span', { style:{ color:'var(--ink-500)' } }, label), h('span', { style:{ fontWeight:600, color:'var(--ink-900)' } }, val), h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'14px', color:'var(--ink-300)' } })); }
+  srcSeg() {
+    const h = this.h, cur = this.state.src;
+    const opt = (id, label, count) => h('button', { key:id, onClick:()=>this.setState({ src:id, sel:null }), style:{ display:'inline-flex', alignItems:'center', gap:'7px', border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'6px 13px', borderRadius:'7px', color: cur===id?'var(--ink-900)':'var(--ink-500)', background: cur===id?'var(--surface)':'transparent', boxShadow: cur===id?'var(--shadow-sm)':'none' } },
+      id!=='all' ? h('span', { style:{ width:'8px', height:'8px', borderRadius:'2px', background: id==='discovery'?'var(--main-rsa-blue)':'#6B3FA0' } }) : null, label,
+      h('span', { style:{ fontSize:'11px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 7px' } }, String(count)));
+    const all = this.EVENTS(), d = all.filter(e=>e.src==='discovery').length, c = all.filter(e=>e.src==='control').length;
+    return h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } }, opt('all','All sources', all.length), opt('discovery','Discovery', d), opt('control','Control', c));
+  }
+
+  // ── Discovery meta → labelled governance fields (parses existing meta) ────
+  discoFields(e) {
+    const a = e.action;
+    const rows = [['Actor', e.actor], ['Target', e.target]];
+    if (a === 'shadow.detected') rows.push(['Discovery source', 'Endpoint / IdP telemetry'], ['Severity', (e.meta.split('=')[1]||'').trim()], ['Registration state', 'Unregistered']);
+    else if (a === 'discovery.merge') rows.push(['Discovery source', 'Connector correlation'], ['Confidence', (e.meta.split('=')[1]||'').trim()], ['Merge', e.target]);
+    else if (a === 'owner.assign') rows.push(['Ownership change', 'Unassigned \u2192 assigned'], ['New owner', (e.meta.split('=')[1]||'').trim()]);
+    else if (a === 'identity.update') rows.push(['Risk classification', (e.meta.split('=')[1]||'').trim()], ['Change type', 'Risk tier update']);
+    else if (a === 'finding.quarantine') rows.push(['Disposition', 'Quarantined'], ['Reason', (e.meta.split('=')[1]||'').trim()]);
+    else if (a === 'connector.sync') rows.push(['Connector', e.target], ['Result', (e.meta||'').trim()]);
+    else if (a === 'posture.detect') rows.push(['Posture finding', (e.meta||'').trim()], ['Registration state', 'Discovered']);
+    else if (a === 'identity.register') rows.push(['Registration state', 'Registered'], ['Classification', (e.meta.split('=')[1]||'').trim()]);
+    else rows.push(['Detail', e.meta]);
+    return rows;
+  }
+
+  // ── Unified timeline table ────────────────────────────────────────────────
+  eventLabel(e) { return e.src==='control' ? e.tool : e.action; }
+  eventActor(e) { return e.src==='control' ? e.agent : e.actor; }
+  timeline() {
+    const h = this.h, rows = this.rows(), mode = this.state.src;
+    // Mode-aware columns over one consistent table structure.
+    const showSrc = mode === 'all';
+    const c3 = mode === 'control' ? 'Agent' : mode === 'discovery' ? 'Actor' : 'Actor';
+    const c4 = mode === 'control' ? 'Tool' : mode === 'discovery' ? 'Action' : 'Action / tool';
+    const c5 = mode === 'control' ? 'Depth' : mode === 'discovery' ? 'Target' : 'Target';
+    const c6 = mode === 'control' ? 'Decision' : mode === 'discovery' ? 'Detail' : 'Decision / detail';
+    const row = (e, i) => { const sel = this.state.sel===i;
+      return h('tr', { key:i, onClick:()=>this.setState({ sel: sel?null:i }), style:{ cursor:'pointer', background: sel?'var(--surface-3)':'transparent' }, 'style-hover':{ background:'var(--surface-2)' } },
+        this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-500)' } }, e.ts), { width:'92px' }),
+        showSrc ? this.td(this.srcMark(e.src), { width:'128px' }) : null,
+        this.td(h('span', { style:{ fontSize:'12.5px', color: this.eventActor(e)==='system'?'var(--ink-500)':'var(--ink-900)' } }, this.eventActor(e))),
+        this.td(h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color: e.src==='control'?'var(--ink-900)':'var(--main-rsa-blue)', fontWeight:600 } }, this.eventLabel(e))),
+        this.td(e.src==='control' ? h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } }, 'depth '+e.depth) : h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)' } }, e.target), { }),
+        this.td(e.src==='control' ? this.ctrlDecCell(e) : h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11.5px', color:'var(--ink-500)' } }, e.meta), { width:'150px' }),
+        this.td(h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', color:'var(--type-link)', fontWeight:600, fontSize:'12px', whiteSpace:'nowrap' } }, 'Inspect', h('iconify-icon', { icon:'fluent:chevron-right-24-regular', style:{ fontSize:'15px' } })), { textAlign:'right', width:'96px' })); };
+    return this.card(h('div', null,
+      h('div', { style:{ padding:'13px 18px', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'10px' } },
+        h('span', { style:{ fontSize:'14px', fontWeight:700, color:'var(--ink-900)' } }, mode==='discovery'?'Discovery audit log':mode==='control'?'Control audit log':'Unified audit log'),
+        h('span', { style:{ fontSize:'12px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 9px' } }, String(rows.length)),
+        h('span', { style:{ marginLeft:'auto', display:'inline-flex', alignItems:'center', gap:'6px', fontSize:'11.5px', color:'var(--success)', fontWeight:600 } }, h('span', { style:{ width:'7px', height:'7px', borderRadius:'50%', background:'var(--success)' } }), 'tailing · scope: tenant')),
+      h('div', { style:{ overflowX:'auto' } }, h('table', { style:{ width:'100%', borderCollapse:'collapse', minWidth:'860px' } },
+        h('thead', null, h('tr', null, this.th('Time','92px'), showSrc?this.th('Source','128px'):null, this.th(c3), this.th(c4), this.th(c5), this.th(c6,'150px'), this.th(''))),
+        h('tbody', null, rows.map(row))))
+    ), { overflow:'hidden' });
+  }
+
+  // ── Investigation drawer ──────────────────────────────────────────────────
+  drawer() {
+    const h = this.h, rows = this.rows(), e = this.state.sel!=null ? rows[this.state.sel] : null;
+    if (!e) return null;
+    const close = () => this.setState({ sel:null });
+    const isC = e.src==='control';
+    const field = (k, v, mono) => h('div', { style:{ display:'grid', gridTemplateColumns:'120px 1fr', gap:'10px', padding:'7px 0', borderBottom:'1px solid var(--line)' } }, h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, k), h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)', fontFamily: mono?'var(--font-mono, monospace)':'inherit', wordBreak:'break-word' } }, v));
+    const sect = (title, icon, body) => h('div', { style:{ padding:'16px 22px', borderBottom:'1px solid var(--line)' } }, h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'10px' } }, h('iconify-icon', { icon, style:{ fontSize:'16px', color:'var(--ink-500)' } }), h('span', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--ink-500)' } }, title)), body);
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:60 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:'460px', maxWidth:'96vw', background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.16)', zIndex:61, display:'flex', flexDirection:'column', animation:'ar-slide .18s ease' } },
+        h('div', { style:{ padding:'18px 22px', borderBottom:'1px solid var(--line)' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } }, h('div', { style:{ marginBottom:'7px' } }, this.srcMark(e.src)), h('div', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25, fontFamily:'var(--font-mono, monospace)' } }, this.eventLabel(e))),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'7px', marginTop:'11px', flexWrap:'wrap' } }, h('span', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-500)' } }, e.ts), isC?this.ctrlDecCell(e):null, (isC&&e.esc)?this.pill('Escalated','warning',true):null)),
+        h('div', { style:{ flex:1, overflowY:'auto' } },
+          sect('Event', 'fluent:info-24-regular', h('div', null,
+            field(isC?'Agent':'Actor', this.eventActor(e), isC),
+            isC ? field('Tool', e.tool, true) : null,
+            (isC && e.hitl) ? field('Approver', e.approver) : null,
+            (isC && e.hitl) ? field('Assurance', e.aal+' · '+e.method) : null,
+            isC ? field('Decision', e.hitl ? (e.hitlDec==='approved'?'HITL approved':'HITL denied') : { allow:'Allow', deny:'Deny', escalate:'Escalate' }[e.dec]) : this.discoFields(e).slice(1).map((r,i)=>h('div', { key:i, style:{ display:'grid', gridTemplateColumns:'120px 1fr', gap:'10px', padding:'7px 0', borderBottom:'1px solid var(--line)' } }, h('span', { style:{ fontSize:'12px', color:'var(--ink-500)' } }, r[0]), h('span', { style:{ fontSize:'12.5px', color:'var(--ink-900)', wordBreak:'break-word' } }, r[1]))),
+            isC ? field('Matched rule', e.rule || '—') : null,
+            isC ? field('Call depth', 'Depth '+e.depth) : null,
+            isC ? field('Latency', e.hitl ? e.lat+' (time to decision)' : e.lat) : null)),
+          isC ? sect('Forensics', 'fluent:fingerprint-24-regular', h('div', null,
+            field('Parameter hash', 'sha256:a3f9b2c1d8e4\u2026', true),
+            field('Backend target', 'confluence-mcp.acme.internal', true),
+            e.esc ? h('div', { style:{ display:'flex', gap:'8px', marginTop:'10px', padding:'10px 12px', background:'var(--status-warning-bg)', border:'1px solid var(--status-warning-border)', borderRadius:'var(--radius-md)', fontSize:'12px', color:'var(--warning-800)' } }, h('iconify-icon', { icon:'fluent:warning-24-regular', style:{ fontSize:'15px', flexShrink:0 } }), h('span', null, h('b', null, 'Escalated at Risk Stage'), ' \u2014 tool classified High risk; HITL approval required before execution.')) : null)) : null,
+          isC ? sect('Delegation chain', 'fluent:organization-24-regular', h('div', { style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'12px', color:'var(--ink-700)', lineHeight:1.8 } }, h('div', null, 'orchestrator-agent'), h('div', { style:{ paddingLeft:'16px' } }, '\u2514\u2500\u2500 ', h('b', { style:{ color:'var(--ink-900)' } }, e.agent), ' (this agent)'), h('div', { style:{ paddingLeft:'34px', color:'var(--ink-300)' } }, '\u2514\u2500\u2500 no further delegation'))) : null),
+        h('div', { style:{ flexShrink:0, padding:'12px 22px 16px', borderTop:'1px solid var(--line)', display:'flex', gap:'8px' } }, this.btn(isC?'Export CSV':'Export NDJSON', { icon:'fluent:arrow-download-24-regular', full:true }), this.btn('Forward to SIEM', { icon:'fluent:arrow-forward-24-regular' }))));
+  }
+
+  page() {
+    const h = this.h;
+    return h('div', null,
+      h('div', { style:{ height:'56px', background:'var(--surface)', borderBottom:'1px solid var(--line)', display:'flex', alignItems:'center', gap:'9px', padding:'0 28px', fontSize:'13px', color:'var(--ink-500)' } },
+        h('span', null, 'Acme Corp'), h('span', { style:{ color:'var(--ink-300)' } }, '/'), h('span', null, 'Production'), h('span', { style:{ color:'var(--ink-300)' } }, '/'), h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'Audit and reports'),
+        h('span', { style:{ marginLeft:'10px' } }, this.pill('Concept','info')),
+        h('div', { style:{ marginLeft:'auto', display:'flex', gap:'8px' } }, this.btn('Export NDJSON', { sm:true, icon:'fluent:arrow-download-24-regular' }), this.btn('SIEM forwarder', { sm:true, primary:true, icon:'fluent:arrow-forward-24-regular' }))),
+      h('div', { style:{ padding:'26px 32px 14px' } },
+        h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, 'Monitor'),
+        h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, letterSpacing:'-.015em', color:'var(--type-heading)', margin:'0 0 6px' } }, 'Audit and reports'),
+        h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'760px' } }, this.modeSubtitle())),
+      this.section(h('div', { style:{ display:'flex', gap:'16px', flexWrap:'wrap' } }, this.modeMetrics())),
+      this.section(h('div', { style:{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'14px', flexWrap:'wrap' } },
+        this.srcSeg(),
+        h('div', { style:{ display:'flex', gap:'8px', flexWrap:'wrap' } }, this.modeFilters()))),
+      this.section(h('div', { style:{ display:'grid', gridTemplateColumns:'minmax(0, 1.9fr) minmax(0, 1fr)', gap:'20px', alignItems:'start' } }, this.timeline(), this.reportRail())),
+      this.drawer());
+  }
+  renderVals() { return { page: this.page() }; }
+}
+</script>
+</body>
+</html>

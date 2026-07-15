@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;height:100%;}
+    *{box-sizing:border-box;}
+    a{color:var(--type-link);text-decoration:none;}
+    a:hover{color:var(--main-rsa-dark-red);}
+    ::-webkit-scrollbar{width:9px;height:9px;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:6px;}
+    .nav-scroll-light::-webkit-scrollbar-thumb{background:var(--line-strong);}
+    /* Collapsible left nav */
+    aside[data-nav-collapsed="1"]{width:66px !important;}
+    aside[data-nav-collapsed="1"] .nav-txt{display:none !important;}
+    aside[data-nav-collapsed="1"] .nav-row{justify-content:center !important;padding-left:0 !important;padding-right:0 !important;gap:0 !important;}
+    aside[data-nav-collapsed="1"] .nav-seclabel{height:0 !important;padding:0 !important;margin:10px 18px 4px !important;overflow:hidden !important;color:transparent !important;border-top:1px solid rgba(255,255,255,.1);}
+    aside[data-nav-collapsed="1"] .nav-brand{justify-content:center !important;}
+    @keyframes ig-fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+    .ig-canvas{cursor:grab;}
+    .ig-canvas:active{cursor:grabbing;}
+    .ig-root[data-embedded="1"]{height:100% !important;}
+  </style>
+</helmet>
+
+<div class="ig-root" data-embedded="{{ embFlag }}" style="display:flex;height:100vh;width:100%;font-family:var(--font-ui);background:var(--surface-2);color:var(--ink-900);overflow:hidden;">
+
+  <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><aside data-nav-collapsed="{{ navCol }}" style="width:256px;flex-shrink:0;background:var(--main-rsa-black);display:flex;flex-direction:column;overflow:hidden;transition:width .16s ease;">
+    <div class="nav-brand" style="display:flex;align-items:center;gap:12px;padding:18px 18px 15px;border-bottom:1px solid rgba(255,255,255,.08);">
+      <img src="assets/rsa-icon-white.png" alt="RSA" style="height:26px;width:auto;display:block;flex-shrink:0;">
+      <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;">
+        <span style="font-size:13px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:-.01em;">{{ productName }}</span>
+        <span style="font-size:10.5px;font-weight:500;color:rgba(255,255,255,.5);white-space:nowrap;">{{ productSub }}</span>
+      </div>
+    </div>
+
+    <div class="nav-scroll" style="flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 0 14px;">
+      {{ navNode }}
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding:8px 0 8px;">
+      <div class="nav-row" title="Settings" style="display:flex;align-items:center;gap:10px;padding:8px 12px;margin:1px 10px;border-radius:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,.75);cursor:pointer;" style-hover="{{ navHover }}" onClick="{{ goSettings }}">
+        <iconify-icon icon="fluent:settings-24-regular" style="font-size:19px;color:rgba(255,255,255,.55);"></iconify-icon>
+        <span class="nav-txt">Settings</span>
+      </div>
+      <div class="nav-row" style="display:flex;align-items:center;gap:10px;padding:8px 18px 4px;margin-top:4px;">
+        <div style="width:32px;height:32px;border-radius:999px;background:var(--main-rsa-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;">AC</div>
+        <div class="nav-txt" style="display:flex;flex-direction:column;min-width:0;flex:1;">
+          <span style="font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Andre Clarke</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">IGA operator</span>
+        </div>
+        <iconify-icon class="nav-txt" icon="fluent:chevron-up-down-24-regular" style="font-size:16px;color:rgba(255,255,255,.4);flex-shrink:0;"></iconify-icon>
+      </div>
+    </div>
+  </aside></sc-if>
+
+  <main style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;">
+    <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}"><header style="height:66px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:0 28px;font-size:13px;color:var(--ink-500);">
+      <button title="Toggle navigation" onClick="{{ toggleNav }}" style="width:36px;height:36px;margin-right:4px;flex-shrink:0;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-700);" style-hover="{{ navHoverLight }}">
+        <iconify-icon icon="{{ navToggleIcon }}" style="font-size:19px;"></iconify-icon>
+      </button>
+      <span>Acme Corp</span>
+      <button title="Switch environment" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-700);font-family:var(--font-ui);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;" style-hover="{{ navHoverLight }}">
+        <span style="width:7px;height:7px;border-radius:999px;background:var(--success);flex-shrink:0;"></span>
+        <span>{{ envName }}</span>
+        <iconify-icon icon="fluent:chevron-down-24-regular" style="font-size:13px;color:var(--ink-300);"></iconify-icon>
+      </button>
+      <span style="color:var(--ink-300);">/</span>
+      <span>{{ pageSection }}</span>
+      <span style="color:var(--ink-300);">/</span>
+      <span style="font-weight:700;color:var(--ink-900);">Identity graph</span>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;">
+        <div style="display:flex;gap:2px;padding:3px;background:var(--surface-3);border-radius:var(--radius-md);" title="Switch product module">
+          <sc-for list="{{ skuButtons }}" as="skb" hint-placeholder-count="3">
+            <button style="{{ skb.style }}" onClick="{{ skb.onClick }}">{{ skb.text }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:0 12px;height:38px;width:200px;">
+          <iconify-icon icon="heroicons:magnifying-glass" style="font-size:16px;color:var(--ink-300);"></iconify-icon>
+          <input placeholder="Search…" style="border:0;outline:0;background:transparent;flex:1;min-width:0;font-family:var(--font-ui);font-size:13px;color:var(--ink-900);">
+        </div>
+        <button title="Notifications" style="position:relative;width:38px;height:38px;border-radius:var(--radius-md);border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-500);" style-hover="{{ navHoverLight }}">
+          <iconify-icon icon="fluent:alert-24-regular" style="font-size:19px;"></iconify-icon>
+          <span style="position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:999px;background:var(--main-rsa-red);border:1.5px solid var(--surface);"></span>
+        </button>
+      </div>
+    </header></sc-if>
+
+    <div class="nav-scroll-light" style="flex:1;overflow-y:auto;position:relative;">
+      {{ contentNode }}
+    </div>
+    {{ drawerNode }}
+  </main>
+</div>
+<template id="__bundler_thumbnail" data-bg-color="#1F2C36">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1F2C36"/>
+    <line x1="600" y1="400" x2="380" y2="250" stroke="#289CFF" stroke-width="6"/>
+    <line x1="600" y1="400" x2="840" y2="250" stroke="#3f4a55" stroke-width="6"/>
+    <line x1="600" y1="400" x2="400" y2="560" stroke="#3f4a55" stroke-width="6"/>
+    <line x1="600" y1="400" x2="820" y2="560" stroke="#3f4a55" stroke-width="6"/>
+    <circle cx="600" cy="400" r="58" fill="#123a5e" stroke="#289CFF" stroke-width="8"/>
+    <circle cx="380" cy="250" r="38" fill="#123a5e" stroke="#289CFF" stroke-width="6"/>
+    <circle cx="840" cy="250" r="38" fill="#2c3a2e" stroke="#4bbf7b" stroke-width="6"/>
+    <circle cx="400" cy="560" r="38" fill="#2c3a2e" stroke="#4bbf7b" stroke-width="6"/>
+    <circle cx="820" cy="560" r="38" fill="#3a2c2c" stroke="#d98b7a" stroke-width="6"/>
+  </svg>
+</template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760}}">
+class Component extends DCLogic {
+  state = {
+    query: '', navCollapsed: (function(){ try { return localStorage.getItem('rsaNavCollapsed') === '1'; } catch (e) { return false; } })(), mode: 'network', sku: (function(){ try { const s = localStorage.getItem('rsaSku'); return (s === 'd' || s === 'g' || s === 'i') ? s : 'd'; } catch (e) { return 'd'; } })(),
+    subjects: [], focus: null,
+    view: { x: 0, y: 0, k: 1 },
+    hidden: {}, hover: null, hoverXY: { x: 0, y: 0 },
+    drawerId: null, drawerTab: 'details', igSel: {}, igOpen: {},
+  };
+  h = (t, p, ...k) => React.createElement(t, p, ...k);
+  P = {};        // node positions {id:{x,y,vx,vy}}
+  _W = 960; _H = 620;
+
+  // ── Data (aligned 1:1 with the Discovery inventory data model) ──────────
+  D() {
+    if (this._d) return this._d;
+    const people = { 'p-mchen':'Maya Chen','p-jrao':'Jaya Rao','p-aclark':'Andre Clarke','p-bkim':'Ben Kim','p-svogel':'Sara Vogel','p-tlee':'Theo Lee','p-rnaidu':'Reva Naidu','p-dosei':'Dami Osei','p-mfox':'Mira Fox','p-egar':'Elena Garza' };
+    const apps = { 'app-ledger':'Atlas Ledger','app-claims':'Beacon Claims','app-cx':'Helio CX Workbench','app-research':'Drift Research Copilot','app-pipeline':'Foundry Data Pipeline','app-rev':'Pivot Revenue Ops','app-sec':'Watchtower SecOps','app-marketing':'Halo Marketing Suite','app-hr':'Mosaic HR Service','app-search':'Lumen Internal Search' };
+    const inv = [
+      { id:'nhi-0', name:'drift-research-copilot', type:'supervised_agent', typeLabel:'Supervised agent', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'critical', state:'Active', env:'production', model:'Claude Sonnet 4.5', runtime:'LangGraph', autonomy:'Supervised', delegation:'On-behalf-of', tools:['jira.search','pg.query','confluence.search'], lastActive:'just now', rotated:9 },
+      { id:'nhi-1', name:'sentinel-soar-bot', type:'autonomous_agent', typeLabel:'Autonomous agent', source:'Manual', owner:'p-aclark', app:'app-sec', risk:'critical', state:'Active', env:'production', model:'Claude Opus 4', runtime:'LangGraph · self-hosted', autonomy:'Autonomous', delegation:'Service identity', tools:['edr.quarantine','okta.revoke_session','pager.create'], lastActive:'2 min ago', rotated:4 },
+      { id:'nhi-2', name:'m365-sales-research-agent', type:'supervised_agent', typeLabel:'Supervised agent', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Entra Agent ID', autonomy:'Supervised', delegation:'On-behalf-of', tools:['crm.read','crm.update','mail.send'], lastActive:'3 min ago', rotated:18 },
+      { id:'nhi-3', name:'m365-copilot-studio-marketing', type:'human_bound_agent', typeLabel:'Human-bound agent', source:'Microsoft Entra ID', owner:'p-mfox', app:'app-marketing', risk:'medium', state:'Active', env:'production', model:'Copilot · GPT-4', runtime:'Copilot Studio', autonomy:'Human-bound', delegation:'Per-user (delegated)', tools:['sharepoint.read','mail.send','crm.update'], lastActive:'8 min ago', rotated:22 },
+      { id:'nhi-4', name:'sa-ledger-recon', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'Entra service principal', tools:[], lastActive:'4 hr ago', rotated:412 },
+      { id:'nhi-5', name:'sp-ledger-recon', type:'service_account', typeLabel:'Service account', source:'AWS IAM', owner:'p-jrao', app:'app-ledger', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM user', tools:[], lastActive:'4 hr ago', rotated:412, merged:true },
+      { id:'nhi-6', name:'oauth-zapier-prod', type:'oauth_app', typeLabel:'OAuth app', source:'Microsoft Entra ID', owner:'p-tlee', app:'app-rev', risk:'high', state:'Active', env:'production', model:null, runtime:'OAuth grant (Zapier)', tools:[], lastActive:'22 min ago', rotated:198 },
+      { id:'nhi-7', name:'lumen-vector-indexer', type:'workload_identity', typeLabel:'Workload identity', source:'AWS IAM', owner:'p-egar', app:'app-search', risk:'medium', state:'Active', env:'production', model:null, runtime:'EKS IRSA', tools:[], lastActive:'7 min ago', rotated:31 },
+      { id:'nhi-8', name:'mosaic-hr-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-dosei', app:'app-hr', risk:'medium', state:'Active', env:'production', model:null, runtime:'Okta workflow', tools:[], lastActive:'12 min ago', rotated:60 },
+      { id:'nhi-9', name:'cx-helio-bot', type:'bot_account', typeLabel:'Bot account', source:'Okta', owner:'p-rnaidu', app:'app-cx', risk:'medium', state:'Active', env:'production', model:null, runtime:'Slack bot · Okta-federated', tools:[], lastActive:'1 min ago', rotated:76 },
+      { id:'nhi-10', name:'foundry-ci-deployer', type:'ci_cd_identity', typeLabel:'CI/CD identity', source:'AWS IAM', owner:'p-bkim', app:'app-pipeline', risk:'high', state:'Active', env:'production', model:null, runtime:'AWS IAM role · GitHub OIDC', tools:[], lastActive:'14 min ago', rotated:0 },
+      { id:'nhi-11', name:'legacy-perl-cron', type:'service_account', typeLabel:'Service account', source:'Microsoft Entra ID', owner:null, app:null, risk:'medium', state:'Active', env:'production', model:null, runtime:'Unknown', tools:[], lastActive:'11 mo ago', rotated:1042, stale:true },
+      { id:'nhi-12', name:'pivot-rev-sync', type:'service_account', typeLabel:'Service account', source:'Okta', owner:'p-tlee', app:'app-rev', risk:'low', state:'Suspended', env:'staging', model:null, runtime:'Okta service principal', tools:[], lastActive:'3 d ago', rotated:88 },
+      { id:'nhi-13', name:'confluence-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'low', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['search','fetch','create_page'], lastActive:'5 min ago', rotated:12 },
+      { id:'nhi-14', name:'snowflake-mcp', type:'mcp_server', typeLabel:'MCP server', source:'MCP Gateway', owner:'p-bkim', app:'app-pipeline', risk:'medium', state:'Active', env:'production', model:null, runtime:'MCP server (HTTP)', trust:'gateway-registered', tools:['query','list_tables'], lastActive:'2 min ago', rotated:20 },
+      { id:'nhi-15', name:'claude-desktop-localmcp@corp-laptop-mc14', type:'mcp_server', typeLabel:'MCP server', source:'CrowdStrike Falcon', owner:null, app:null, risk:'high', state:'Discovered', env:'production', model:null, runtime:'Local MCP (stdio) · macOS endpoint', trust:'in-the-wild', tools:['fs.read','fs.write','shell.exec'], lastActive:'6 min ago', rotated:0 },
+      { id:'nhi-16', name:'mcp-filesystem-devbox', type:'mcp_server', typeLabel:'MCP server', source:'Client-config reader', owner:null, app:null, risk:'medium', state:'Discovered', env:'dev', model:null, runtime:'MCP server (stdio) · workstation', trust:'unknown', tools:['fs.read','fs.list','git.read'], lastActive:'2 hr ago', rotated:0 },
+      { id:'nhi-17', name:'session://drift-research-copilot/8f3a2c', type:'runtime_session', typeLabel:'Runtime session', source:'MCP Gateway', owner:'p-mchen', app:'app-research', risk:'medium', state:'Active', env:'production', model:null, runtime:'Live session · expires in 22m', tools:['jira.search','pg.query'], lastActive:'just now', rotated:0 },
+    ];
+    this._d = { people, apps, inv };
+    return this._d;
+  }
+  byId(id) { return this.D().inv.find(x => x.id === id); }
+
+  // ── Node-type legend (Agent / MCP / Service / User / OAuth) ─────────────
+  TYPE = {
+    agent:   { label:'Agent',   ink:'var(--main-rsa-blue)',    soft:'var(--informational-50)',  bd:'#BCD7EE', icon:'fluent:bot-24-filled' },
+    mcp:     { label:'MCP',     ink:'var(--success-700,#1F8A5B)', soft:'var(--status-success-bg)', bd:'var(--status-success-border)', icon:'fluent:server-24-filled' },
+    service: { label:'Service', ink:'var(--secondary-600)',    soft:'var(--secondary-50,#eef2f6)', bd:'#CDD8E3', icon:'fluent:apps-24-filled' },
+    user:    { label:'User',    ink:'var(--main-rsa-dark-red)', soft:'#F7ECEA',                 bd:'#E4C6C2', icon:'fluent:person-24-filled' },
+    oauth:   { label:'OAuth',   ink:'#B4471F',                 soft:'#FCEEE9',                 bd:'#F1B9A8', icon:'fluent:key-24-filled' },
+  };
+  kindOf(n) {
+    const t = n.type;
+    if (['supervised_agent','autonomous_agent','human_bound_agent','runtime_session'].includes(t)) return 'agent';
+    if (t === 'mcp_server') return 'mcp';
+    if (t === 'oauth_app') return 'oauth';
+    return 'service';
+  }
+
+  // ── Graph model derived from the inventory ──────────────────────────────
+  G() {
+    if (this._g) return this._g;
+    const d = this.D(), nodes = [], nodeMap = {}, edges = [], seen = {};
+    const addNode = (o) => { if (!nodeMap[o.id]) { nodeMap[o.id] = o; nodes.push(o); } return nodeMap[o.id]; };
+    const addEdge = (a, b, label) => { const key = a<b?a+'|'+b:b+'|'+a; if (seen[key]) return; seen[key] = 1; edges.push({ a, b, label }); };
+    d.inv.forEach(n => addNode({ id:n.id, kind:this.kindOf(n), name:n.name, risk:n.risk, ref:n }));
+    // owner (user) nodes + ownership edges
+    d.inv.forEach(n => { if (n.owner) { const uid = 'u-'+n.owner; addNode({ id:uid, kind:'user', name:d.people[n.owner], risk:'low', owner:n.owner }); addEdge(n.id, uid, 'owned by'); } });
+    // agents call same-app MCP servers
+    const mcps = d.inv.filter(x => x.type === 'mcp_server');
+    d.inv.forEach(n => { if (this.kindOf(n) === 'agent' && n.app) mcps.filter(m => m.app === n.app && m.id !== n.id).forEach(m => addEdge(n.id, m.id, 'calls')); });
+    // oauth grants authorize same-app agents
+    d.inv.filter(x => x.type === 'oauth_app').forEach(o => { const a = d.inv.filter(x => this.kindOf(x) === 'agent' && x.app === o.app); if (a.length) a.forEach(x => addEdge(o.id, x.id, 'authorizes')); });
+    const adj = {}; nodes.forEach(n => adj[n.id] = new Set());
+    edges.forEach(e => { adj[e.a].add(e.b); adj[e.b].add(e.a); });
+    this._g = { nodes, nodeMap, edges, adj };
+    return this._g;
+  }
+  node(id) { return this.G().nodeMap[id]; }
+  neighbors(id) { return [...(this.G().adj[id] || [])]; }
+
+  // ── Query parsing (NL + direct) ─────────────────────────────────────────
+  parseQuery(q) {
+    const s = (q || '').toLowerCase().trim(); if (!s) return [];
+    const inv = this.D().inv, people = this.D().people;
+    const kw = /(agent|mcp|server|service|workload|ci\/?cd|cron|bot|oauth|grant|user|owner|critical|high|medium|low|risk|unowned|orphan|no owner|shadow|unregistered|discovered|wild|unsanction|all|find|show|with)/.test(s);
+    if (kw) {
+      let c = inv.slice();
+      if (/critical/.test(s)) c = c.filter(n => n.risk === 'critical');
+      else if (/high[- ]?risk|\bhigh\b/.test(s)) c = c.filter(n => ['high','critical'].includes(n.risk));
+      else if (/\bmedium\b/.test(s)) c = c.filter(n => n.risk === 'medium');
+      if (/unowned|orphan|no owner/.test(s)) c = c.filter(n => !n.owner);
+      if (/shadow|unregistered|discovered|wild|unsanction/.test(s)) c = c.filter(n => n.state === 'Discovered' || (n.trust && n.trust !== 'gateway-registered'));
+      if (/\bagents?\b/.test(s)) c = c.filter(n => this.kindOf(n) === 'agent');
+      if (/\bmcp\b|server/.test(s)) c = c.filter(n => this.kindOf(n) === 'mcp');
+      if (/service|workload|ci\/?cd|cron/.test(s)) c = c.filter(n => this.kindOf(n) === 'service');
+      if (/oauth|grant/.test(s)) c = c.filter(n => this.kindOf(n) === 'oauth');
+      return c.map(n => n.id);
+    }
+    return inv.filter(n => n.name.toLowerCase().includes(s) || (n.owner && people[n.owner].toLowerCase().includes(s)) || n.source.toLowerCase().includes(s)).map(n => n.id);
+  }
+
+  // ── Focus / search / layout ─────────────────────────────────────────────
+  runSearch(q) { const ids = this.parseQuery(q); this.setState({ query:q, subjects:ids, focus: ids.length === 1 ? ids[0] : null, hover:null }, () => this.seedRun(true)); }
+  focusNode(id) { this.setState({ focus:id, subjects:[id], hover:null }, () => this.seedRun(false)); }
+  clearAll() { this.setState({ query:'', subjects:[], focus:null, hover:null, view:{ x:0,y:0,k:1 } }); }
+  toggleType(k) { this.setState(s => ({ hidden: { ...s.hidden, [k]: !s.hidden[k] } }), () => this.seedRun(false)); }
+
+  visibleIds() {
+    const base = new Set();
+    if (this.state.focus) { base.add(this.state.focus); this.neighbors(this.state.focus).forEach(x => base.add(x)); }
+    else if (this.state.subjects.length) this.state.subjects.forEach(s => { base.add(s); this.neighbors(s).forEach(x => base.add(x)); });
+    else return [];
+    return [...base].filter(id => { const n = this.node(id); return n && !this.state.hidden[n.kind]; });
+  }
+  seedRun(reset) {
+    if (reset) this.setState({ view:{ x:0,y:0,k:1 } });
+    const V = this.visibleIds(), P = this.P, foc = this.state.focus;
+    V.forEach((id, i) => { if (!P[id]) { const ang = i * 2.399, rad = id === foc ? 0 : 70 + (i % 5) * 26; P[id] = { x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, vx:0, vy:0 }; } });
+    if (foc && P[foc]) { P[foc].x = 0; P[foc].y = 0; }
+    this._ticks = 190;
+    if (!this._raf) this._raf = requestAnimationFrame(this._tick);
+  }
+  tick() {
+    this._raf = null;
+    if (this.state.mode !== 'network') return;
+    const V = this.visibleIds(), P = this.P, foc = this.state.focus;
+    const K = 96, REP = 5400, SPR = 0.04, GRAV = 0.02, DAMP = 0.86, VMAX = 20;
+    V.forEach(id => { const a = P[id]; let fx = -a.x * GRAV, fy = -a.y * GRAV;
+      V.forEach(jd => { if (jd === id) return; const b = P[jd]; let dx = a.x-b.x, dy = a.y-b.y, d2 = dx*dx+dy*dy; if (d2 < 0.5) { d2 = 0.5; dx = Math.random()-0.5; dy = Math.random()-0.5; } const d = Math.sqrt(d2), f = REP/d2; fx += dx/d*f; fy += dy/d*f; });
+      a._fx = fx; a._fy = fy; });
+    const Vs = new Set(V);
+    this.G().edges.forEach(e => { if (!Vs.has(e.a) || !Vs.has(e.b)) return; const a = P[e.a], b = P[e.b]; let dx = b.x-a.x, dy = b.y-a.y, d = Math.sqrt(dx*dx+dy*dy) || 0.01, f = (d-K)*SPR, ux = dx/d, uy = dy/d; a._fx += ux*f; a._fy += uy*f; b._fx -= ux*f; b._fy -= uy*f; });
+    V.forEach(id => { const a = P[id]; if (id === foc) { a.x = 0; a.y = 0; a.vx = 0; a.vy = 0; return; } a.vx = (a.vx + a._fx) * DAMP; a.vy = (a.vy + a._fy) * DAMP; a.vx = Math.max(-VMAX, Math.min(VMAX, a.vx)); a.vy = Math.max(-VMAX, Math.min(VMAX, a.vy)); a.x += a.vx; a.y += a.vy; });
+    this._ticks--; this.forceUpdate();
+    if (this._ticks > 0) this._raf = requestAnimationFrame(this._tick);
+  }
+  screen(p) { return { sx: this._W/2 + this.state.view.x + p.x * this.state.view.k, sy: this._H/2 + this.state.view.y + p.y * this.state.view.k }; }
+
+  componentDidMount() {
+    this._tick = () => this.tick();
+    try { const f = localStorage.getItem('rsaGraphFocus'); localStorage.removeItem('rsaGraphFocus'); if (f) { const n = this.D().inv.find(x => x.name === f); if (n) this.focusNode(n.id); else this.runSearch(f); } } catch (e) {}
+  }
+  componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); }
+  _wrapRef = (el) => { if (el) { this._wrap = el; if (window.ResizeObserver && !this._ro) { this._ro = new ResizeObserver(() => this.forceUpdate()); this._ro.observe(el); } this.measure(); } };
+  measure() { if (this._wrap) { const r = this._wrap.getBoundingClientRect(); if (r.width) { this._W = r.width; this._H = r.height; } } }
+  setGraphSku(sku) {
+    try { localStorage.setItem('rsaSku', sku); } catch (e) {}
+    // Control has no identity-graph page — hand back to the shell in that SKU.
+    if (sku === 'g') { window.location.href = 'Navigation Shell - Both.dc.html'; return; }
+    this.setState({ sku });
+  }
+
+  // ── Small UI helpers ────────────────────────────────────────────────────
+  pill(text, kind, small) {
+    const map = { success:{ bg:'var(--status-success-bg)', bd:'var(--status-success-border)', tx:'var(--status-success-text)' }, warning:{ bg:'var(--status-warning-bg)', bd:'var(--status-warning-border)', tx:'var(--warning-800)' }, danger:{ bg:'var(--status-danger-bg)', bd:'var(--status-danger-border)', tx:'var(--status-danger-text)' }, info:{ bg:'var(--status-info-bg)', bd:'var(--status-info-border)', tx:'var(--status-info-text)' }, neutral:{ bg:'var(--surface-3)', bd:'var(--line-strong)', tx:'var(--ink-500)' }, orange:{ bg:'#FCEEE9', bd:'#F1B9A8', tx:'#B4471F' } };
+    const c = map[kind] || map.neutral;
+    return this.h('span', { style:{ display:'inline-flex', alignItems:'center', gap:'5px', fontSize:small?'10px':'11.5px', fontWeight:600, lineHeight:1, padding:small?'2px 7px':'3px 9px', borderRadius:'999px', background:c.bg, border:'1px solid '+c.bd, color:c.tx, whiteSpace:'nowrap' } }, text);
+  }
+  riskKind(r) { return { critical:'danger', high:'orange', medium:'warning', low:'success' }[r] || 'neutral'; }
+  riskLabel(r) { return r ? r[0].toUpperCase()+r.slice(1) : '—'; }
+  riskDot(r) { const c = { critical:'var(--danger)', high:'#B4471F', medium:'var(--warning)' }[r]; return c || null; }
+  trunc(s, n) { return s.length > n ? s.slice(0, n-1) + '\u2026' : s; }
+
+  // ── Network canvas ──────────────────────────────────────────────────────
+  ensurePositions(V) {
+    const foc = this.state.focus;
+    V.forEach((id, i) => { if (!this.P[id]) { const ang = i * 2.399, rad = id === foc ? 0 : 70 + (i % 5) * 26; this.P[id] = { x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, vx:0, vy:0 }; } });
+    if (foc && this.P[foc]) { this.P[foc].x = 0; this.P[foc].y = 0; }
+  }
+  netCanvas() {
+    const h = this.h, V = this.visibleIds();
+    this.measure();
+    this.ensurePositions(V);
+    const edgesEl = [], nodeEls = [];
+    const Vs = new Set(V);
+    const foc = this.state.focus;
+    this.G().edges.forEach(e => { if (!Vs.has(e.a) || !Vs.has(e.b) || !this.P[e.a] || !this.P[e.b]) return; const A = this.screen(this.P[e.a]), B = this.screen(this.P[e.b]); const hot = foc && (e.a === foc || e.b === foc);
+      edgesEl.push(h('line', { key:'e'+e.a+e.b, x1:A.sx, y1:A.sy, x2:B.sx, y2:B.sy, stroke: hot?'var(--main-rsa-blue)':'var(--line-strong)', strokeWidth: hot?2:1.4, strokeOpacity: hot?0.9:0.6 }));
+      if (hot) { const mx = (A.sx+B.sx)/2, my = (A.sy+B.sy)/2; edgesEl.push(h('text', { key:'t'+e.a+e.b, x:mx, y:my-4, textAnchor:'middle', style:{ fontSize:'10px', fontWeight:600, fill:'var(--ink-500)', paintOrder:'stroke', stroke:'var(--surface)', strokeWidth:'3px' } }, e.label)); } });
+    V.forEach(id => { const n = this.node(id), T = this.TYPE[n.kind], isF = foc === id, p = this.P[id]; if (!p) return; const { sx, sy } = this.screen(p); const dia = isF ? 58 : 42; const rd = this.riskDot(n.risk);
+      nodeEls.push(h('div', { key:'c'+id, onMouseDown:(ev)=>ev.stopPropagation(), onClick:(ev)=>{ ev.stopPropagation(); this.focusNode(id); }, onMouseEnter:(ev)=>this.setState({ hover:id, hoverXY:{ x:ev.clientX, y:ev.clientY } }), onMouseMove:(ev)=>{ if (this.state.hover===id) this.setState({ hoverXY:{ x:ev.clientX, y:ev.clientY } }); }, onMouseLeave:()=>this.setState({ hover:null }),
+        style:{ position:'absolute', left:sx+'px', top:sy+'px', transform:'translate(-50%,-50%)', width:dia+'px', height:dia+'px', borderRadius:'50%', background:T.soft, border:(isF?3:2.5)+'px solid '+T.ink, color:T.ink, display:'grid', placeItems:'center', cursor:'pointer', zIndex: isF?7:6, boxShadow: isF?'0 0 0 5px '+T.soft+', var(--shadow-md)':'var(--shadow-sm)', transition:'box-shadow .12s' } },
+        h('iconify-icon', { icon:T.icon, style:{ fontSize:(dia*0.46)+'px' } }),
+        rd ? h('span', { style:{ position:'absolute', top:'-2px', right:'-2px', width:'12px', height:'12px', borderRadius:'50%', background:rd, border:'2px solid var(--surface)' } }) : null));
+      nodeEls.push(h('div', { key:'l'+id, style:{ position:'absolute', left:sx+'px', top:(sy+dia/2+6)+'px', transform:'translate(-50%,0)', width:'116px', textAlign:'center', fontSize: isF?'11.5px':'10.5px', fontWeight: isF?800:600, lineHeight:1.15, color:'var(--ink-900)', pointerEvents:'none', textShadow:'0 1px 2px var(--surface), 0 0 2px var(--surface)' } }, this.trunc(n.name, isF?26:18))); });
+    return h('div', { className:'ig-canvas', ref:this._wrapRef,
+      onMouseDown:(ev)=>{ this._pan = { sx:ev.clientX, sy:ev.clientY, vx:this.state.view.x, vy:this.state.view.y }; }, onMouseMove:(ev)=>{ if (this._pan) { const v = this.state.view; this.setState({ view:{ ...v, x:this._pan.vx + (ev.clientX - this._pan.sx), y:this._pan.vy + (ev.clientY - this._pan.sy) } }); } }, onMouseUp:()=>{ this._pan = null; }, onMouseLeave:()=>{ this._pan = null; }, onWheel:(ev)=>{ const v = this.state.view, k = Math.max(0.4, Math.min(2.4, v.k * (1 - ev.deltaY * 0.0012))); this.setState({ view:{ ...v, k } }); },
+      style:{ position:'absolute', inset:0, overflow:'hidden', background:'radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0/22px 22px, var(--surface)' } },
+      h('svg', { width:'100%', height:'100%', style:{ position:'absolute', inset:0, pointerEvents:'none' } }, edgesEl),
+      nodeEls);
+  }
+  zoomCtl() {
+    const h = this.h, setK = (nk) => this.setState(s => ({ view:{ ...s.view, k: Math.max(0.4, Math.min(2.4, nk)) } }));
+    const b = (icon, on, title) => h('button', { title, onClick:on, style:{ width:'34px', height:'34px', display:'grid', placeItems:'center', border:0, borderBottom:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-700)' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon, style:{ fontSize:'18px' } }));
+    return h('div', { style:{ position:'absolute', right:'16px', bottom:'16px', display:'flex', flexDirection:'column', borderRadius:'var(--radius-md)', overflow:'hidden', border:'1px solid var(--line)', boxShadow:'var(--shadow-md)', zIndex:9 } },
+      b('fluent:add-24-regular', ()=>setK(this.state.view.k*1.2), 'Zoom in'),
+      b('fluent:subtract-24-regular', ()=>setK(this.state.view.k/1.2), 'Zoom out'),
+      h('button', { title:'Reset view', onClick:()=>this.setState({ view:{ x:0,y:0,k:1 } }), style:{ width:'34px', height:'34px', display:'grid', placeItems:'center', border:0, background:'var(--surface)', cursor:'pointer', color:'var(--ink-700)' }, 'style-hover':{ background:'var(--surface-2)' } }, h('iconify-icon', { icon:'fluent:center-horizontal-24-regular', style:{ fontSize:'17px' } })));
+  }
+  legendFilter() {
+    const h = this.h;
+    const item = (k) => { const T = this.TYPE[k], off = !!this.state.hidden[k]; return h('button', { key:k, onClick:()=>this.toggleType(k), title:(off?'Show ':'Hide ')+T.label, style:{ display:'inline-flex', alignItems:'center', gap:'6px', border:'1px solid '+(off?'var(--line)':T.bd), background:off?'var(--surface-2)':T.soft, borderRadius:'999px', padding:'4px 10px 4px 8px', cursor:'pointer', opacity:off?0.5:1 } },
+      h('span', { style:{ width:'10px', height:'10px', borderRadius:'50%', background:off?'var(--line-strong)':T.ink, flexShrink:0 } }),
+      h('span', { style:{ fontSize:'11px', fontWeight:600, color:off?'var(--ink-500)':'var(--ink-900)' } }, T.label),
+      off ? h('iconify-icon', { icon:'fluent:eye-off-24-regular', style:{ fontSize:'13px', color:'var(--ink-300)' } }) : null); };
+    return h('div', { style:{ position:'absolute', left:'16px', bottom:'16px', display:'flex', flexWrap:'wrap', gap:'6px', maxWidth:'60%', padding:'8px', background:'color-mix(in oklch, var(--surface) 82%, transparent)', backdropFilter:'blur(4px)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-sm)', zIndex:9 } },
+      ['agent','mcp','service','user','oauth'].map(item));
+  }
+  tooltip() {
+    const h = this.h; if (!this.state.hover) return null; const n = this.node(this.state.hover); if (!n) return null; const T = this.TYPE[n.kind];
+    return h('div', { style:{ position:'fixed', left:(this.state.hoverXY.x+14)+'px', top:(this.state.hoverXY.y+14)+'px', zIndex:60, pointerEvents:'none', background:'var(--ink-900)', color:'#fff', padding:'7px 10px', borderRadius:'var(--radius-sm)', boxShadow:'var(--shadow-lg, 0 10px 30px rgba(0,0,0,.3))', maxWidth:'320px' } },
+      h('div', { style:{ fontSize:'12px', fontWeight:700, wordBreak:'break-all', lineHeight:1.3 } }, n.name),
+      h('div', { style:{ fontSize:'10.5px', color:'rgba(255,255,255,.7)', marginTop:'3px' } }, T.label + (n.ref ? ' · ' + n.ref.typeLabel : '') + ' · ' + this.riskLabel(n.risk) + ' risk'));
+  }
+  subjectsRow() {
+    const h = this.h, subs = this.state.subjects;
+    if (!subs.length) return null;
+    const chip = (id) => { const n = this.node(id), T = this.TYPE[n.kind], isF = this.state.focus === id; return h('button', { key:id, onClick:()=>this.focusNode(id), style:{ display:'inline-flex', alignItems:'center', gap:'7px', border:'1px solid '+(isF?T.ink:'var(--line-strong)'), background:isF?T.soft:'var(--surface)', borderRadius:'999px', padding:'5px 12px 5px 9px', cursor:'pointer', boxShadow: isF?'0 0 0 2px '+T.soft:'none' } },
+      h('span', { style:{ width:'9px', height:'9px', borderRadius:'50%', background:T.ink, flexShrink:0 } }),
+      h('span', { style:{ fontSize:'12px', fontWeight:600, color:'var(--ink-900)', maxWidth:'190px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' } }, n.name)); };
+    return h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap' } },
+      h('span', { style:{ fontSize:'10.5px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-500)' } }, subs.length > 1 ? subs.length + ' current subjects' : 'Current subject'),
+      subs.slice(0, 6).map(chip),
+      subs.length > 6 ? h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, '+' + (subs.length-6)) : null,
+      h('button', { onClick:()=>this.clearAll(), style:{ display:'inline-flex', alignItems:'center', gap:'5px', border:0, background:'transparent', color:'var(--ink-500)', fontFamily:'var(--font-ui)', fontSize:'11.5px', fontWeight:600, cursor:'pointer', marginLeft:'2px' }, 'style-hover':{ color:'var(--main-rsa-red)' } }, h('iconify-icon', { icon:'fluent:dismiss-24-regular', style:{ fontSize:'13px' } }), 'Clear'));
+  }
+  viewSwitch() {
+    const h = this.h, tabs = [ { id:'network', label:'Network', icon:'fluent:share-24-regular' }, { id:'matrix', label:'Matrix', icon:'fluent:grid-24-regular' }, { id:'timeline', label:'Timeline', icon:'fluent:timeline-24-regular' } ];
+    return h('div', { style:{ display:'inline-flex', gap:'2px', padding:'3px', background:'var(--surface-3)', borderRadius:'var(--radius-md)' } },
+      tabs.map(t => h('button', { key:t.id, onClick:()=>this.setState({ mode:t.id }, ()=>{ if (t.id==='network') this.seedRun(false); }), style:{ display:'inline-flex', alignItems:'center', gap:'6px', border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'6px 12px', borderRadius:'7px', color: this.state.mode===t.id?'var(--ink-900)':'var(--ink-500)', background: this.state.mode===t.id?'var(--surface)':'transparent', boxShadow: this.state.mode===t.id?'var(--shadow-sm)':'none' } },
+        h('iconify-icon', { icon:t.icon, style:{ fontSize:'16px' } }), t.label)));
+  }
+
+  // ── Detail panel (right) ────────────────────────────────────────────────
+  paneWrap() {
+    const h = this.h; const collapsed = this.state.paneCollapsed;
+    const iconBtn = (icon, title, on) => h('button', { title, onClick:on, style:{ width:'30px', height:'30px', display:'grid', placeItems:'center', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' }, 'style-hover':{ background:'var(--surface-2)', color:'var(--ink-900)' } }, h('iconify-icon', { icon, style:{ fontSize:'17px' } }));
+    if (collapsed) return h('div', { style:{ width:'46px', flexShrink:0, borderLeft:'1px solid var(--line)', background:'var(--surface)', display:'flex', flexDirection:'column', alignItems:'center', gap:'12px', paddingTop:'12px' } },
+      iconBtn('fluent:panel-right-expand-24-regular', 'Show details', ()=>this.setState({ paneCollapsed:false })),
+      h('div', { style:{ writingMode:'vertical-rl', fontSize:'11px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-300)', marginTop:'4px' } }, 'Details'));
+    return h('div', { style:{ width:'340px', flexShrink:0, borderLeft:'1px solid var(--line)', background:'var(--surface)', overflow:'hidden', display:'flex', flexDirection:'column' } },
+      h('div', { style:{ display:'flex', justifyContent:'flex-end', padding:'8px 8px 0' } }, iconBtn('fluent:panel-right-contract-24-regular', 'Collapse details', ()=>this.setState({ paneCollapsed:true }))),
+      h('div', { style:{ flex:1, minHeight:0, display:'flex', flexDirection:'column' } }, this.detailPane()));
+  }
+  detailPane() {
+    const h = this.h, foc = this.state.focus;
+    if (!foc && this.state.subjects.length > 1) return this.resultsPane();
+    const n = this.node(foc); if (!n) return this.resultsPane();
+    const T = this.TYPE[n.kind], d = this.D();
+    const isIdentity = !!n.ref;
+    const rels = this.neighbors(foc).map(id => { const m = this.node(id); const e = this.G().edges.find(x => (x.a===foc&&x.b===id)||(x.b===foc&&x.a===id)); return { m, label:e?e.label:'' }; });
+    let desc;
+    if (isIdentity) { const r = n.ref; desc = r.typeLabel + (r.model ? ' on ' + r.model : '') + ' · discovered via ' + r.source + (r.owner ? ', owned by ' + d.people[r.owner] : ', no accountable owner') + '.'; }
+    else { const owned = this.neighbors(foc).length; desc = 'Person · accountable owner of ' + owned + ' non-human ' + (owned===1?'identity':'identities') + ' in this estate.'; }
+    return h('div', { key:foc, style:{ animation:'ig-fade .16s ease', display:'flex', flexDirection:'column', height:'100%' } },
+      h('div', { style:{ flex:1, overflowY:'auto', padding:'20px' } },
+        h('div', { style:{ display:'flex', alignItems:'center', gap:'10px' } },
+          h('span', { style:{ width:'40px', height:'40px', flexShrink:0, borderRadius:'50%', background:T.soft, border:'2.5px solid '+T.ink, color:T.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:T.icon, style:{ fontSize:'22px' } })),
+          h('div', { style:{ minWidth:0 } }, h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:T.ink } }, T.label),
+            h('div', { style:{ fontSize:'15px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, n.name))),
+        h('div', { style:{ display:'flex', gap:'7px', margin:'12px 0', flexWrap:'wrap' } }, this.pill(this.riskLabel(n.risk)+' risk', this.riskKind(n.risk)), isIdentity ? this.pill(n.ref.state, n.ref.state==='Discovered'?'info':n.ref.state==='Suspended'?'warning':'success') : null, (isIdentity && !n.ref.owner) ? this.pill('Unowned','orange') : null),
+        h('p', { style:{ margin:'0 0 16px', fontSize:'12.5px', lineHeight:1.55, color:'var(--ink-700)' } }, desc),
+        h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.05em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'8px' } }, 'Relationships · ' + rels.length),
+        h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px' } }, rels.map(({ m, label }) => { const MT = this.TYPE[m.kind]; return h('button', { key:m.id, onClick:()=>this.focusNode(m.id), style:{ appearance:'none', textAlign:'left', width:'100%', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'8px 10px' }, 'style-hover':{ borderColor:MT.ink, background:'var(--surface-2)' } },
+          h('span', { style:{ width:'26px', height:'26px', flexShrink:0, borderRadius:'50%', background:MT.soft, border:'2px solid '+MT.ink, color:MT.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:MT.icon, style:{ fontSize:'14px' } })),
+          h('span', { style:{ flex:1, minWidth:0 } }, h('span', { style:{ display:'block', fontSize:'12px', fontWeight:600, color:'var(--ink-900)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' } }, m.name), h('span', { style:{ fontSize:'10px', color:'var(--ink-500)' } }, label)),
+          this.pill(this.riskLabel(m.risk), this.riskKind(m.risk), true)); }))),
+      h('div', { style:{ flexShrink:0, padding:'12px 20px 16px', borderTop:'1px solid var(--line)', display:'flex', flexDirection:'column', gap:'8px' } },
+        isIdentity ? h('button', { onClick:()=>this.setState({ drawerId:foc, drawerTab:'details' }), style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', height:'40px', borderRadius:'var(--radius-md)', border:'1px solid var(--main-rsa-red)', background:'var(--main-rsa-red)', color:'#fff', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:700, cursor:'pointer' }, 'style-hover':{ background:'var(--main-rsa-dark-red)' } }, h('iconify-icon', { icon:'fluent:search-info-24-regular', style:{ fontSize:'17px' } }), 'Investigate identity') : null,
+        isIdentity ? this.crossLink(n.ref) : null));
+  }
+  crossLink(r) {
+    const h = this.h;
+    const emb = !!this.props.embedded, onNav = this.props.onNavigate;
+    if (r.type === 'mcp_server') return h('a', { href:(emb?'#':'MCP Servers.dc.html'), onClick:(e)=>{ try { localStorage.setItem('rsaHighlightMcp', r.name); } catch(x){} if (emb && onNav) { e.preventDefault(); onNav('mcp'); } }, style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', height:'38px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, textDecoration:'none' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon:'fluent:server-24-regular', style:{ fontSize:'16px', color:'var(--main-rsa-blue)' } }), 'Open MCP server record', h('iconify-icon', { icon:'fluent:arrow-up-right-24-regular', style:{ fontSize:'13px' } }));
+    return h('a', { href:(emb?'#':'Navigation Shell - Discovery.dc.html'), onClick:(e)=>{ try { localStorage.setItem('rsaOpenIdentity', r.name); } catch(x){} if (emb && onNav) { e.preventDefault(); onNav('agents'); } }, style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', height:'38px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, textDecoration:'none' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon:'fluent:people-team-24-regular', style:{ fontSize:'16px', color:'var(--main-rsa-blue)' } }), 'Open row in Agents and NHIs', h('iconify-icon', { icon:'fluent:arrow-up-right-24-regular', style:{ fontSize:'13px' } }));
+  }
+  resultsPane() {
+    const h = this.h, subs = this.state.subjects;
+    return h('div', { style:{ padding:'20px' } },
+      h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)' } }, subs.length + ' identities match'),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'2px', marginBottom:'14px' } }, 'Click a node on the canvas, or a row below, to focus it.'),
+      h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px' } }, subs.map(id => { const n = this.node(id), T = this.TYPE[n.kind]; return h('button', { key:id, onClick:()=>this.focusNode(id), style:{ appearance:'none', textAlign:'left', width:'100%', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'8px 10px' }, 'style-hover':{ borderColor:T.ink } },
+        h('span', { style:{ width:'26px', height:'26px', flexShrink:0, borderRadius:'50%', background:T.soft, border:'2px solid '+T.ink, color:T.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:T.icon, style:{ fontSize:'14px' } })),
+        h('span', { style:{ flex:1, minWidth:0, fontSize:'12px', fontWeight:600, color:'var(--ink-900)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' } }, n.name),
+        this.pill(this.riskLabel(n.risk), this.riskKind(n.risk), true)); })));
+  }
+
+  // ── Search bar + empty state ────────────────────────────────────────────
+  searchBar() {
+    const h = this.h;
+    return h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', height:'46px', padding:'0 14px', background:'var(--surface)', border:'1px solid var(--line-strong)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-sm)', maxWidth:'720px' } },
+      h('iconify-icon', { icon:'fluent:sparkle-24-regular', style:{ fontSize:'19px', color:'var(--main-rsa-blue)' } }),
+      h('input', { defaultValue:this.state.query, key:'q'+this.state.query, placeholder:'Search an identity, or ask \u2014 e.g. \u201cagents with critical risk\u201d', onKeyDown:(e)=>{ if (e.key==='Enter') this.runSearch(e.target.value); }, style:{ flex:1, minWidth:0, border:0, outline:0, background:'transparent', fontFamily:'var(--font-ui)', fontSize:'14px', color:'var(--ink-900)' } }),
+      this.state.query ? h('button', { onClick:()=>this.clearAll(), style:{ border:0, background:'transparent', cursor:'pointer', color:'var(--ink-300)', display:'flex' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } })) : null);
+  }
+  statTile(icon, label, value, sub, tone) {
+    const h = this.h;
+    return h('div', { style:{ flex:'1 1 180px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'15px 16px' } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'8px' } }, h('iconify-icon', { icon, style:{ fontSize:'17px', color:tone||'var(--main-rsa-blue)' } }), h('span', { style:{ fontSize:'12px', fontWeight:600, color:'var(--ink-500)' } }, label)),
+      h('div', { style:{ fontSize:'28px', fontWeight:900, letterSpacing:'-.02em', color:'var(--ink-900)', lineHeight:1 } }, value),
+      h('div', { style:{ fontSize:'11.5px', color:'var(--ink-500)', marginTop:'5px' } }, sub));
+  }
+  emptyState() {
+    const h = this.h, K = (window.RSAShell && window.RSAShell.KPIS) || {}, sh = K.shadow || {}, cn = K.connectors || {};
+    const conns = this.G().edges.length;
+    const quick = ['nhi-0','nhi-15','nhi-4','nhi-13'];
+    const qCard = (id) => { const n = this.node(id), T = this.TYPE[n.kind], r = n.ref; return h('button', { key:id, onClick:()=>this.focusNode(id), style:{ appearance:'none', textAlign:'left', display:'flex', alignItems:'center', gap:'12px', background:'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'14px 16px', cursor:'pointer' }, 'style-hover':{ borderColor:T.ink, boxShadow:'var(--shadow-md)', transform:'translateY(-2px)' } },
+      h('span', { style:{ width:'38px', height:'38px', flexShrink:0, borderRadius:'50%', background:T.soft, border:'2.5px solid '+T.ink, color:T.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:T.icon, style:{ fontSize:'20px' } })),
+      h('span', { style:{ minWidth:0 } }, h('span', { style:{ display:'block', fontSize:'13px', fontWeight:700, color:'var(--ink-900)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' } }, n.name), h('span', { style:{ fontSize:'11.5px', color:'var(--ink-500)' } }, r.typeLabel + ' · ' + this.riskLabel(n.risk) + ' risk'))); };
+    const chips = ['agents with critical risk', 'unowned identities', 'shadow MCP servers', 'all OAuth grants'];
+    const chip = (q) => h('button', { key:q, onClick:()=>this.runSearch(q), style:{ display:'inline-flex', alignItems:'center', gap:'7px', padding:'8px 13px', borderRadius:'999px', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)' } }, h('iconify-icon', { icon:'fluent:sparkle-24-regular', style:{ fontSize:'15px', color:'var(--main-rsa-blue)' } }), '\u201c' + q + '\u201d');
+    return h('div', null,
+      h('div', { style:{ display:'flex', gap:'14px', flexWrap:'wrap', margin:'0 0 24px' } },
+        this.statTile('fluent:people-team-24-regular', 'Total identities', K.totalIdentities || '\u2014', '+' + (K.sinceLastSync||0) + ' since last sync'),
+        this.statTile('fluent:warning-24-regular', 'Critical risk', K.criticalRisk || '\u2014', 'identities at critical', 'var(--danger)'),
+        this.statTile('fluent:flag-24-regular', 'Shadow findings', sh.total || '\u2014', (sh.awaitingTriage||0) + ' awaiting triage · ' + (sh.critical||0) + ' critical', '#B4471F'),
+        this.statTile('fluent:link-24-regular', 'Connections', conns, 'mapped relationships')),
+      h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--ink-500)', marginBottom:'12px' } }, 'Quick explore'),
+      h('div', { style:{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(230px, 1fr))', gap:'14px', marginBottom:'26px' } }, quick.map(qCard)),
+      h('div', { style:{ display:'flex', alignItems:'center', gap:'10px', flexWrap:'wrap' } },
+        h('span', { style:{ fontSize:'12px', fontWeight:600, color:'var(--ink-500)' } }, 'Try a query'), chips.map(chip)));
+  }
+  stubView(kind) {
+    const h = this.h;
+    return h('div', { style:{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'14px', textAlign:'center', padding:'40px' } },
+      h('div', { style:{ width:'64px', height:'64px', borderRadius:'16px', background:'var(--surface)', border:'1px solid var(--line)', display:'grid', placeItems:'center' } }, h('iconify-icon', { icon: kind==='matrix'?'fluent:grid-24-regular':'fluent:timeline-24-regular', style:{ fontSize:'30px', color:'var(--main-rsa-blue)' } })),
+      h('div', { style:{ fontSize:'16px', fontWeight:800, color:'var(--ink-900)' } }, (kind==='matrix'?'Matrix':'Timeline') + ' view arrives next'),
+      h('div', { style:{ fontSize:'13px', color:'var(--ink-500)', maxWidth:'420px', lineHeight:1.55 } }, 'Your current query and selection are preserved \u2014 switch back to Network to keep exploring.'),
+      this.pill('Coming next pass', 'info'));
+  }
+
+  // ── Shared detail drawer (Details + Identity graph tabs) ────────────────
+  IG_THRESHOLD = 6;
+  igAgentIcon(t) { return { supervised_agent:'fluent:sparkle-24-filled', autonomous_agent:'fluent:sparkle-24-filled', human_bound_agent:'fluent:sparkle-24-filled', mcp_server:'fluent:server-24-filled', service_account:'fluent:apps-24-filled', workload_identity:'fluent:cube-24-filled', ci_cd_identity:'fluent:branch-24-filled', oauth_app:'fluent:key-24-filled', bot_account:'fluent:bot-24-filled', runtime_session:'fluent:flash-24-filled' }[t] || 'fluent:circle-24-filled'; }
+  igSourceGlyph(s) { return { 'Microsoft Entra ID':'fluent:person-key-24-regular', 'Okta':'fluent:person-key-24-regular', 'AWS IAM':'fluent:cloud-24-regular', 'CrowdStrike Falcon':'fluent:shield-24-regular', 'Microsoft Defender':'fluent:shield-24-regular', 'MCP Gateway':'fluent:plug-connected-24-regular', 'Client-config reader':'fluent:laptop-24-regular', 'Manual':'fluent:hand-draw-24-regular' }[s] || 'fluent:link-24-regular'; }
+  // Aligned to the canvas node model (Option A): identities + owner only.
+  IG_ROLE = { user:{ label:'User', soft:'#F7ECEA', ink:'var(--main-rsa-dark-red)' }, agent:{ label:'Agent', soft:'var(--informational-50)', ink:'var(--main-rsa-blue)' }, mcp:{ label:'MCP', soft:'var(--status-success-bg)', ink:'var(--success-700,#1F8A5B)' }, service:{ label:'Service', soft:'var(--secondary-50,#eef2f6)', ink:'var(--secondary-600)' }, oauth:{ label:'OAuth', soft:'#FCEEE9', ink:'#B4471F' } };
+  igBuildRel(n) {
+    const d = this.D(), rel = [], k = this.kindOf(n);
+    if (n.owner) rel.push({ id:'ig-owner', name:d.people[n.owner], role:'user', icon:'fluent:person-24-filled', edge:'owned by', group:'Owner', risk:'low', kind:'User' });
+    const sameApp = (pred) => n.app ? d.inv.filter(x => x.app === n.app && x.id !== n.id && pred(x)) : [];
+    if (k === 'agent') {
+      sameApp(x => x.type === 'mcp_server').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'mcp', icon:'fluent:server-24-filled', edge:'calls', group:'MCP servers', risk:x.risk, kind:'MCP server' }));
+      sameApp(x => x.type === 'oauth_app').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'oauth', icon:'fluent:key-24-filled', edge:'authorized by', group:'OAuth', risk:x.risk, kind:'OAuth app' }));
+    } else if (k === 'mcp') {
+      sameApp(x => this.kindOf(x) === 'agent').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'agent', icon:'fluent:bot-24-filled', edge:'called by', group:'Agents', risk:x.risk, kind:x.typeLabel }));
+    } else if (k === 'oauth') {
+      sameApp(x => this.kindOf(x) === 'agent').forEach(x => rel.push({ id:'ig-'+x.id, name:x.name, role:'agent', icon:'fluent:bot-24-filled', edge:'authorizes', group:'Agents', risk:x.risk, kind:x.typeLabel }));
+    }
+    return rel;
+  }
+  igGetSel(nid) { return (this.state.igSel || {})[nid] || null; }
+  igSetSel(nid, id) { this.setState(s => ({ igSel: { ...(s.igSel || {}), [nid]: id } })); }
+  igIsOpen(nid, g) { return !!(this.state.igOpen || {})[nid+':'+g]; }
+  igToggle(nid, g) { const k = nid+':'+g; this.setState(s => ({ igOpen: { ...(s.igOpen || {}), [k]: !(s.igOpen || {})[k] } })); }
+  igLegend() { const h = this.h; const item = (r) => { const R = this.IG_ROLE[r]; return h('div', { key:r, style:{ display:'inline-flex', alignItems:'center', gap:'6px' } }, h('span', { style:{ width:'11px', height:'11px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink } }), h('span', { style:{ fontSize:'10.5px', fontWeight:600, color:'var(--ink-500)' } }, R.label)); }; return h('div', { style:{ display:'flex', flexWrap:'wrap', gap:'8px 16px', padding:'9px 13px', background:'var(--surface-2)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)' } }, ['user','agent','mcp','service','oauth'].map(item)); }
+  igCircle(node, nid, opts) { opts = opts || {}; const h = this.h, R = this.IG_ROLE[node.role], sel = this.igGetSel(nid) === node.id, dia = opts.dia || 50; return h('button', { onClick: opts.center ? undefined : ()=>this.igSetSel(nid, node.id), style:{ appearance:'none', border:0, padding:0, background:'transparent', cursor:opts.center?'default':'pointer', display:'grid', placeItems:'center', width:dia+'px', height:dia+'px', borderRadius:'50%' } }, h('span', { style:{ width:dia+'px', height:dia+'px', borderRadius:'50%', background:R.soft, border:(opts.center?3:2.5)+'px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center', boxShadow: sel ? ('0 0 0 4px '+R.soft+', var(--shadow-md)') : 'var(--shadow-sm)' } }, h('iconify-icon', { icon:node.icon, style:{ fontSize:(dia*0.44)+'px' } }))); }
+  igLabel(text, nid, id) { const h = this.h, sel = this.igGetSel(nid) === id; return h('div', { style:{ width:'112px', textAlign:'center', fontSize:'10.5px', fontWeight:600, lineHeight:1.2, color: sel?'var(--ink-900)':'var(--ink-700)', wordBreak:'break-word', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden' } }, text); }
+  igRadial(n, center, rel) { const h = this.h, nid = n.id, W = 540, H = 430, cx = W/2, cy = 198, rx = 198, ry = 150; const nodes = rel.map((r, i) => { const ang = (-90 + i * (360 / rel.length)) * Math.PI / 180; return { ...r, x: cx + rx * Math.cos(ang), y: cy + ry * Math.sin(ang) }; });
+    const lines = nodes.map((r) => { const sel = this.igGetSel(nid) === r.id, R = this.IG_ROLE[r.role]; return h('line', { key:'l'+r.id, x1:cx, y1:cy, x2:r.x, y2:r.y, stroke: sel ? R.ink : 'var(--line-strong)', strokeWidth: sel ? 2.4 : 1.6 }); });
+    const edgeLabels = nodes.map((r) => { const t = 0.60, lx = cx + (r.x - cx) * t, ly = cy + (r.y - cy) * t, sel = this.igGetSel(nid) === r.id; return h('div', { key:'e'+r.id, style:{ position:'absolute', left:lx+'px', top:ly+'px', transform:'translate(-50%,-50%)', fontSize:'9.5px', fontWeight:600, color: sel?'var(--ink-900)':'var(--ink-500)', background:'var(--surface)', border:'1px solid '+(sel?'var(--line-strong)':'var(--line)'), borderRadius:'999px', padding:'1px 7px', whiteSpace:'nowrap', boxShadow:'0 1px 2px rgba(0,0,0,.05)', zIndex:3 } }, r.edge); });
+    const nodeEls = nodes.map((r) => h('div', { key:'n'+r.id, style:{ position:'absolute', left:0, top:0, zIndex:4 } }, h('div', { style:{ position:'absolute', left:r.x+'px', top:r.y+'px', transform:'translate(-50%,-50%)' } }, this.igCircle(r, nid)), h('div', { style:{ position:'absolute', left:r.x+'px', top:(r.y+34)+'px', transform:'translate(-50%,0)' } }, this.igLabel(r.name, nid, r.id))));
+    const centerEl = h('div', { style:{ position:'absolute', left:cx+'px', top:cy+'px', transform:'translate(-50%,-50%)', zIndex:5, display:'flex', flexDirection:'column', alignItems:'center' } }, this.igCircle(center, nid, { center:true, dia:66 }), h('div', { style:{ marginTop:'6px', maxWidth:'160px', textAlign:'center', fontSize:'11.5px', fontWeight:800, lineHeight:1.2, color:'var(--ink-900)', wordBreak:'break-word', background:'var(--surface)', borderRadius:'6px', padding:'1px 5px' } }, center.name), h('div', { style:{ marginTop:'3px' } }, this.pill('This identity', 'info')));
+    return h('div', { style:{ position:'relative', width:W+'px', maxWidth:'100%', height:H+'px', margin:'0 auto' } }, h('svg', { width:W, height:H, viewBox:'0 0 '+W+' '+H, style:{ position:'absolute', inset:0, zIndex:1 } }, lines), edgeLabels, nodeEls, centerEl); }
+  igChips(n, center, rel) { const h = this.h, nid = n.id, RC = this.IG_ROLE[center.role]; const order = [], groups = {}; rel.forEach(r => { if (!groups[r.group]) { groups[r.group] = []; order.push(r.group); } groups[r.group].push(r); }); const groupRole = { 'Owner':'user', 'MCP servers':'mcp', 'Agents':'agent', 'Services':'service', 'OAuth':'oauth' };
+    const centerCard = h('div', { style:{ display:'flex', gap:'12px', alignItems:'center', background:'var(--surface)', border:'2px solid '+RC.ink, borderRadius:'var(--radius-lg)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } }, h('span', { style:{ width:'44px', height:'44px', flexShrink:0, borderRadius:'50%', background:RC.soft, border:'2.5px solid '+RC.ink, color:RC.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:center.icon, style:{ fontSize:'22px' } })), h('div', { style:{ minWidth:0, flex:1 } }, h('div', { style:{ fontSize:'13.5px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, center.name), h('div', { style:{ display:'flex', gap:'6px', alignItems:'center', marginTop:'6px', flexWrap:'wrap' } }, this.pill('This identity','info'), this.pill(this.riskLabel(center.risk)+' risk', this.riskKind(center.risk)))));
+    const explainer = h('div', { style:{ display:'flex', gap:'10px', alignItems:'flex-start', margin:'12px 0 4px', padding:'11px 13px', background:'var(--status-info-bg)', border:'1px solid var(--status-info-border)', borderRadius:'var(--radius-md)' } }, h('iconify-icon', { icon:'fluent:branch-fork-24-regular', style:{ fontSize:'18px', color:'var(--main-rsa-blue)', flexShrink:0, marginTop:'1px' } }), h('div', { style:{ fontSize:'11.5px', lineHeight:1.5, color:'var(--ink-700)' } }, h('span', { style:{ fontWeight:700, color:'var(--ink-900)' } }, 'Too many connections for a single map. '), 'This identity has ', h('b', { style:{ fontWeight:700 } }, rel.length+' direct connections'), ' \u2014 grouped by type below.'));
+    const groupBlock = (g) => { const R = this.IG_ROLE[groupRole[g] || 'agent'], list = groups[g], isOpen = this.igIsOpen(nid, g); const header = h('button', { onClick:()=>this.igToggle(nid, g), style:{ appearance:'none', width:'100%', textAlign:'left', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background: isOpen?'var(--surface-2)':'var(--surface)', border:'1px solid var(--line)', borderRadius:'var(--radius-md)', padding:'9px 12px' }, 'style-hover':{ background:'var(--surface-2)' } }, h('span', { style:{ width:'12px', height:'12px', borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink } }), h('span', { style:{ flex:1, fontSize:'12.5px', fontWeight:700, color:'var(--ink-900)' } }, g), h('span', { style:{ fontSize:'11px', fontWeight:700, color:'var(--ink-500)', background:'var(--surface-3)', borderRadius:'999px', padding:'1px 8px' } }, String(list.length)), h('iconify-icon', { icon:'fluent:chevron-down-24-regular', style:{ fontSize:'16px', color:'var(--ink-300)', transform: isOpen?'rotate(180deg)':'none' } }));
+      const rows = isOpen ? h('div', { style:{ display:'flex', flexDirection:'column', gap:'6px', padding:'8px 4px 2px' } }, list.map(r => { const NR = this.IG_ROLE[r.role], sel = this.igGetSel(nid) === r.id; return h('button', { key:r.id, onClick:()=>this.igSetSel(nid, r.id), style:{ appearance:'none', textAlign:'left', width:'100%', display:'flex', alignItems:'center', gap:'10px', cursor:'pointer', background:'var(--surface)', border:'1px solid '+(sel?NR.ink:'var(--line)'), borderRadius:'var(--radius-md)', padding:'7px 10px', boxShadow: sel?('0 0 0 3px '+NR.soft):'none' }, 'style-hover':{ borderColor:NR.ink } }, h('span', { style:{ width:'30px', height:'30px', flexShrink:0, borderRadius:'50%', background:NR.soft, border:'2px solid '+NR.ink, color:NR.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:r.icon, style:{ fontSize:'16px' } })), h('span', { style:{ flex:1, minWidth:0, fontSize:'12px', fontWeight:600, color:'var(--ink-900)', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' } }, r.name), h('span', { style:{ fontSize:'10px', fontWeight:600, color:'var(--ink-500)' } }, r.edge), this.pill(this.riskLabel(r.risk), this.riskKind(r.risk), true)); })) : null;
+      return h('div', { key:g, style:{ marginBottom:'8px' } }, header, rows); };
+    return h('div', null, centerCard, explainer, h('div', { style:{ margin:'14px 0 4px', fontSize:'10px', fontWeight:700, letterSpacing:'.08em', textTransform:'uppercase', color:'var(--ink-500)' } }, 'Direct connections by type'), order.map(groupBlock)); }
+  igSummary(n, rel) { const h = this.h, found = rel.find(r => r.id === this.igGetSel(n.id)); if (!found) return h('div', { style:{ display:'flex', gap:'9px', alignItems:'center', padding:'11px 13px', background:'var(--surface-2)', border:'1px dashed var(--line-strong)', borderRadius:'var(--radius-md)' } }, h('iconify-icon', { icon:'fluent:cursor-click-24-regular', style:{ fontSize:'18px', color:'var(--ink-300)', flexShrink:0 } }), h('span', { style:{ fontSize:'12px', color:'var(--ink-500)', lineHeight:1.4 } }, 'Select a connected node to see how it relates to this identity.')); const R = this.IG_ROLE[found.role]; return h('div', { key:found.id, style:{ background:'var(--surface)', border:'1px solid var(--line)', borderLeft:'3px solid '+R.ink, borderRadius:'var(--radius-md)', padding:'12px 14px', boxShadow:'var(--shadow-sm)' } }, h('div', { style:{ display:'flex', alignItems:'center', gap:'8px' } }, h('span', { style:{ width:'24px', height:'24px', flexShrink:0, borderRadius:'50%', background:R.soft, border:'2px solid '+R.ink, color:R.ink, display:'grid', placeItems:'center' } }, h('iconify-icon', { icon:found.icon, style:{ fontSize:'14px' } })), h('div', { style:{ fontSize:'13px', fontWeight:700, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, found.name)), h('div', { style:{ display:'grid', gridTemplateColumns:'auto 1fr', gap:'7px 12px', marginTop:'11px' } }, h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Type'), h('span', { style:{ fontSize:'11.5px', fontWeight:600, color:R.ink } }, R.label+' · '+found.kind), h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Risk'), h('span', null, this.pill(this.riskLabel(found.risk), this.riskKind(found.risk))), h('span', { style:{ fontSize:'11px', color:'var(--ink-500)' } }, 'Relationship'), h('span', { style:{ fontSize:'11.5px', color:'var(--ink-900)' } }, 'This identity ', h('b', { style:{ fontWeight:700, color:R.ink } }, found.edge), ' ', found.name))); }
+  igTabBar(n) { const h = this.h, cur = this.state.drawerTab || 'details'; const btn = (id, label) => h('button', { key:id, onClick:()=>this.setState({ drawerTab:id }), style:{ border:0, background:'transparent', cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'13px', fontWeight:600, color: cur===id?'var(--ink-900)':'var(--ink-500)', padding:'12px 2px', borderBottom:'2px solid '+(cur===id?'var(--main-rsa-blue)':'transparent') } }, label); return h('div', { style:{ display:'flex', gap:'22px', marginTop:'14px', borderBottom:'1px solid var(--line)' } }, btn('details','Details'), btn('graph','Identity graph')); }
+  igBody(n) { const h = this.h; const center = { name:n.name, role:this.kindOf(n), icon:this.igAgentIcon(n.type), risk:n.risk, kind:n.typeLabel }; const rel = this.igBuildRel(n); const useChips = rel.length > this.IG_THRESHOLD;
+    return h('div', { style:{ flex:1, minHeight:0, display:'flex', flexDirection:'column' } }, h('div', { style:{ flex:1, overflowY:'auto', padding:'18px 24px 20px' } }, h('p', { style:{ margin:'0 0 14px', fontSize:'12px', lineHeight:1.5, color:'var(--ink-500)' } }, 'Showing this identity\u2019s direct connections only.'), this.igLegend(), h('div', { style:{ margin:'16px 0' } }, useChips ? this.igChips(n, center, rel) : this.igRadial(n, center, rel)), this.igSummary(n, rel)), h('div', { style:{ flexShrink:0, padding:'12px 24px 16px', borderTop:'1px solid var(--line)', background:'var(--surface)' } }, h('button', { onClick:()=>{ const id = n.id; this.setState({ drawerId:null }); this.focusNode(id); }, style:{ display:'flex', alignItems:'center', justifyContent:'center', gap:'8px', width:'100%', height:'40px', borderRadius:'var(--radius-md)', border:'1px solid var(--line-strong)', background:'var(--surface)', color:'var(--ink-700)', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, cursor:'pointer' }, 'style-hover':{ background:'var(--surface-2)', borderColor:'var(--main-rsa-blue)', color:'var(--ink-900)' } }, h('iconify-icon', { icon:'fluent:target-24-regular', style:{ fontSize:'17px', color:'var(--main-rsa-blue)' } }), 'Center on this canvas'))); }
+  drawer() {
+    const h = this.h, n = this.byId(this.state.drawerId); if (!n) return null; const close = () => this.setState({ drawerId:null });
+    const d = this.D(), field = (k, v) => h('div', { style:{ padding:'10px 0', borderBottom:'1px solid var(--line)' } }, h('div', { style:{ fontSize:'11px', textTransform:'uppercase', letterSpacing:'.05em', color:'var(--ink-500)', marginBottom:'3px' } }, k), h('div', { style:{ fontSize:'13px', color:'var(--ink-900)' } }, v));
+    const isGraph = (this.state.drawerTab||'details') === 'graph';
+    return h('div', null,
+      h('div', { onClick:close, style:{ position:'fixed', inset:0, background:'rgba(16,19,23,.4)', zIndex:40 } }),
+      h('div', { style:{ position:'fixed', top:0, right:0, bottom:0, width:(isGraph?'600px':'440px'), background:'var(--surface)', borderLeft:'1px solid var(--line)', boxShadow:'-8px 0 30px rgba(0,0,0,.14)', zIndex:41, display:'flex', flexDirection:'column', transition:'width .2s var(--ease-standard, ease)' } },
+        h('div', { style:{ padding:'20px 24px 0' } },
+          h('div', { style:{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'12px' } },
+            h('div', { style:{ minWidth:0 } }, h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.06em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'6px' } }, n.typeLabel), h('div', { style:{ fontSize:'17px', fontWeight:800, color:'var(--ink-900)', wordBreak:'break-all', lineHeight:1.25 } }, n.name)),
+            h('button', { onClick:close, style:{ flexShrink:0, width:'32px', height:'32px', borderRadius:'var(--radius-md)', border:'1px solid var(--line)', background:'var(--surface)', cursor:'pointer', color:'var(--ink-500)' } }, h('iconify-icon', { icon:'heroicons:x-mark', style:{ fontSize:'18px' } }))),
+          h('div', { style:{ display:'flex', gap:'8px', marginTop:'12px', flexWrap:'wrap' } }, this.pill(this.riskLabel(n.risk)+' risk', this.riskKind(n.risk)), this.pill(n.state, n.state==='Discovered'?'info':n.state==='Suspended'?'warning':'success'), n.env?this.pill(n.env,'neutral'):null),
+          this.igTabBar(n)),
+        isGraph ? this.igBody(n) :
+        h('div', { style:{ flex:1, overflowY:'auto', padding:'6px 24px 24px' } },
+          field('Owner', n.owner ? d.people[n.owner] : 'Unassigned — mandatory ownership not met'),
+          field('Parent application', n.app ? d.apps[n.app] : 'None'),
+          field('Discovery source', n.source),
+          field('Runtime', n.runtime),
+          n.model ? field('Model', n.model) : null,
+          n.autonomy ? field('Autonomy · delegation', n.autonomy + ' · ' + (n.delegation||'—')) : null,
+          n.tools && n.tools.length ? field('Tools', h('span', { style:{ display:'inline-flex', gap:'4px', flexWrap:'wrap' } }, n.tools.map((t,i)=>h('span', { key:i, style:{ fontFamily:'var(--font-mono, monospace)', fontSize:'11px', padding:'2px 6px', borderRadius:'var(--radius-sm)', background:'var(--surface-3)', color:'var(--ink-700)' } }, t)))) : null,
+          field('Credential age', n.rotated + ' days' + (n.rotated>180?' · beyond SLA':'')),
+          field('Last active', n.lastActive))));
+  }
+
+  // ── Content assembly ────────────────────────────────────────────────────
+  renderContent() {
+    try { return this._renderContent(); } catch (e) { console.error('IG renderContent threw:', e && e.message, e && e.stack); return this.h('div', { style:{ padding:'40px', color:'red', fontFamily:'monospace', fontSize:'12px', whiteSpace:'pre-wrap' } }, 'Render error: ' + (e && e.message) + '\n' + (e && e.stack)); }
+  }
+  _renderContent() {
+    const h = this.h;
+    const SECTION = (window.RSAShell && window.RSAShell.sectionLabelFor('graph')) || 'Inventory';
+    const active = this.state.subjects.length || this.state.focus;
+    const explorer = h('div', { style:{ display:'flex', flexDirection:'column', height:'min(76vh, 760px)', border:'1px solid var(--line)', borderRadius:'var(--radius-lg)', overflow:'hidden', boxShadow:'var(--shadow-sm)', background:'var(--surface)' } },
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'16px', padding:'12px 16px', borderBottom:'1px solid var(--line)', flexWrap:'wrap' } }, this.subjectsRow(), this.viewSwitch()),
+      h('div', { style:{ flex:1, display:'flex', minHeight:0 } },
+        h('div', { style:{ flex:1, position:'relative', minWidth:0 } }, this.state.mode==='network' ? [ this.netCanvas(), this.legendFilter(), this.zoomCtl() ] : this.stubView(this.state.mode)),
+        this.paneWrap()));
+    return h('div', { style:{ padding:'30px 40px 40px' } },
+      h('div', { style:{ marginBottom:'8px' } },
+        h('div', { style:{ fontSize:'11px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'var(--main-rsa-red)', marginBottom:'8px' } }, SECTION),
+        h('h1', { style:{ fontFamily:'var(--font-ui)', fontSize:'30px', lineHeight:1.15, fontWeight:900, letterSpacing:'-.015em', color:'var(--type-heading)', margin:'0 0 6px' } }, 'Identity graph'),
+        h('p', { style:{ fontSize:'15px', lineHeight:1.55, color:'var(--type-paragraph)', margin:0, maxWidth:'660px' } }, 'Explore how any agent, non-human identity, user, or MCP server connects across the estate. Search by name or in plain language, then click any node to re-center on it.')),
+      h('div', { style:{ margin:'20px 0 24px' } }, this.searchBar()),
+      active ? explorer : this.emptyState());
+  }
+
+  renderVals() {
+    const sku = this.state.sku;
+    const embedded = !!this.props.embedded;
+    const onNav = this.props.onNavigate;
+    const shell = sku === 'd' ? 'Navigation Shell - Discovery.dc.html' : 'Navigation Shell - Both.dc.html';
+    const remap = sku === 'd' ? {} : { auditReports:'auditLog' };
+    const go = (target) => () => { const t = remap[target] || target; if (embedded && onNav) { onNav(t); return; } try { if (t) localStorage.setItem('rsaNavTarget', t); localStorage.setItem('rsaSku', sku); } catch (e) {} if (location.protocol === 'blob:') { history.back(); return; } window.location.href = shell + (t ? '#' + t : ''); };
+    const RS = window.RSAShell, S = (RS && RS.SECTIONS) || { inventory:'Inventory', monitor:'Monitor' };
+    const prod = { d:{ name:'Discover', sub:'Standalone' }, g:{ name:'Control', sub:'Standalone' }, i:{ name:'Discover \u00b7 Control', sub:'Integrated view' } }[sku] || { name:'Discover', sub:'' };
+    const seg = { border:0, cursor:'pointer', fontFamily:'var(--font-ui)', fontSize:'12.5px', fontWeight:600, padding:'5px 12px', borderRadius:'7px', whiteSpace:'nowrap' };
+    const skuButtons = [{ key:'d', text:'Discover' }, { key:'g', text:'Control' }, { key:'i', text:'Both' }].map(b => ({
+      text: b.text,
+      style: this.state.sku === b.key ? { ...seg, background:'var(--surface)', color:'var(--ink-900)', boxShadow:'var(--shadow-sm)' } : { ...seg, background:'transparent', color:'var(--ink-500)' },
+      onClick: () => this.setGraphSku(b.key),
+    }));
+    return {
+      navHover: { background:'rgba(255,255,255,.06)', color:'#fff' },
+      navHoverLight: { background:'var(--surface-3)' },
+      secInventory: S.inventory, secMonitor: S.monitor,
+      envName: (RS && RS.ENV && RS.ENV.name) || 'Production',
+      pageSection: (RS && RS.sectionLabelFor('graph')) || 'Inventory',
+      productName: prod.name, productSub: prod.sub,
+      skuButtons,
+      showChrome: !embedded,
+      embFlag: embedded ? '1' : '0',
+      goOverview: go('overview'),
+      goShadow: go('shadow'),
+      goAgents: go('agents'),
+      goMcp: (embedded && onNav) ? (() => onNav('mcp')) : (sku === 'd' ? (() => { window.location.href = 'MCP Servers.dc.html'; }) : go('mcp')),
+      goPosture: go('posture'),
+      goAudit: go('auditReports'),
+      goSettings: go('settings'),
+      contentNode: this.renderContent(),
+      drawerNode: this.drawer(),
+      navNode: this.buildNav(go, sku, S),
+      navCol: this.state.navCollapsed ? '1' : '0',
+      toggleNav: () => this.toggleNav(),
+      navToggleIcon: this.state.navCollapsed ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular',
+    };
+  }
+
+  toggleNav() {
+    this.setState(s => { const v = !s.navCollapsed; try { localStorage.setItem('rsaNavCollapsed', v ? '1' : '0'); } catch (e) {} return { navCollapsed: v }; });
+  }
+
+  buildNav(go, sku, S) {
+    const h = this.h;
+    const goMcp = sku === 'd' ? (() => { try { localStorage.setItem('rsaSku','d'); } catch(e){} window.location.href = 'MCP Servers.dc.html'; }) : go('mcp');
+    const inv = { key: S.inventory || 'Inventory', items:[
+      { id:'shadow', label:'Shadow findings', icon:'fluent:flag-24-regular', badge:'47', on:go('shadow') },
+      { id:'posture', label:'Posture and risk', icon:'fluent:data-trending-24-regular', on:go('posture') },
+      { id:'agents', label:'Agents and NHIs', icon:'fluent:people-team-24-regular', on:go('agents') },
+      { id:'graph', label:'Identity graph', icon:'fluent:flowchart-24-filled', active:true },
+      { id:'mcp', label:'MCP servers', icon:'fluent:server-24-regular', on:goMcp },
+    ] };
+    const over = { key:null, items:[ { id:'overview', label:'Overview', icon:'fluent:home-24-regular', on:go('overview') } ] };
+    let secs;
+    if (sku === 'i') {
+      secs = [ over, inv,
+        { key: S.monitor || 'Monitor', items:[
+          { id:'sessions', label:'Sessions', icon:'fluent:play-circle-24-regular', badge:'3', on:go('sessions') },
+          { id:'hitl', label:'HITL queue', icon:'fluent:person-clock-24-regular', badge:'1', on:go('hitl') },
+          { id:'auditLog', label:'Audit log', icon:'fluent:document-bullet-list-24-regular', on:go('auditLog') },
+        ] },
+        { key: (S.policy || 'Policy'), items:[
+          { id:'roles', label:'Roles and scopes', icon:'fluent:shield-keyhole-24-regular', on:go('roles') },
+          { id:'policyRules', label:'Policy rules', icon:'fluent:gavel-24-regular', on:go('policyRules') },
+        ] } ];
+    } else {
+      secs = [ over, inv,
+        { key: S.monitor || 'Monitor', items:[
+          { id:'auditReports', label:'Audit and reports', icon:'fluent:document-bullet-list-24-regular', on:go('auditReports') },
+        ] } ];
+    }
+    const item = (it) => it.active
+      ? h('div', { key:it.id, className:'nav-row', title:it.label, style:{ display:'flex', alignItems:'center', gap:'10px', padding:'8px 12px', margin:'1px 10px', borderRadius:'8px', fontSize:'13px', fontWeight:600, color:'#fff', background:'rgba(40,156,255,.16)', boxShadow:'inset 2px 0 0 #289CFF' } }, h('iconify-icon', { icon:it.icon, style:{ fontSize:'19px', color:'#289CFF' } }), h('span', { className:'nav-txt', style:{ flex:1 } }, it.label))
+      : h('div', { key:it.id, className:'nav-row', title:it.label, onClick:it.on, style:{ display:'flex', alignItems:'center', gap:'10px', padding:'8px 12px', margin:'1px 10px', borderRadius:'8px', fontSize:'13px', fontWeight:500, color:'rgba(255,255,255,.75)', cursor:'pointer' }, 'style-hover':{ background:'rgba(255,255,255,.06)', color:'#fff' } },
+          h('iconify-icon', { icon:it.icon, style:{ fontSize:'19px', color:'rgba(255,255,255,.55)' } }),
+          h('span', { className:'nav-txt', style:{ flex:1 } }, it.label),
+          it.badge ? h('span', { className:'nav-txt', style:{ fontSize:'11px', fontWeight:700, padding:'1px 7px', borderRadius:'999px', background:'rgba(237,204,52,.22)', color:'#F4DD65' } }, it.badge) : null);
+    const header = (t) => h('div', { key:'h'+t, className:'nav-seclabel', style:{ fontSize:'10.5px', fontWeight:700, letterSpacing:'.09em', textTransform:'uppercase', color:'rgba(255,255,255,.38)', padding:'12px 22px 5px' } }, t);
+    const out = [];
+    secs.forEach((sec,i)=>{ if (sec.key) out.push(header(sec.key)); sec.items.forEach(it=>out.push(item(it))); });
+    return h('div', null, out);
+  }
+}
+</script>
+</body>
+</html>
